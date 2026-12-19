@@ -30,7 +30,7 @@ GROUPS=[('学',('လေ့လာ','学ぶ','Learn'),('စာလုံး၊ စ�
 ('練',('လေ့ကျင့်','練習','Practice'),('ဖြေရင်း မှတ်မိအောင်','解いて覚える','Answer to remember'),'#E3262B',PRAC),
 ('試',('JLPT','JLPT','JLPT'),('စာမေးပွဲ ပြင်ဆင်ရန်','試験対策','Get ready for the exam'),'#1B7F5C',JLPT)]
 LOGO='<img src="/logo.svg" alt="" width="34" height="34"><span class="d-lt"><span>Dok<i class="d-o">o</i>demo Nih<i class="d-o h">o</i>ngo</span><small lang="ja">どこでも日本語</small></span>'
-COPY='<div class="d-cp"><img src="/logo.svg" alt="Dokodemo Nihongo logo" width="36" height="36"><div>© 2026 Dokodemo Nihongo. All rights reserved. · dokodemonihongo.com<small lang="ja">どこでも日本語</small></div></div>'
+COPY='<div class="d-cp"><img src="/logo.svg" alt="Dokodemo Nihongo logo" width="36" height="36"><div>© 2026 Dokodemo Nihongo. All rights reserved.</div></div>'
 SKIP=re.compile(r'(<!--.*?-->|<(script|style|svg|title|textarea|option)\b.*?</\2>|<(?:"[^"]*"|\'[^\']*\'|[^"\'>])*>)',re.S|re.I)
 def red(t):
     """Every visible "Dokodemo" gets the red o (safe to run again). Inside emails, @names and addresses only the letter is red, so they stay readable."""
@@ -40,7 +40,8 @@ def red(t):
         tight=w[0]=='d' or re.match(r'[A-Za-z0-9@/._]',pre) or re.match(r'[A-Za-z0-9@/_]',post)
         return f'{w[:3]}<dk-r>o</dk-r>demo' if tight else '<dk-w>Dok<dk-o>o</dk-o>demo</dk-w>'
     for m in SKIP.finditer(t): out.append(re.sub('[Dd]okodemo',f,t[i:m.start()]));out.append(m[0]);i=m.end()
-    out.append(re.sub('[Dd]okodemo',f,t[i:]));return ''.join(out)
+    out.append(re.sub('[Dd]okodemo',f,t[i:]))
+    return re.sub(r'(demo</(?:dk-w|span)>) Nihongo\b',r'\1 <dk-w>Nih<dk-o class="h">o</dk-o>ngo</dk-w>',''.join(out))
 def menu(g):
     return f'<details><summary>{L(*g[1])}</summary><div class="d-pan" style="--c:{g[3]}">'+''.join(f'<a href="{u}"><em>{k}</em><span><b>{L(*t)}{" 👑" if p else ""}</b><small>{L(*n)}</small></span></a>' for k,t,n,u,p in g[4])+'</div></details>'
 def header(home):
@@ -163,7 +164,7 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='3'
+    VER='4'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
