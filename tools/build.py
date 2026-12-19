@@ -41,7 +41,7 @@ def red(t):
         return f'{w[:3]}<dk-r>o</dk-r>demo' if tight else '<dk-w>Dok<dk-o>o</dk-o>demo</dk-w>'
     for m in SKIP.finditer(t): out.append(re.sub('[Dd]okodemo',f,t[i:m.start()]));out.append(m[0]);i=m.end()
     out.append(re.sub('[Dd]okodemo',f,t[i:]))
-    return re.sub(r'(demo</(?:dk-w|span)>) Nihongo\b',r'\1 <dk-w>Nih<dk-o class="h">o</dk-o>ngo</dk-w>',''.join(out))
+    return re.sub(r'(demo</(?:dk-w|span)>) Nihongo(?![A-Za-z])',r'\1 <dk-w>Nih<dk-o class="h">o</dk-o>ngo</dk-w>',''.join(out))
 def menu(g):
     return f'<details><summary>{L(*g[1])}</summary><div class="d-pan" style="--c:{g[3]}">'+''.join(f'<a href="{u}"><em>{k}</em><span><b>{L(*t)}{" 👑" if p else ""}</b><small>{L(*n)}</small></span></a>' for k,t,n,u,p in g[4])+'</div></details>'
 def header(home):
@@ -56,7 +56,7 @@ MORE=[('暦',('မြန်မာ ပြက္ခဒိန်','ミャンマー�
 ('能',('App ထဲမှာ ပါတာ','アプリの機能','In the app'),('ကတ်အားလုံး ကြည့်ရန်','すべてのカード','See every card'),'/#all'),
 ('試',('Android tester','Android テスター','Android testers'),('အစမ်းသုံး app ရယူနည်း','テスト版の入手','Get the test app'),'/#tester'),
 ('追',('Follow လုပ်ရန်','フォロー','Follow us'),('YouTube · Telegram · Facebook','YouTube・Telegram・Facebook','YouTube, Telegram, Facebook'),'/#follow'),
-('我',('Dokodemo အကြောင်း','Dokodemoについて','About us'),('ဘယ်သူ လုပ်တာလဲ','運営者','Who makes it'),'/about.html')]
+('我',('Dokodemo Nihongo အကြောင်း','Dokodemo Nihongoについて','About Dokodemo Nihongo'),('ဘယ်သူ လုပ်တာလဲ','運営者','Who makes it'),'/about.html')]
 LV={5:(('အခြေခံ','入門','Beginner'),('ကာနာ ဖတ်တတ်ပြီး ကိုယ့်အကြောင်းကို ရိုးရိုး ပြောတတ်တဲ့ အဆင့်။','かなが読め、自分のことを簡単に話せるレベル。','You read kana and can say simple things about yourself.'),110,83),
 4:(('အခြေခံ အထက်','初級','Elementary'),('ဖြည်းဖြည်း ပြောပေးရင် နေ့စဉ်စကားကို နားလည်တဲ့ အဆင့်။','ゆっくりなら日常の会話がわかるレベル。','You follow everyday talk when it is spoken slowly.'),200,76),
 3:(('အလယ်အလတ်','中級','Intermediate'),('ပုံမှန်နှုန်းနဲ့ ပြောတဲ့ နေ့စဉ်စကားကို တော်တော်များများ နားလည်တဲ့ အဆင့်။','自然に近い速さの日常会話がだいたいわかるレベル。','You follow most daily conversation at near-natural speed.'),405,84),
@@ -144,7 +144,7 @@ def pricing():
     ("「Contact Admin」 ကို နှိပ်ပါ။ User ID နဲ့ Plan အလိုလို ပါသွားပါမယ်။ Admin က ဈေးနှုန်းနဲ့ ငွေလွှဲရန် အချက်အလက် ပို့ပေးပါမယ်။ ငွေလွှဲပြီးရင် screenshot ပို့ပါ","「Contact Admin」をタップ。ユーザーIDとプランが入力済みです。料金と送金先をご案内します。送金後にスクショを送ってください","Tap “Contact Admin”. Your User ID and plan are filled in. The admin sends the price and payment details. Then send the transfer screenshot"),
     ("ရလာတဲ့ Activation code ကို Pro မှာ ထည့်ပါ (ပုံမှန် ၃ ရက်အတွင်း)","届いたコードをProに入力（通常3日以内）","Enter the activation code in Pro (usually within 3 days)")]
     return f'''<section class="d-s" id="pricing"><h2>{L("Free နဲ့ Pro","無料とPro","Free and Pro")}</h2><div class="d-pr"><table><thead><tr><th></th><th>Free</th><th>👑 Pro</th></tr></thead><tbody>{''.join(f"<tr><td>{L(*a)}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in R)}</tbody></table>
-<div class="d-pl"><ul>{''.join(f"<li{' class=b' if o=='-33%' else ''}><b>{L(*a)}</b>{f'<i>{o}</i>' if o else ''}</li>" for a,o in P)}</ul><a class="d-bt" href="https://t.me/DokodemoNihongo" {X}>{L("ဈေးနှုန်းကို Team ထံ မေးမယ်","料金をTeamに聞く","Ask the Team for the price")} ›</a>
+<div class="d-pl"><ul>{''.join(f"<li{' class=b' if o=='-33%' else ''}><b>{L(*a)}</b>{f'<i>{o}</i>' if o else ''}</li>" for a,o in P)}</ul><a class="d-bt" href="https://t.me/DokodemoOfficial" {X}>{L("ဈေးနှုန်းကို Team ထံ မေးမယ်","料金をTeamに聞く","Ask the Team for the price")} ›</a>
 <details><summary>{L("🎁 Pro ကို ၃ ရက် အခမဲ့ စမ်းနည်း","🎁 Proを3日間無料で試す","🎁 Try Pro free for 3 days")}</summary><p>{L("Google ဒါမှမဟုတ် Email နဲ့ ပထမဆုံး Login ဝင်ရင် Pro ကို ၃ ရက် အခမဲ့ သုံးရပါတယ်။ ပြီးရင် Free ကို အလိုလို ပြန်ရောက်ပြီး ငွေ မဖြတ်ပါ။","Googleまたはメールで初めてログインすると、Proを3日間無料で使えます。その後は自動で無料版に戻り、課金はありません。","Log in for the first time with Google or email and get Pro free for 3 days. After that you go back to Free and nothing is charged.")}</p></details>
 <details><summary>{L("💳 ငွေပေးနည်း","💳 お支払い方法","💳 How to pay")}</summary><ol>{''.join(f"<li>{L(*a)}</li>" for a in S)}</ol></details></div></div></section>'''
 def tiles():
@@ -164,7 +164,7 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='4'
+    VER='5'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
