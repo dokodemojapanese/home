@@ -29,7 +29,18 @@ JLPT=[('模',('စမ်းသပ် စာမေးပွဲ','模擬試験','M
 GROUPS=[('学',('လေ့လာ','学ぶ','Learn'),('စာလုံး၊ စကားလုံး၊ သဒ္ဒါ','文字・ことば・文法','Letters, words, grammar'),'#1F3A68',LEARN),
 ('練',('လေ့ကျင့်','練習','Practice'),('ဖြေရင်း မှတ်မိအောင်','解いて覚える','Answer to remember'),'#E3262B',PRAC),
 ('試',('JLPT','JLPT','JLPT'),('စာမေးပွဲ ပြင်ဆင်ရန်','試験対策','Get ready for the exam'),'#1B7F5C',JLPT)]
-LOGO='<img src="/logo.svg" alt="" width="34" height="34"><span>Dok<i class="d-o">o</i>demo Nih<i class="d-o h">o</i>ngo</span>'
+LOGO='<img src="/logo.svg" alt="" width="34" height="34"><span class="d-lt"><span>Dok<i class="d-o">o</i>demo Nih<i class="d-o h">o</i>ngo</span><small lang="ja">どこでも日本語</small></span>'
+COPY='<div class="d-cp"><img src="/logo.svg" alt="Dokodemo Nihongo logo" width="36" height="36"><div>© 2026 Dokodemo Nihongo. All rights reserved. · dokodemonihongo.com<small lang="ja">どこでも日本語</small></div></div>'
+SKIP=re.compile(r'(<!--.*?-->|<(script|style|svg|title|textarea|option)\b.*?</\2>|<(?:"[^"]*"|\'[^\']*\'|[^"\'>])*>)',re.S|re.I)
+def red(t):
+    """Every visible "Dokodemo" gets the red o (safe to run again). Inside emails, @names and addresses only the letter is red, so they stay readable."""
+    out=[];i=0
+    def f(m):
+        w=m[0];pre=m.string[max(0,m.start()-1):m.start()];post=m.string[m.end():m.end()+1]
+        tight=w[0]=='d' or re.match(r'[A-Za-z0-9@/._]',pre) or re.match(r'[A-Za-z0-9@/_]',post)
+        return f'{w[:3]}<dk-r>o</dk-r>demo' if tight else '<dk-w>Dok<dk-o>o</dk-o>demo</dk-w>'
+    for m in SKIP.finditer(t): out.append(re.sub('[Dd]okodemo',f,t[i:m.start()]));out.append(m[0]);i=m.end()
+    out.append(re.sub('[Dd]okodemo',f,t[i:]));return ''.join(out)
 def menu(g):
     return f'<details><summary>{L(*g[1])}</summary><div class="d-pan" style="--c:{g[3]}">'+''.join(f'<a href="{u}"><em>{k}</em><span><b>{L(*t)}{" 👑" if p else ""}</b><small>{L(*n)}</small></span></a>' for k,t,n,u,p in g[4])+'</div></details>'
 def header(home):
@@ -55,7 +66,7 @@ def footer():
     col=lambda g:f'<div><h3>{L(*g[1])}</h3><ul>'+''.join(f'<li><a href="{u}">{L(*t)}</a></li>' for _,t,_,u,_ in g[4])+'</ul></div>'
     lv='<div><h3>'+L('အဆင့်','レベル','Levels')+'</h3><ul>'+''.join(f'<li><a href="/n{n}.html">N{n}</a></li>' for n in (5,4,3,2,1))+'</ul></div>'
     return f'''<footer class="d-ft"><div class="d-fi"><div class="d-fg"><div><a class="d-logo" href="/">{LOGO}</a><p>{L("မြန်မာ ကျောင်းသားတွေအတွက် ဂျပန်စာ လေ့လာရေး website နဲ့ app။ N5 ကနေ N1 အထိ။","ミャンマーの学習者のための日本語学習サイトとアプリ。N5からN1まで。","A Japanese-learning website and app for Myanmar learners, from N5 to N1.")}</p>%s</div>{lv}{''.join(col(g) for g in GROUPS)}</div>
-<div class="d-fb"><nav><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/delete-account.html">Delete account</a><a href="mailto:JapaneseDokodemo@gmail.com">Contact Us</a></nav>© 2026 Dokodemo Nihongo. All rights reserved. · dokodemonihongo.com<br>JMdict / KANJIDIC2 © EDRDG (CC BY-SA 4.0) · KanjiVG © Ulrich Apel (CC BY-SA 3.0)%s</div></div></footer>'''
+<div class="d-fb"><nav><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/delete-account.html">Delete account</a><a href="mailto:JapaneseDokodemo@gmail.com">Contact Us</a></nav>{COPY}%s</div></div></footer>'''
 def line():
     st=[('kana',A+'go=hira','あ',('ဟီရာဂါနာ・ခါတခါနာ','ひらがな・カタカナ','Hiragana &amp; katakana'),('စာလုံးနဲ့ အသံထွက်','文字と発音','Letters and sounds')),
     ('kotoba',A+'tab=words&amp;jl=5&amp;jt=kotoba','語',('N5 စကားလုံး','N5 語彙','N5 words'),('နေ့စဉ်သုံး စကားလုံးများ','毎日使うことば','Everyday vocabulary')),
@@ -73,7 +84,7 @@ def study():
 # JLPT facts: jlpt.jp (test sections, results). Checked 2026-12-19.
 V=('文字・語彙','စာလုံးနဲ့ စကားလုံး','Vocabulary');G=('文法・読解','သဒ္ဒါနဲ့ စာဖတ်','Grammar and reading');VG=('文字・語彙・文法・読解','စကားလုံး၊ သဒ္ဒါနဲ့ စာဖတ်','Vocabulary, grammar and reading');C=('聴解','နားထောင်','Listening')
 EX={5:([(V,20),(G,40),(C,30)],80),4:([(V,25),(G,55),(C,35)],90),3:([(V,30),(G,70),(C,40)],95),2:([(VG,105),(C,50)],90),1:([(VG,110),(C,55)],100)}
-def level(n):
+def level(n,crd):
     nm,ds,kj,gr=LV[n];ex,ps=EX[n];tot=sum(m for _,m in ex);a=A+f'tab=words&amp;jl={n}&amp;jt='
     cards=[('語',('စကားလုံး','語彙','Vocabulary'),('အသံထွက်နဲ့ မြန်မာအဓိပ္ပာယ်','発音とミャンマー語訳','With sound and meaning'),a+'kotoba'),
     ('漢',(f'ခန်းဂျီး {MM(kj)} လုံး',f'漢字 {kj}字',f'{kj} kanji'),('သင်ခန်းစာအလိုက် ရေးနည်းပါ','レッスン形式・書き順つき','In lessons, with stroke order'),a+'kanji'),
@@ -112,7 +123,7 @@ def level(n):
 <table class="d-tb"><thead><tr><th>{L("အမှတ်ပေးပိုင်း","得点区分","Scoring section")}</th><th>{L("အနည်းဆုံး / အပြည့်","基準点 / 満点","Minimum / full")}</th></tr></thead><tbody>{prow}</tbody><tfoot><tr><td>{L("အောင်မှတ်","合格点","Pass mark")}</td><td>{ps} / 180</td></tr></tfoot></table></div>
 <p class="d-src">{L("ရင်းမြစ်","出典","Source")}: <a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a> (2026-12)</p></section>
 <section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main>
-{footer()%("","")}
+{footer()%("",crd)}
 <script src="/site.js?v=VER"></script></body></html>
 '''
 X='target="_blank" rel="noopener"'
@@ -152,10 +163,10 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='2'
+    VER='3'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
     t=re.sub(r'/site\.(css|js)\?v=\w+',lambda m:f'/site.{m[1]}?v={VER}',t)
-    open('index.html','w',encoding='utf8',newline='').write(t)
-    for n in LV: open(f'n{n}.html','w',encoding='utf8').write(level(n).replace('v=VER','v='+VER))
+    open('index.html','w',encoding='utf8',newline='').write(red(t))
+    for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(level(n,crd).replace('v=VER','v='+VER)))

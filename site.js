@@ -15,6 +15,17 @@ if(B.classList.contains('d-p')){
  d.addEventListener('click',function(e){var b=e.target.closest('.d-lang button');if(b)setL(b.dataset.set)});
 }
 
+/* red o for text that scripts add later (tools/build.py does the same for the page itself) */
+function red(n){
+ if(n.nodeType===3){var p=n.parentNode,s=n.nodeValue;if(!p||!/dokodemo/i.test(s)||!/[Dd]okodemo/.test(s)||(p.closest&&p.closest('script,style,svg,textarea,option,title,[contenteditable]')))return;
+  var f=d.createDocumentFragment(),i=0,m,r=/[Dd]okodemo/g;
+  while((m=r.exec(s))){var a=s.charAt(m.index-1),z=s.charAt(m.index+8),q=m[0][0]==='d'||/[A-Za-z0-9@\/._]/.test(a)||/[A-Za-z0-9@\/_]/.test(z),w=q?f:d.createElement('dk-w'),o=d.createElement(q?'dk-r':'dk-o');
+   f.appendChild(d.createTextNode(s.slice(i,m.index)));o.textContent='o';w.appendChild(d.createTextNode(m[0].slice(0,3)));w.appendChild(o);w.appendChild(d.createTextNode('demo'));if(!q)f.appendChild(w);i=m.index+8}
+  f.appendChild(d.createTextNode(s.slice(i)));p.replaceChild(f,n)}
+ else if(n.nodeType===1&&/dokodemo/i.test(n.textContent)){var k=d.createTreeWalker(n,4),l=[];while(k.nextNode())l.push(k.currentNode);l.forEach(red)}
+}
+red(B);new MutationObserver(function(a){a.forEach(function(x){if(x.type==='characterData')red(x.target);else [].forEach.call(x.addedNodes,red)})}).observe(B,{childList:true,subtree:true,characterData:true});
+
 /* header */
 var h=E('hd'),bg=E('bg'),ds=h?[].slice.call(h.querySelectorAll('.d-nav details')):[];
 function shut(){if(!h)return;h.classList.remove('open');d.documentElement.classList.remove('d-lock');if(bg){bg.textContent='☰';bg.setAttribute('aria-expanded','false')}}

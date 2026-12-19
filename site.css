@@ -239,3 +239,12 @@ header#hd.d-sh.open{background:#fff!important}
 .d-te b{overflow-wrap:normal;word-break:keep-all}
 @media(max-width:480px){#all .cat .cn{gap:4px!important;white-space:nowrap}#all .cat .cn b{font-size:14.5px!important}#all .cat .cn em{font-size:11.5px!important;padding:0 6px!important}.d-all li small{display:none}.d-all li a{padding:8px 6px}}
 .d-ft .crd{padding-left:0!important;padding-right:0!important;width:auto!important;border-top:0!important;margin-top:0!important}.d-ft .crd summary{padding-left:0!important}
+
+/* brand: red o everywhere, Japanese name under the logo, logo before our copyright line */
+dk-w{white-space:nowrap}dk-o{display:inline-block;width:.66em;height:.66em;border-radius:50%;background:#E3262B;vertical-align:-.02em;margin:0 .04em;color:transparent;overflow:hidden;line-height:.66em}dk-r{color:#E3262B;font-weight:800}
+.d-ft dk-r{color:#FF6B6B}
+.d-lt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.d-lt small{font-size:10.5px;font-weight:700;letter-spacing:.3em;line-height:1.3;margin-top:3px;color:var(--d-mute)}.d-ft .d-lt small{font-size:12px;color:#AFBCD6}
+.d-cp{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.d-cp img{flex:none;width:36px;height:36px;border-radius:9px;border:1px solid #3A4C73}.d-cp small{display:block;font-size:12px;letter-spacing:.22em;line-height:1.5;color:#AFBCD6}
+@media(min-width:961px){.d-nav>details:last-child>.d-pan{left:auto;right:-230px}}
+.d-p .crd{border-top:1px solid #2C3C5E;margin-top:10px;padding-top:10px}.d-p .crd summary{cursor:pointer;font-weight:700}.d-p .crd ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
