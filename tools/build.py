@@ -69,7 +69,7 @@ def study():
     return f'''<section class="d-s" id="study"><h2>{L("ဘယ်ကနေ စမလဲ","どこからはじめる？","Where do I start?")}</h2><p class="d-sub">{L("အစကနေ စမယ်ဆို ဒီလမ်းကြောင်းအတိုင်း သွားပါ။ Login မလိုပါ။","はじめての方はこの順番で。ログインは不要です。","New to Japanese? Follow this line. No login needed.")}</p>{line()}</section>
 <section class="d-s" id="lvs"><h2>{L("ကိုယ့်အဆင့်ကို ရွေးပါ","レベルを選ぶ","Choose your level")}</h2><p class="d-sub">{L("JLPT အဆင့် ၅ ဆင့်ရှိပါတယ်။ N5 က အလွယ်ဆုံး၊ N1 က အခက်ဆုံးပါ။","JLPTは5つのレベル。N5がいちばんやさしく、N1がいちばん難しいです。","The JLPT has five levels. N5 is the easiest and N1 is the hardest.")}</p>{levels()}</section>
 <section class="d-s" id="today"><h2>{TD[0]}</h2><p class="d-sub">{TD[1]}</p><div id="td" aria-live="polite"></div></section>
-<section class="d-s" id="lines" style="padding-bottom:90px"><h2>{L("ဘာတွေ လေ့လာလို့ရလဲ","できること","What you can study")}</h2><p class="d-sub">{L("လိုင်း ၃ လိုင်း။ လေ့လာ၊ လေ့ကျင့်၊ ပြီးရင် JLPT ဖြေကြည့်ပါ။","3つの路線で。学んで、練習して、JLPTに挑戦。","Three lines: learn, practise, then try the JLPT.")}</p>{ev}<p class="d-key">{L("👑 = Pro အပိုင်း။ ရှေ့ပိုင်းကို အခမဲ့ ကြည့်လို့ရပါတယ်။","👑 = Proの内容。はじめの部分は無料で見られます。","👑 = part of Pro. You can preview the first part for free.")}</p></section>'''
+<section class="d-s" id="lines" ><h2>{L("ဘာတွေ လေ့လာလို့ရလဲ","できること","What you can study")}</h2><p class="d-sub">{L("လိုင်း ၃ လိုင်း။ လေ့လာ၊ လေ့ကျင့်၊ ပြီးရင် JLPT ဖြေကြည့်ပါ။","3つの路線で。学んで、練習して、JLPTに挑戦。","Three lines: learn, practise, then try the JLPT.")}</p>{ev}<p class="d-key">{L("👑 = Pro အပိုင်း။ ရှေ့ပိုင်းကို အခမဲ့ ကြည့်လို့ရပါတယ်။","👑 = Proの内容。はじめの部分は無料で見られます。","👑 = part of Pro. You can preview the first part for free.")}</p></section>'''
 # JLPT facts: jlpt.jp (test sections, results). Checked 2026-12-19.
 V=('文字・語彙','စာလုံးနဲ့ စကားလုံး','Vocabulary');G=('文法・読解','သဒ္ဒါနဲ့ စာဖတ်','Grammar and reading');VG=('文字・語彙・文法・読解','စကားလုံး၊ သဒ္ဒါနဲ့ စာဖတ်','Vocabulary, grammar and reading');C=('聴解','နားထောင်','Listening')
 EX={5:([(V,20),(G,40),(C,30)],80),4:([(V,25),(G,55),(C,35)],90),3:([(V,30),(G,70),(C,40)],95),2:([(VG,105),(C,50)],90),1:([(VG,110),(C,55)],100)}
@@ -115,14 +115,47 @@ def level(n):
 {footer()%("","")}
 <script src="/site.js?v=VER"></script></body></html>
 '''
+X='target="_blank" rel="noopener"'
+def dialog(): return f'''<section id="mdlg" class="d-dlg"><h2>{L("စကားပြော ၂၅,၀၀၀ ကျော်","会話 25,000文以上","25,000+ dialog lines")}</h2><p>{L("ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင်၊ ဈေးဝယ်။ နေရာအလိုက် တကယ်သုံးတဲ့ စကား။","病院・銀行・職場・買い物。場所別の、本当に使う会話。","Hospital, bank, work, shopping: real phrases for real places.")}</p>
+<div class="d-cb"><span lang="ja">すみません、駅はどこですか。<small>{L("တဆိတ်လောက်၊ ဘူတာ ဘယ်မှာလဲ။","","Excuse me, where is the station?")}</small></span><span class="r" lang="ja">まっすぐ行って、右です。<small>{L("တည့်တည့်သွားပြီး ညာဘက်မှာပါ။","","Go straight. It is on the right.")}</small></span></div>
+<a class="d-bt" href="{A}tab=talk">{L("စကားပြော ဖွင့်မယ်","会話を開く","Open Dialog")} ›</a></section>'''
+def pricing():
+    yes=lambda a:f'<i class="y">✓</i>{L(*a)}'
+    R=[(("ကာနာ၊ အဘိဓာန်","かな・辞書","Kana, dictionary"),yes(("အကုန်","すべて","All")),yes(("အကုန်","すべて","All"))),
+    (("JLPT N5–N1 သင်ခန်းစာ","JLPT N5〜N1 レッスン","JLPT N5–N1 lessons"),L("အစပိုင်း အစမ်း","はじめの部分のみ","First lessons"),yes(("အကုန်","すべて","All"))),
+    (("Discovery၊ Dialog ကတ်","Discovery・Dialog のカード","Discovery and Dialog cards"),L("👑 မပါတဲ့ကတ်","👑のないカード","Cards without 👑"),yes(("အကုန်","すべて","All"))),
+    (("စမ်းသပ်စာမေးပွဲ၊ Quiz၊ ဂိမ်း","模試・クイズ・ゲーム","Mock exams, quizzes, games"),'<i class="n">–</i>',yes(("ပါ","あり","Yes"))),
+    (("Podcast၊ ပုံပြင်၊ TextMe၊ 敬語","Podcast・物語・TextMe・敬語","Podcast, stories, TextMe, keigo"),'<i class="n">–</i>',yes(("ပါ","あり","Yes")))]
+    P=[(("၁ လ","1か月","1 month"),""),(("၃ လ","3か月","3 months"),"-7%"),(("၆ လ","6か月","6 months"),"-13%"),(("၁၂ လ","12か月","12 months"),"-33%")]
+    S=[("App ထဲက 👑 Pro ကို နှိပ်ပြီး Plan ရွေးပါ","アプリの👑Proを開き、プランを選ぶ","Open 👑 Pro in the app and choose a plan"),
+    ("ငွေပေးချေမယ့် နည်း ရွေးပါ။ ယန်း (PayPay၊ PayPal) / ကျပ် (KBZPay၊ AYA Pay၊ Wave Pay)","お支払い方法を選ぶ。日本円（PayPay・PayPal）／チャット（KBZPay・AYA Pay・Wave Pay）","Choose how to pay: yen (PayPay, PayPal) or kyat (KBZPay, AYA Pay, Wave Pay)"),
+    ("「Contact Admin」 ကို နှိပ်ပါ။ User ID နဲ့ Plan အလိုလို ပါသွားပါမယ်။ Admin က ဈေးနှုန်းနဲ့ ငွေလွှဲရန် အချက်အလက် ပို့ပေးပါမယ်။ ငွေလွှဲပြီးရင် screenshot ပို့ပါ","「Contact Admin」をタップ。ユーザーIDとプランが入力済みです。料金と送金先をご案内します。送金後にスクショを送ってください","Tap “Contact Admin”. Your User ID and plan are filled in. The admin sends the price and payment details. Then send the transfer screenshot"),
+    ("ရလာတဲ့ Activation code ကို Pro မှာ ထည့်ပါ (ပုံမှန် ၃ ရက်အတွင်း)","届いたコードをProに入力（通常3日以内）","Enter the activation code in Pro (usually within 3 days)")]
+    return f'''<section class="d-s" id="pricing"><h2>{L("Free နဲ့ Pro","無料とPro","Free and Pro")}</h2><div class="d-pr"><table><thead><tr><th></th><th>Free</th><th>👑 Pro</th></tr></thead><tbody>{''.join(f"<tr><td>{L(*a)}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in R)}</tbody></table>
+<div class="d-pl"><ul>{''.join(f"<li{' class=b' if o=='-33%' else ''}><b>{L(*a)}</b>{f'<i>{o}</i>' if o else ''}</li>" for a,o in P)}</ul><a class="d-bt" href="https://t.me/DokodemoNihongo" {X}>{L("ဈေးနှုန်းကို Team ထံ မေးမယ်","料金をTeamに聞く","Ask the Team for the price")} ›</a>
+<details><summary>{L("🎁 Pro ကို ၃ ရက် အခမဲ့ စမ်းနည်း","🎁 Proを3日間無料で試す","🎁 Try Pro free for 3 days")}</summary><p>{L("Google ဒါမှမဟုတ် Email နဲ့ ပထမဆုံး Login ဝင်ရင် Pro ကို ၃ ရက် အခမဲ့ သုံးရပါတယ်။ ပြီးရင် Free ကို အလိုလို ပြန်ရောက်ပြီး ငွေ မဖြတ်ပါ။","Googleまたはメールで初めてログインすると、Proを3日間無料で使えます。その後は自動で無料版に戻り、課金はありません。","Log in for the first time with Google or email and get Pro free for 3 days. After that you go back to Free and nothing is charged.")}</p></details>
+<details><summary>{L("💳 ငွေပေးနည်း","💳 お支払い方法","💳 How to pay")}</summary><ol>{''.join(f"<li>{L(*a)}</li>" for a in S)}</ol></details></div></div></section>'''
+def tiles():
+    T=[("字",("ခန်းဂျီး ၁၅,၀၀၀ ကျော်","漢字 15,000字以上","15,000+ kanji"),("ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်","書き順・読み・意味","Strokes, readings, meanings"),A+"tab=words&amp;jl=5&amp;jt=kanji",""),
+    ("暦",("မြန်မာ ပြက္ခဒိန်","ミャンマー暦","Myanmar calendar"),("ဥပုသ်နေ့၊ ရုံးပိတ်ရက်","祝日・行事","Holidays and festivals"),A+"tab=home&amp;p=calendar",""),
+    ("▶",("Video သင်ခန်းစာ","動画レッスン","Video lessons"),("YouTube","YouTube","YouTube"),"https://www.youtube.com/@DokodemoNihongo",X),
+    ("圏",("အင်တာနက် မရှိလည်း ရ","オフラインでも使える","Works offline"),("တစ်ခါ ဖွင့်ထားပြီးရင်","一度開けばOK","After you open it once"),A+"tab=home","")]
+    return '<div class="d-ti">'+''.join(f'<a href="{u}" {x}><em lang="ja">{k}</em><span><b>{L(*a)}</b><small>{L(*b)}</small></span></a>' for k,a,b,u,x in T)+'</div>'
+def tester():
+    S=[(("Google Group ကို Join ပါ","Googleグループに参加","Join the Google Group"),("Android ဖုန်းထဲက Gmail နဲ့","AndroidのGmailで","With the Gmail on your Android"),"https://groups.google.com/g/dokodemo-testers"),
+    (("Become a tester နှိပ်ပါ","「Become a tester」を押す","Tap Become a tester"),("Tester link ကို ဖွင့်ပြီး","テスターリンクで","On the tester link"),"https://play.google.com/apps/testing/com.dokodemo.japanese"),
+    (("Install လုပ်ပါ","インストール","Install"),("Google Play ကနေ","Google Playから","From Google Play"),"https://play.google.com/store/apps/details?id=com.dokodemo.japanese"),
+    (("၁၄ ရက် ထားပေးပါ","14日間そのままに","Keep it for 14 days"),("ရံဖန်ရံခါ ဖွင့်ပေးပါ","ときどき開いてください","Open it now and then"),"")]
+    li=''.join('<li>'+(f'<a href="{u}" {X}>' if u else '<div>')+f'<em>{i}</em><b>{L(*a)}</b><small>{L(*b)}</small>'+('</a>' if u else '</div>')+'</li>' for i,(a,b,u) in enumerate(S,1))
+    return f'''<section class="d-s" id="tester"><div class="d-te"><div><h2>{L("Android app ရယူနည်း","Androidアプリの入手","Get the Android app")}</h2><p>{L("အခု Google Play မှာ စမ်းသပ်ဆဲ (Closed test) မို့ ဒီ ၄ ဆင့်နဲ့ ရယူပါ။ Website နဲ့ အကောင့်တူရင် Pro နဲ့ မှတ်တမ်း အတူတူ သုံးရပါတယ်။","現在はGoogle Playでテスト中（Closed test）です。次の4ステップで入手できます。同じアカウントなら、Proや記録はサイトと共通です。","The app is in a closed test on Google Play, so follow these 4 steps. With the same account, Pro and your progress are shared with the website.")}</p></div><ol>{li}</ol><a class="d-hl" href="https://t.me/DokodemoNihongoBot" {X}>{L("အကူအညီ လိုရင် Telegram မှာ မေးပါ","困ったときはTelegramへ","Need help? Ask on Telegram")} ›</a></div></section>'''
 def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='1'
+    VER='2'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
-    t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd))
+    t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
     t=re.sub(r'/site\.(css|js)\?v=\w+',lambda m:f'/site.{m[1]}?v={VER}',t)
     open('index.html','w',encoding='utf8',newline='').write(t)
     for n in LV: open(f'n{n}.html','w',encoding='utf8').write(level(n).replace('v=VER','v='+VER))
