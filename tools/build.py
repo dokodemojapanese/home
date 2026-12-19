@@ -102,7 +102,7 @@ def study():
 # JLPT facts: jlpt.jp (test sections, results). Checked 2026-12-19.
 V=('文字・語彙','စာလုံးနဲ့ စကားလုံး','Vocabulary');G=('文法・読解','သဒ္ဒါနဲ့ စာဖတ်','Grammar and reading');VG=('文字・語彙・文法・読解','စကားလုံး၊ သဒ္ဒါနဲ့ စာဖတ်','Vocabulary, grammar and reading');C=('聴解','နားထောင်','Listening')
 EX={5:([(V,20),(G,40),(C,30)],80),4:([(V,25),(G,55),(C,35)],90),3:([(V,30),(G,70),(C,40)],95),2:([(VG,105),(C,50)],90),1:([(VG,110),(C,55)],100)}
-XML='<script>(function(){try{var d=new Date(),p=/[?&]xmas=1/.test(location.search),o=0;try{if(p)localStorage.removeItem(\'dk.xm\');o=localStorage.getItem(\'dk.xm\')===\'0\'}catch(e){}window.XMD=p||(d.getMonth()===11&&d.getDate()<26);if(window.XMD&&!o){document.documentElement.classList.add(\'xm\');document.write(\'<link rel="stylesheet" href="/xm/xm.css?v=VER">\')}}catch(e){}})()</script>'  # December look
+XML='<script>(function(){try{var d=new Date(),m=d.getMonth(),a=d.getDate(),q=(location.search.match(/[?&]fes=(xm|ye|n1|ind)/)||[])[1]||(/[?&]xmas=1/.test(location.search)?\'xm\':\'\'),s=q||(m===11?(a<26?\'xm\':\'ye\'):m===0&&a<8?(a===4?\'ind\':\'n1\'):\'\'),g=s===\'xm\'?\'xm\':\'ny\',k=\'dk.\'+g,o=0;window.XMD=s;if(!s)return;try{if(q)localStorage.removeItem(k);o=localStorage.getItem(k)===\'0\'}catch(e){}if(!o){var c=document.documentElement.classList;c.add(\'fes\',g);c.add(s);document.write(\'<link rel="stylesheet" href="/\'+g+\'/\'+g+\'.css?v=VER">\')}}catch(e){}})()</script>'  # seasonal look
 def level(n,crd):
     nm,ds,kj,gr=LV[n];ex,ps=EX[n];tot=sum(m for _,m in ex);a=A+f'tab=words&amp;jl={n}&amp;jt='
     cards=[('語',('စကားလုံး','語彙','Vocabulary'),('အသံထွက်နဲ့ မြန်မာအဓိပ္ပာယ်','発音とミャンマー語訳','With sound and meaning'),a+'kotoba'),
@@ -183,7 +183,7 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='9'
+    VER='10'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
