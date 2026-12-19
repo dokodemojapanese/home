@@ -31,6 +31,23 @@ GROUPS=[('学',('လေ့လာ','学ぶ','Learn'),('စာလုံး၊ စ�
 ('試',('JLPT','JLPT','JLPT'),('စာမေးပွဲ ပြင်ဆင်ရန်','試験対策','Get ready for the exam'),'#1B7F5C',JLPT)]
 LOGO='<img src="/logo.svg" alt="" width="34" height="34"><span class="d-lt"><span>Dok<i class="d-o">o</i>demo Nih<i class="d-o h">o</i>ngo</span><small lang="ja">どこでも日本語</small></span>'
 COPY='<div class="d-cp"><img src="/logo.svg" alt="Dokodemo Nihongo logo" width="36" height="36"><div>© 2026 Dokodemo Nihongo. All rights reserved.</div></div>'
+from PIL import Image
+def doko(k,m='',j='',e='',c='',h=''):
+    """Doko Sensei as a tappable picture. k = file name in /doko, then his line in my/ja/en."""
+    w,hh=Image.open(f'doko/{k}.webp').size
+    return f'<button type="button" class="dk{c}" aria-label="ドコ先生"{f' style="--h:{h}px"' if h else ""}>'+(f'<span class="sy" aria-live="polite">{L(m,j,e)}</span>' if m else '')+f'<img src="/doko/{k}.webp" width="{w}" height="{hh}" alt="" loading="lazy"></button>'
+DK={'study':('point','ဒီကနေ စမယ်!','ここからスタート！','Start here!'),'lvs':('ask','ဘယ်အဆင့်လဲ?','どのレベルかな？','Which level are you?'),
+'today':('brush','ဒီနေ့ တစ်လုံးတော့ မှတ်မယ်နော်','今日もひとつ覚えよう','Let’s learn one today'),'lines':('books','အကုန် ပြင်ထားပေးတယ်','ぜんぶ用意したよ','I have it all ready'),
+'pricing':('master','Pro နဲ့ဆို အကုန်ပွင့်တယ်','Proなら全部使えるよ','Pro opens everything'),'all':('jump','တစ်ခုချင်း နှိပ်ကြည့်နော်','タップしてみて！','Tap one and see'),
+'exam':('exam','အချိန်ကို သတိထားနော်','時間配分に気をつけて','Watch the clock'),'faq':('idea','မေးချင်တာ ဖြေပေးမယ်','質問に答えるよ','I’ll answer that'),'less':('thumb','အပေါ်ကနေ စလိုက်','上から順番にね','Start from the top')}
+LVD={5:'egg',4:'read',3:'listen',2:'fight',1:'trophy'}
+def heads(t):
+    """Puts Doko Sensei beside each section heading listed in DK (safe to run again)."""
+    def f(m):
+        k=m[2]
+        if k not in DK: return m[0]
+        return m[1]+'<div class="dk-h"><div>'+m[3]+'</div>'+doko(*DK[k])+'</div>'
+    return re.sub(r'(<section (?:class="d-s[^"]*" id="(\w+)"|id="all" class="d-s") ?>)(<h2>.*?</h2>(?:<p class="d-sub">.*?</p>)?)',lambda m:f(m) if m[2] else m[1]+'<div class="dk-h"><div>'+m[3]+'</div>'+doko(*DK['all'])+'</div>',t,flags=re.S)
 SKIP=re.compile(r'(<!--.*?-->|<(script|style|svg|title|textarea|option)\b.*?</\2>|<(?:"[^"]*"|\'[^\']*\'|[^"\'>])*>)',re.S|re.I)
 def red(t):
     """Every visible "Dokodemo" gets the red o (safe to run again). Inside emails, @names and addresses only the letter is red, so they stay readable."""
@@ -67,14 +84,14 @@ def footer():
     col=lambda g:f'<div><h3>{L(*g[1])}</h3><ul>'+''.join(f'<li><a href="{u}">{L(*t)}</a></li>' for _,t,_,u,_ in g[4])+'</ul></div>'
     lv='<div><h3>'+L('အဆင့်','レベル','Levels')+'</h3><ul>'+''.join(f'<li><a href="/n{n}.html">N{n}</a></li>' for n in (5,4,3,2,1))+'</ul></div>'
     return f'''<footer class="d-ft"><div class="d-fi"><div class="d-fg"><div><a class="d-logo" href="/">{LOGO}</a><p>{L("မြန်မာ ကျောင်းသားတွေအတွက် ဂျပန်စာ လေ့လာရေး website နဲ့ app။ N5 ကနေ N1 အထိ။","ミャンマーの学習者のための日本語学習サイトとアプリ。N5からN1まで。","A Japanese-learning website and app for Myanmar learners, from N5 to N1.")}</p>%s</div>{lv}{''.join(col(g) for g in GROUPS)}</div>
-<div class="d-fb"><nav><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/delete-account.html">Delete account</a><a href="mailto:JapaneseDokodemo@gmail.com">Contact Us</a></nav>{COPY}%s</div></div></footer>'''
+<div class="d-fb dk-c">{doko("wave","မနက်ဖြန်လည်း လာခဲ့နော်!","また明日ね！","See you tomorrow!")}<nav><a href="/about.html">About Us</a><a href="/privacy.html">Privacy Policy</a><a href="/delete-account.html">Delete account</a><a href="mailto:JapaneseDokodemo@gmail.com">Contact Us</a></nav>{COPY}%s</div></div></footer>'''
 def line():
     st=[('kana',A+'go=hira','あ',('ဟီရာဂါနာ・ခါတခါနာ','ひらがな・カタカナ','Hiragana &amp; katakana'),('စာလုံးနဲ့ အသံထွက်','文字と発音','Letters and sounds')),
     ('kotoba',A+'tab=words&amp;jl=5&amp;jt=kotoba','語',('N5 စကားလုံး','N5 語彙','N5 words'),('နေ့စဉ်သုံး စကားလုံးများ','毎日使うことば','Everyday vocabulary')),
     ('kanji',A+'tab=words&amp;jl=5&amp;jt=kanji','漢',('N5 ခန်းဂျီး','N5 漢字','N5 kanji'),('အသံ၊ အဓိပ္ပာယ်၊ ရေးနည်း','読み・意味・書き順','Readings, meanings, strokes')),
     ('listening',A+'tab=words&amp;jl=5&amp;jt=listening','聴',('N5 နားထောင်','N5 聴解','N5 listening'),('စကားဝိုင်း နားထောင်ပြီး ဖြေပါ','会話を聞いて答える','Listen and answer'))]
     return '<ol class="d-ln" id="sln">'+''.join(f'<li data-s="{k}"><a href="{u}"><em data-g="{g}" lang="ja">{g}</em><span class="x"><b>{L(*a)}</b><small>{L(*b)}</small></span><span class="d-st">{L("စမယ်","はじめる","Start")}</span></a></li>' for k,u,g,a,b in st)+'</ol>'
-def levels(): return '<div class="d-lv">'+''.join(f'<a href="/n{n}.html"><img src="/lv{n}.webp" alt="JLPT N{n}" width="400" height="187" loading="lazy"><p>{L(*LV[n][1])}</p><i>{L("N%d အကြောင်း ကြည့်ရန် ›"%n,"N%dを見る ›"%n,"See N%d ›"%n)}</i></a>' for n in (5,4,3,2,1))+'</div>'
+def levels(): return '<div class="d-lv">'+''.join(f'<a href="/n{n}.html"><img src="/lv{n}.webp" alt="JLPT N{n}" width="400" height="187" loading="lazy"><img class="dk-s" src="/doko/{LVD[n]}.webp" alt="" loading="lazy"><p>{L(*LV[n][1])}</p><i>{L("N%d အကြောင်း ကြည့်ရန် ›"%n,"N%dを見る ›"%n,"See N%d ›"%n)}</i></a>' for n in (5,4,3,2,1))+'</div>'
 TD=(L("ယနေ့ လေ့လာရန်","今日の学習","Study today"),L("စကားလုံး ၁၊ ခန်းဂျီး ၁၊ သဒ္ဒါ ၁။ မနက်ဖြန် အသစ် ပြောင်းပါမယ်။","単語・漢字・文法をひとつずつ。明日は新しい内容に変わります。","One word, one kanji, one grammar point. New ones tomorrow."))
 def study():
     ev='<div class="d-all">'+''.join(f'<div style="--c:{g[3]}"><h3><em lang="ja">{g[0]}</em><span>{L(*g[1])}<small>{L(*g[2])}</small></span></h3><ul>'+''.join(f'<li><a href="{u}"><b>{L(*t)}{" 👑" if p else ""}</b><small>{L(*n)}</small></a></li>' for _,t,n,u,p in g[4])+'</ul></div>' for g in GROUPS)+'</div>'
@@ -112,11 +129,11 @@ def level(n,crd):
 <meta name="description" content="JLPT N{n} in Myanmar, Japanese and English: vocabulary, {kj} kanji, {gr} grammar points, reading, listening, test times and pass marks. Start free, no login.">
 <link rel="canonical" href="https://dokodemonihongo.com/n{n}.html"><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="JLPT N{n} – Dokodemo Nihongo"><meta property="og:image" content="https://dokodemonihongo.com/lv{n}.webp"><meta property="og:url" content="https://dokodemonihongo.com/n{n}.html">
-<link rel="stylesheet" href="/site.css?v=VER"></head>
+<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"></head>
 <body class="d-p l-my">{header(0)}
-<div class="d-hero"><div class="d-hi"><div class="d-crumb"><a href="/">Home</a> › JLPT</div><h1><b>N{n}</b>{L(*nm)}</h1><p>{L(*ds)}</p><a class="d-cta" href="{first}">{L("အခမဲ့ စလေ့လာမယ်","無料ではじめる","Start free")}</a></div></div>
+<div class="d-hero"><div class="d-hi"><div class="d-crumb"><a href="/">Home</a> › JLPT</div><h1><b>N{n}</b>{L(*nm)}</h1><p>{L(*ds)}</p><a class="d-cta" href="{first}">{L("အခမဲ့ စလေ့လာမယ်","無料ではじめる","Start free")}</a>{doko(LVD[n],*LVT[n],h=230)}</div></div>
 <nav class="d-tabs" aria-label="JLPT"><div>{''.join(f'<a href="/n{x}.html"{" class=on aria-current=page" if x==n else ""}>N{x}</a>' for x in (5,4,3,2,1))}</div></nav>
-<main><section class="d-s"><h2>{L(f"N{n} မှာ လေ့လာရမယ့်အရာ",f"N{n}で学ぶこと",f"What to study for N{n}")}</h2><p class="d-sub">{L("အပေါ်ကနေ အောက်ကို အစဉ်လိုက် လေ့လာရင် အဆင်ပြေဆုံးပါ။","上から順に進めるのがおすすめです。","Working from top to bottom is the easiest way.")}</p>{ls}</section>
+<main><section class="d-s" id="less"><h2>{L(f"N{n} မှာ လေ့လာရမယ့်အရာ",f"N{n}で学ぶこと",f"What to study for N{n}")}</h2><p class="d-sub">{L("အပေါ်ကနေ အောက်ကို အစဉ်လိုက် လေ့လာရင် အဆင်ပြေဆုံးပါ။","上から順に進めるのがおすすめです。","Working from top to bottom is the easiest way.")}</p>{ls}</section>
 <section class="d-s" id="today"><h2>{TD[0]} · N{n}</h2><p class="d-sub">{TD[1]}</p><div id="td" data-lv="{n}" aria-live="polite"></div></section>
 <section class="d-s" id="exam"><h2>{L(f"JLPT N{n} စာမေးပွဲ",f"JLPT N{n} の試験",f"The JLPT N{n} exam")}</h2><p class="d-sub">{L("ဖြေဆိုချိန်နဲ့ အောင်မှတ်။","試験時間と合格点。","Test times and pass marks.")}</p>
 <div class="d-cd"><strong id="cdn">–</strong><span>{L("ရက် လိုပါသေးတယ်","日","days to go")}<b><span data-l="my" data-cd="my"></span><span data-l="ja" data-cd="ja"></span><span data-l="en" data-cd="en"></span></b>{L("နောက် JLPT ရက် (ခန့်မှန်း၊ တရားဝင် ကြေညာချက်ကို စစ်ပါ)","次のJLPT（予想。公式発表をご確認ください）","Next JLPT (expected; check the official announcement)")}</span></div>
@@ -125,10 +142,10 @@ def level(n,crd):
 <p class="d-src">{L("ရင်းမြစ်","出典","Source")}: <a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a> (2026-12)</p></section>
 <section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main>
 {footer()%("",crd)}
-<script src="/site.js?v=VER"></script></body></html>
+<script src="/doko/doko.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
 '''
 X='target="_blank" rel="noopener"'
-def dialog(): return f'''<section id="mdlg" class="d-dlg"><h2>{L("စကားပြော ၂၅,၀၀၀ ကျော်","会話 25,000文以上","25,000+ dialog lines")}</h2><p>{L("ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင်၊ ဈေးဝယ်။ နေရာအလိုက် တကယ်သုံးတဲ့ စကား။","病院・銀行・職場・買い物。場所別の、本当に使う会話。","Hospital, bank, work, shopping: real phrases for real places.")}</p>
+def dialog(): return f'''<section id="mdlg" class="d-dlg dk-c">{doko("talk")}<h2>{L("စကားပြော ၂၅,၀၀၀ ကျော်","会話 25,000文以上","25,000+ dialog lines")}</h2><p>{L("ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင်၊ ဈေးဝယ်။ နေရာအလိုက် တကယ်သုံးတဲ့ စကား။","病院・銀行・職場・買い物。場所別の、本当に使う会話。","Hospital, bank, work, shopping: real phrases for real places.")}</p>
 <div class="d-cb"><span lang="ja">すみません、駅はどこですか。<small>{L("တဆိတ်လောက်၊ ဘူတာ ဘယ်မှာလဲ။","","Excuse me, where is the station?")}</small></span><span class="r" lang="ja">まっすぐ行って、右です。<small>{L("တည့်တည့်သွားပြီး ညာဘက်မှာပါ။","","Go straight. It is on the right.")}</small></span></div>
 <a class="d-bt" href="{A}tab=talk">{L("စကားပြော ဖွင့်မယ်","会話を開く","Open Dialog")} ›</a></section>'''
 def pricing():
@@ -159,15 +176,16 @@ def tester():
     (("Install လုပ်ပါ","インストール","Install"),("Google Play ကနေ","Google Playから","From Google Play"),"https://play.google.com/store/apps/details?id=com.dokodemo.japanese"),
     (("၁၄ ရက် ထားပေးပါ","14日間そのままに","Keep it for 14 days"),("ရံဖန်ရံခါ ဖွင့်ပေးပါ","ときどき開いてください","Open it now and then"),"")]
     li=''.join('<li>'+(f'<a href="{u}" {X}>' if u else '<div>')+f'<em>{i}</em><b>{L(*a)}</b><small>{L(*b)}</small>'+('</a>' if u else '</div>')+'</li>' for i,(a,b,u) in enumerate(S,1))
-    return f'''<section class="d-s" id="tester"><div class="d-te"><div><h2>{L("Android app ရယူနည်း","Androidアプリの入手","Get the Android app")}</h2><p>{L("အခု Google Play မှာ စမ်းသပ်ဆဲ (Closed test) မို့ ဒီ ၄ ဆင့်နဲ့ ရယူပါ။ Website နဲ့ အကောင့်တူရင် Pro နဲ့ မှတ်တမ်း အတူတူ သုံးရပါတယ်။","現在はGoogle Playでテスト中（Closed test）です。次の4ステップで入手できます。同じアカウントなら、Proや記録はサイトと共通です。","The app is in a closed test on Google Play, so follow these 4 steps. With the same account, Pro and your progress are shared with the website.")}</p></div><ol>{li}</ol><a class="d-hl" href="https://t.me/DokodemoNihongoBot" {X}>{L("အကူအညီ လိုရင် Telegram မှာ မေးပါ","困ったときはTelegramへ","Need help? Ask on Telegram")} ›</a></div></section>'''
+    return f'''<section class="d-s" id="tester"><div class="d-te dk-c">{doko("gift")}<div><h2>{L("Android app ရယူနည်း","Androidアプリの入手","Get the Android app")}</h2><p>{L("အခု Google Play မှာ စမ်းသပ်ဆဲ (Closed test) မို့ ဒီ ၄ ဆင့်နဲ့ ရယူပါ။ Website နဲ့ အကောင့်တူရင် Pro နဲ့ မှတ်တမ်း အတူတူ သုံးရပါတယ်။","現在はGoogle Playでテスト中（Closed test）です。次の4ステップで入手できます。同じアカウントなら、Proや記録はサイトと共通です。","The app is in a closed test on Google Play, so follow these 4 steps. With the same account, Pro and your progress are shared with the website.")}</p></div><ol>{li}</ol><a class="d-hl" href="https://t.me/DokodemoNihongoBot" {X}>{L("အကူအညီ လိုရင် Telegram မှာ မေးပါ","困ったときはTelegramへ","Need help? Ask on Telegram")} ›</a></div></section>'''
+LVT={5:('စပြီဟေ့! ဥကနေ ထွက်လာပြီ','はじめの一歩！','Hatching: the first step!'),4:('စာဖတ်ရတာ ပျော်စရာကြီး','読むのが楽しくなるよ','Reading gets fun here'),3:('နားထောင်တာ များများလုပ်','たくさん聞こう','Listen a lot'),2:('ဒီနေ့လည်း တိုက်ပွဲဝင်မယ်!','今日もファイト！','Fight on today!'),1:('ဆုဖလား ယူကြမယ်!','合格をつかもう！','Let’s take the trophy!')}
 def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='5'
+    VER='6'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
-    t=re.sub(r'/site\.(css|js)\?v=\w+',lambda m:f'/site.{m[1]}?v={VER}',t)
-    open('index.html','w',encoding='utf8',newline='').write(red(t))
-    for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(level(n,crd).replace('v=VER','v='+VER)))
+    t=re.sub(r'(/site|/doko/doko)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
+    open('index.html','w',encoding='utf8',newline='').write(red(heads(t)))
+    for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(heads(level(n,crd)).replace('v=VER','v='+VER)))

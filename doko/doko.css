@@ -1,0 +1,39 @@
+/* Doko Sensei, the Dokodemo Nihongo signature. Pictures are ours (same as in the app). */
+.dk{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:flex-end;gap:12px;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.dk:focus-visible{outline:3px solid #1E5BD8;outline-offset:4px;border-radius:18px}
+.dk img,img.dk-s{display:block;width:auto;height:var(--h,104px);transform-origin:50% 100%;animation:dkB 4.2s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+.dk.hop img{animation:dkH .65s cubic-bezier(.3,1.5,.5,1)}
+.dk .sy{position:relative;align-self:center;max-width:230px;background:#EEF2F9;color:#14223D;border-radius:18px;padding:8px 14px;font-size:14px;line-height:1.6;font-weight:600;text-align:left}
+.dk .sy b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;color:#14223D}
+.dk .sy:after{content:"";position:absolute;right:-8px;bottom:16px;border:8px solid transparent;border-right:0;border-left-color:#EEF2F9}
+@keyframes dkB{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-3px)}}
+@keyframes dkH{0%{transform:scale(1)}30%{transform:translateY(-16px) scale(1.05,.97)}65%{transform:scale(1.05,.93)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.dk img,img.dk-s,.dk.hop img{animation:none}}
+
+/* beside a section heading: stands on the top edge of what follows */
+.dk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:-44px}
+.dk-h>div{min-width:0;flex:1}.dk-h .dk{margin-bottom:-5px}
+/* on a card corner */
+.dk-c{position:relative}.dk-c>.dk{position:absolute;right:20px;top:-34px}
+@media(max-width:699px){
+ .dk{--h:82px}.dk-h{margin-top:-30px;gap:8px}
+ .dk .sy{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:210px;box-shadow:0 10px 26px -8px rgba(20,34,61,.35);background:#fff;align-self:auto}
+ .dk.on .sy{display:block}.dk .sy:after{right:30px;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+ .dk-c>.dk{right:12px;top:-30px}
+}
+
+/* Doko Sensei places */
+.dk.dk-hero{--h:210px}.owlb{animation:none}.dk.dk-hero img{filter:drop-shadow(0 22px 26px rgba(31,58,104,.16))}
+@media(min-width:900px){.dk.dk-hero{--h:240px}}
+.d-dlg>.dk{--h:96px}.d-dlg h2{padding-right:126px}.d-te h2{padding-right:120px}
+.d-duo #dict .dxc{overflow:visible}.dxc>.dk{--h:88px;top:-30px}
+#guide .gdi>.dk{--h:112px;right:0;top:-24px}#guide .gdi h2,#guide .gdi p{padding-right:300px}
+.d-fb>.dk{right:0;top:18px}.d-fb>.dk .sy{background:#fff}.d-fb>.dk .sy:after{border-left-color:#fff}
+.lpk .bx>.dk{position:relative;display:flex;width:max-content;--h:84px;top:auto;right:auto;margin:0 auto 4px}
+.d-lv a{position:relative}.d-lv .dk-s{width:auto;border-radius:0;height:auto;position:absolute;--h:58px;height:58px;right:2px;bottom:-4px;pointer-events:none}.d-lv a:hover img.dk-s{transform:none}
+.d-hero .dk{position:absolute;right:56px;bottom:14px}.d-hero .dk .sy{background:#fff;align-self:flex-start;margin-top:18px}.d-hero .dk .sy:after{border-left-color:#fff}
+@media(max-width:960px){.d-lv a{padding-right:78px}.d-lv .dk-s{--h:66px;height:66px;bottom:auto;top:50%;margin-top:-33px}.d-hero .dk{right:20px}}
+@media(max-width:699px){.d-dlg>.dk,.d-te>.dk{--h:84px}.d-dlg h2{padding-right:112px;font-size:22px!important}.d-te h2{padding-right:84px}.dxc>.dk{--h:76px;top:-42px;right:8px}.dxc h2{padding-right:62px}#guide .gdi>.dk{--h:84px;top:-34px}#guide .gdi h2{padding-right:92px}#guide .gdi p{padding-right:0}
+ .d-hero .dk{--h:138px!important;right:10px;top:34px;bottom:auto}.d-hero .dk .sy{bottom:auto;top:calc(100% + 8px)}.d-hero .dk .sy:after{display:none}.d-fb>.dk{--h:74px;top:44px;right:0}.d-fb nav,.d-fb .d-cp{padding-right:84px}.d-lv a{padding-right:62px}.d-lv .dk-s{--h:54px;height:54px;margin-top:-27px}}
+/* balloon for a Doko that has no line of his own: shows only after a tap */
+.dk .sy.pop{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:210px;background:#fff;box-shadow:0 10px 26px -8px rgba(20,34,61,.35);z-index:5}.dk.on .sy.pop{display:block}.dk .sy.pop:after{right:30px;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}

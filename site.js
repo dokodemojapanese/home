@@ -58,8 +58,8 @@ if(td){(function(){
  function draw(){
   var x=D[lv],h='';
   if(!fix)h='<div class="d-sw" role="group" aria-label="JLPT">'+[5,4,3,2,1].map(function(l){return '<button type="button" data-v="'+l+'" aria-pressed="'+(l===lv)+'"'+(l===lv?' class="on"':'')+'>N'+l+'</button>'}).join('')+'</div>';
-  if(x==='x')h+='<div class="d-c"><p class="d-rd">'+T('ဖွင့်လို့ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။','読み込めませんでした。接続を確認してください。','Could not load. Check your connection and try again.')+'</p><button type="button" class="d-ex" data-re="1">↻ '+T('ပြန်စမ်းမယ်','もう一度','Try again')+'</button></div>';
-  else if(!x)h+='<div class="d-c" style="min-height:420px"><p class="d-rd">'+T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')+'</p></div>';
+  if(x==='x')h+='<div class="d-c"><img class="dk-s" style="align-self:flex-start" src="/doko/wifi.webp" alt=""><p class="d-rd">'+T('ဖွင့်လို့ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။','読み込めませんでした。接続を確認してください。','Could not load. Check your connection and try again.')+'</p><button type="button" class="d-ex" data-re="1">↻ '+T('ပြန်စမ်းမယ်','もう一度','Try again')+'</button></div>';
+  else if(!x)h+='<div class="d-c" style="min-height:420px;align-items:center;justify-content:center"><img class="dk-s" src="/doko/books.webp" alt=""><p class="d-rd">'+T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')+'</p></div>';
   else{
    var w=pick(x.w),k=pick(x.k),g=pick(x.g),f=k[5][0];
    h+='<div class="d-td"><article class="d-c"><h3>'+T('ယနေ့ စကားလုံး','今日のことば','Word of the day')+'</h3><div class="d-hd"><div><div class="d-jp" lang="ja">'+H(w[0])+'</div><div class="d-rd" lang="ja">'+H(w[1])+'</div></div>'+sp(w[1])+'</div><div class="d-mn">'+H(M(w[2],w[3]))+'</div>'+(w[4]?ex(w[4][0],w[4][0],'',M(w[4][1],w[4][2])):'')+mo('jl='+lv+'&amp;jt=kotoba','N'+lv+' စကားလုံးများ','N'+lv+' 語彙へ','N'+lv+' words')+'</article>'
