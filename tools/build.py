@@ -9,11 +9,13 @@ LEARN=[('あ',('ဟီရာဂါနာ','ひらがな','Hiragana'),('အသံ
 ('ア',('ခါတခါနာ','カタカナ','Katakana'),('အသံထွက်နဲ့ ရေးနည်း','発音と書き方','Sounds and writing'),A+'go=kata',0),
 ('語',('စကားလုံး','語彙','Vocabulary'),('N5 ကနေ N1 အထိ','N5からN1まで','From N5 to N1'),A+'tab=words&amp;jl=5&amp;jt=kotoba',0),
 ('漢',('ခန်းဂျီး','漢字','Kanji'),('ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်','書き順・読み・意味','Strokes, readings, meanings'),A+'tab=words&amp;jl=5&amp;jt=kanji',0),
+('路',('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),('ဆက်နွှယ်တဲ့ စကားလုံးတွေ တစ်ခါတည်း','つながりで覚える','See how words connect'),'/map.html',0),
 ('文',('သဒ္ဒါ','文法','Grammar'),('ဥပမာဝါကျနဲ့ ရှင်းပြ','例文つきの解説','Explained with examples'),A+'tab=words&amp;v=gram',0),
 ('話',('စကားပြော','会話','Dialog'),('နေရာအလိုက် ၂၅,၀၀၀ ကျော်','場面別に25,000文以上','25,000+ lines by situation'),A+'tab=talk',0),
 ('題',('ခေါင်းစဉ်အလိုက် စကားလုံး','テーマ別のことば','Words by topic'),('အစားအစာ၊ အလုပ်၊ ဆေးရုံ…','食べ物・仕事・病院など','Food, work, hospital…'),A+'tab=words',0),
 ('辞',('အဘိဓာန်','辞書','Dictionary'),('စကားလုံး ၁၀၀,၀၀၀ ကျော်','10万語以上','100,000+ words'),'/#dict',0)]
-PRAC=[('問',('Quiz','クイズ','Quiz'),('စကားလုံး ဉာဏ်စမ်း','ことばのクイズ','Word quizzes'),A+'go=quiz',1),
+PRAC=[('復',('Review ကတ်များ','復習カード','Review cards'),('မေ့ခါနီးမှာ ပြန်လာမယ်','忘れるころに出てくる','They come back before you forget'),'/review.html',0),
+('問',('Quiz','クイズ','Quiz'),('စကားလုံး ဉာဏ်စမ်း','ことばのクイズ','Word quizzes'),A+'go=quiz',1),
 ('組',('စကားလုံးတွဲ','マッチング','Matching'),('အဓိပ္ပာယ်တူ တွဲပါ','意味を合わせる','Match words and meanings'),A+'go=match',1),
 ('並',('စာလုံးစီ','並べかえ','Scramble'),('စာလုံးတွေ စီပြီး ဖြေပါ','文字を並べる','Put the letters in order'),A+'go=scramble',1),
 ('書',('ကြားရာရေး','書き取り','Dictation'),('နားထောင်ပြီး ရေးပါ','聞いて書く','Listen and write'),A+'go=dictation',1),
@@ -67,7 +69,7 @@ def header(home):
 <nav class="d-nav" aria-label="Menu">{''.join(menu(g) for g in GROUPS)}<a href="/#dict">{L("အဘိဓာန်","辞書","Dictionary")}</a><a href="/#pricing">Pro</a>
 <details><summary>{L("အခြား","その他","More")}</summary><div class="d-pan">{''.join(f'<a href="{u}"><em>{k}</em><span><b>{L(*t)}</b><small>{L(*n)}</small></span></a>' for k,t,n,u in MORE)}</div></details></nav>
 <span class="d-lang lang"><button type="button" data-set="my" class="on">မြန်မာ</button><button type="button" data-set="ja">日本語</button><button type="button" data-set="en">EN</button></span>
-<a class="d-cta" {cta}>{L("လေ့လာမယ်","はじめる","Start")}</a><button type="button" class="d-bg" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div></header>'''
+<details class="d-fu" id="fu"><summary aria-label="Furigana"><small lang="ja">かん</small><span lang="ja">漢</span></summary><div class="d-fp"></div></details><a class="d-cta" {cta}>{L("လေ့လာမယ်","はじめる","Start")}</a><button type="button" class="d-bg" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div></header>'''
 MORE=[('暦',('မြန်မာ ပြက္ခဒိန်','ミャンマー暦','Myanmar calendar'),('ဥပုသ်နေ့၊ ရုံးပိတ်ရက်','祝日・行事','Holidays and festivals'),A+'tab=home&amp;p=calendar'),
 ('導',('အသုံးပြုနည်း','使い方','How to use'),('App နဲ့ website','アプリとサイト','App and website'),'/#guide'),
 ('能',('App ထဲမှာ ပါတာ','アプリの機能','In the app'),('ကတ်အားလုံး ကြည့်ရန်','すべてのカード','See every card'),'/#all'),
@@ -130,7 +132,7 @@ def level(n,crd):
 <meta name="description" content="JLPT N{n} in Myanmar, Japanese and English: vocabulary, {kj} kanji, {gr} grammar points, reading, listening, test times and pass marks. Start free, no login.">
 <link rel="canonical" href="https://dokodemonihongo.com/n{n}.html"><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="JLPT N{n} – Dokodemo Nihongo"><meta property="og:image" content="https://dokodemonihongo.com/lv{n}.webp"><meta property="og:url" content="https://dokodemonihongo.com/n{n}.html">
-<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER">{XML}</head>
+<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"><link rel="stylesheet" href="/map/map.css?v=VER">{XML}</head>
 <body class="d-p l-my">{header(0)}
 <div class="d-hero"><div class="d-hi"><div class="d-crumb"><a href="/">Home</a> › JLPT</div><h1><b>N{n}</b>{L(*nm)}</h1><p>{L(*ds)}</p><a class="d-cta" href="{first}">{L("အခမဲ့ စလေ့လာမယ်","無料ではじめる","Start free")}</a>{doko(LVD[n],*LVT[n],h=230)}</div></div>
 <nav class="d-tabs" aria-label="JLPT"><div>{''.join(f'<a href="/n{x}.html"{" class=on aria-current=page" if x==n else ""}>N{x}</a>' for x in (5,4,3,2,1))}</div></nav>
@@ -182,11 +184,29 @@ LVT={5:('စပြီဟေ့! ဥကနေ ထွက်လာပြီ','は�
 def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
+def page(f,cls,title,desc,h1,sub,dk,body,js,crd):
+    """map.html and review.html"""
+    return f'''<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title} · Dokodemo Nihongo – どこでも日本語</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="https://dokodemonihongo.com/{f}.html"><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="{title} – Dokodemo Nihongo"><meta property="og:image" content="https://dokodemonihongo.com/lv5.webp"><meta property="og:url" content="https://dokodemonihongo.com/{f}.html">
+<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"><link rel="stylesheet" href="/map/map.css?v=VER">{XML}</head>
+<body class="d-p l-my {cls}">{header(0)}
+<main><section class="d-s m-tp"><div class="dk-h"><div><h1>{L(*h1)}</h1><p class="d-sub">{L(*sub)}</p></div>{doko(*dk)}</div></section>
+<div class="m-pgs" id="{body}"></div></main>
+{footer()%('',crd)}
+SCR<script src="/map/{js}.js?v=VER"></script></body></html>'''
+PAGES=[('map','','Kanji and word map','Type a kanji or a word and see it as a train map: words that use it, parts, opposites, verb pairs, look-alikes and same sounds, in Myanmar, Japanese and English.',('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),('ခန်းဂျီး (သို့) စကားလုံး တစ်လုံး ရိုက်ထည့်ပါ။ အလယ်ဘူတာကနေ ထွက်တဲ့ လိုင်းတစ်လိုင်းက ဆက်နွှယ်မှု တစ်မျိုးပါ။','漢字かことばを入れてください。まんなかの駅から、つながりの種類ごとに路線がのびます。','Type a kanji or a word. Each line leaving the centre is one kind of relation.'),('search','ဘူတာကို နှိပ်ကြည့်နော်','駅をタップしてみて！','Tap a station!'),'mp','map'),
+('review','','Review cards','Save words, kanji and grammar as review cards. They come back after 1, 3, 7, 14, 30 and 60 days. Free, no login.',('Review ကတ်များ','復習カード','Review cards'),('သိမ်းထားတဲ့ စကားလုံး၊ ခန်းဂျီးနဲ့ သဒ္ဒါတွေက မေ့ခါနီးအချိန်မှာ ပြန်လာပါမယ်။ Login မလိုပါ။','ことば・漢字・文法が、忘れるころにまた出てきます。ログインは不要です。','Words, kanji and grammar come back just before you forget them. No login needed.'),('read','တစ်နေ့ ငါးမိနစ်ပဲ','1日5分でいいよ','Five minutes a day'),'rvp','review')]
 if __name__=='__main__':
-    VER='11'
+    VER='12'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
-    t=re.sub(r'(/site|/doko/doko|/doko/lines|/xm/xm)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
+    t=re.sub(r'(/site|/map/map|/doko/doko|/doko/lines|/xm/xm)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
     open('index.html','w',encoding='utf8',newline='').write(red(heads(t)))
     for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(heads(level(n,crd)).replace('v=VER','v='+VER)))
+    scr=re.search(r'(<script[^>]*src="/doko/lines\.js.*?)</body>',open('n5.html',encoding='utf8').read(),re.S)
+    for f,c,*a in PAGES: open(f+'.html','w',encoding='utf8').write(red(page(f,c,*a,crd).replace('SCR',scr[1]).replace('v=VER','v='+VER)))

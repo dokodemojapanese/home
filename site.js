@@ -6,6 +6,20 @@ function LG(){return (B.className.match(/l-(my|ja|en)/)||[])[1]||'my'}
 function T(a,b,c){var l=LG();return l==='ja'?b:l==='en'?c:a}
 function M(m,e){return LG()==='my'?m:(e||m)}
 function H(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(s){try{var u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';u.rate=.9;var v=speechSynthesis.getVoices().filter(function(x){return /ja/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var SPK='<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+function day(){var x=new Date();return Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5)}
+function jget(k,v){try{return JSON.parse(localStorage.getItem(k))||v}catch(e){return v}}
+/* review cards, kept on this device. b = step 0 to 6, d = day it comes back */
+var RV={key:'dk.rv',gap:[0,1,3,7,14,30,60],all:function(){return jget('dk.rv',{})},save:function(o){ls('dk.rv',JSON.stringify(o));RV.badge()},get:function(t,k){return RV.all()[t+':'+k]},
+ toggle:function(c){var o=RV.all(),i=c.t+':'+c.k;if(o[i])delete o[i];else{o[i]={t:c.t,k:c.k,r:c.r||'',m:c.m||'',e:c.e||'',x:c.x||'',lv:c.lv||0,b:0,d:day(),a:Date.now()};ev('review_add')}RV.save(o);return !!o[i]},
+ due:function(){var o=RV.all(),n=day();return Object.keys(o).filter(function(i){return o[i].d<=n})},
+ grade:function(i,g){var o=RV.all(),c=o[i];if(!c)return;c.b=g===0?0:g===1?Math.max(1,c.b):Math.min(6,c.b+1);c.d=day()+(g===0?0:g===1?1:RV.gap[c.b]);c.n=(c.n||0)+1;RV.save(o)},
+ badge:function(){var n=RV.due().length;[].forEach.call(d.querySelectorAll('[href="/review.html"]'),function(a){var b=a.querySelector('.d-n');if(!n){if(b)b.remove();return}if(!b){b=d.createElement('strong');b.className='d-n';(a.querySelector('b')||a).appendChild(b)}b.textContent=n})}};
+var LGC=[];
+window.DKP={T:T,M:M,H:H,LG:LG,say:say,spk:SPK,day:day,rv:RV,rub:rub,ls:ls,ev:ev,fav:function(){return jget('dxfav',[])},setFav:function(k,on){var f=jget('dxfav',[]).filter(function(x){return x!==k});if(on)f.unshift(k);ls('dxfav',JSON.stringify(f.slice(0,200)))},onLang:function(f){LGC.push(f)}};
+/* "{起|お|4}きる" to ruby. 4 = JLPT level of the kanji, so the reader can hide the ones already known */
+function rub(s){return H(s).replace(/\{([^|{}]*)\|([^|{}]*)\|(\d)\}/g,'<ruby data-n="$3">$1<rt>$2</rt></ruby>')}
 function ev(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
 
 /* language: the home page has its own switch, level pages use this one */
@@ -24,7 +38,7 @@ function red(n){
   f.appendChild(d.createTextNode(s.slice(i)));p.replaceChild(f,n)}
  else if(n.nodeType===1&&/dokodemo/i.test(n.textContent)){var k=d.createTreeWalker(n,4),l=[];while(k.nextNode())l.push(k.currentNode);l.forEach(red)}
 }
-red(B);new MutationObserver(function(a){a.forEach(function(x){if(x.type==='characterData')red(x.target);else [].forEach.call(x.addedNodes,red)})}).observe(B,{childList:true,subtree:true,characterData:true});
+RV.badge();red(B);new MutationObserver(function(a){a.forEach(function(x){if(x.type==='characterData')red(x.target);else [].forEach.call(x.addedNodes,red)})}).observe(B,{childList:true,subtree:true,characterData:true});
 
 /* header */
 var h=E('hd'),bg=E('bg'),ds=h?[].slice.call(h.querySelectorAll('.d-nav details')):[];
@@ -33,6 +47,13 @@ if(bg)bg.onclick=function(){var o=h.classList.toggle('open');d.documentElement.c
 ds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open&&!h.classList.contains('open'))ds.forEach(function(y){if(y!==x)y.open=false})})});
 d.addEventListener('click',function(e){if(!h)return;if(!e.target.closest('.d-nav details'))ds.forEach(function(x){if(!h.classList.contains('open'))x.open=false});if(e.target.closest('.d-sh a')){ds.forEach(function(x){x.open=false});shut()}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){ds.forEach(function(x){x.open=false});shut()}});
+/* furigana: all / only kanji harder than my level / none */
+(function(){var R=d.documentElement,bx=E('fu');
+ function lvn(){var l=+(ls('dk.fulv')||ls('dk.tlv')||5);return l>=1&&l<=5?l:5}
+ function set(){var f=ls('dk.fu')||'all';R.classList.remove('fu-off','fu-up');if(f!=='all')R.classList.add('fu-'+f);R.setAttribute('data-fl',lvn());if(!bx)return;
+  bx.querySelector('.d-fp').innerHTML='<p>'+T('ခန်းဂျီးပေါ်က အသံထွက် (ふりがな)','ふりがな','Furigana')+'</p>'+[['all',T('အကုန် ပြပါ','すべて表示','Show all')],['up',T('ကိုယ့်အဆင့်ထက် ခက်တာပဲ ပြပါ','自分のレベルより難しい漢字だけ','Only kanji above my level')],['off',T('အကုန် ဖျောက်ပါ','すべて隠す','Hide all')]].map(function(x){return '<button type="button" role="radio" aria-checked="'+(x[0]===f)+'" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+(f==='up'?'<div class="d-fl"><span>'+T('ကိုယ့်အဆင့်','自分のレベル','My level')+'</span>'+[5,4,3,2,1].map(function(n){return '<button type="button" data-l="'+n+'" aria-pressed="'+(n===lvn())+'">N'+n+'</button>'}).join('')+'</div>':'')+'<div class="d-fx" lang="ja">'+rub('{毎朝|まいあさ|5}、{電車|でんしゃ|5}で{日本語|にほんご|5}を{勉強|べんきょう|3}します。')+'</div>'}
+ if(bx){bx.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.f){ls('dk.fu',b.dataset.f);ev('furigana_'+b.dataset.f)}if(b.dataset.l)ls('dk.fulv',b.dataset.l);set()});d.addEventListener('click',function(e){if(e.target.isConnected&&!e.target.closest('#fu'))bx.open=false});d.addEventListener('keydown',function(e){if(e.key==='Escape')bx.open=false})}
+ set();var lg=LG();new MutationObserver(function(){if(LG()!==lg){lg=LG();set();LGC.forEach(function(f){f()})}}).observe(B,{attributes:true,attributeFilter:['class']})})();
 /* keep the chosen language when a link opens the app */
 d.addEventListener('click',function(e){var a=e.target.closest('a[href^="/app.html?"]');if(!a||e.defaultPrevented)return;var u=a.getAttribute('href');if(u.indexOf('hl=')<0)a.setAttribute('href',u+'&hl='+LG());else a.setAttribute('href',u.replace(/hl=\w+/,'hl='+LG()))});
 
@@ -51,10 +72,15 @@ if(td){(function(){
  var D={},fix=+td.dataset.lv||0,lv=fix||+(ls('dk.tlv')||ls('dk.lv'))||5;if(!(lv>=1&&lv<=5))lv=5;
  var C=['#E3262B','#1F3A68','#1B7F5C'];
  function pick(a){var x=new Date(),n=Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5);return a[n%a.length]}
- function sp(s){return '<button type="button" class="d-sp" data-say="'+H(s)+'" aria-label="'+T('နားထောင်','聞く','Listen')+'"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>'}
- function ex(s,q,r,m){return '<button type="button" class="d-ex" data-say="'+H(q)+'"><span lang="ja">'+H(s)+'</span>'+(r&&r!==s?'<i lang="ja">'+H(r)+'</i>':'')+'<small>'+H(m)+'</small></button>'}
- function mo(q,a,b,c){return '<a class="d-mo" href="/app.html?from=home&amp;src=web&amp;tab=words&amp;'+q+'">'+T(a,b,c)+' ›</a>'}
- function net(c,hub,mean,ws){return ws.length?'<div class="d-nl" style="--c:'+c+'" tabindex="0"><div class="d-hub"><b lang="ja">'+H(hub)+'</b><small>'+H(mean)+'</small></div>'+ws.map(function(w){return '<a href="/#w='+encodeURIComponent(w[0])+'"><b lang="ja">'+H(w[0])+'</b><i lang="ja">'+H(w[1])+'</i><small>'+H(M(w[2],w[3]))+'</small></a>'}).join('')+'</div>':''}
+ function sp(s){return '<button type="button" class="d-sp" data-say="'+H(s)+'" aria-label="'+T('နားထောင်','聞く','Listen')+'">'+SPK+'</button>'}
+ function ex(s,q,r,m,f){return '<button type="button" class="d-ex'+(f&&f!==s?' fr':'')+'" data-say="'+H(q)+'"><span lang="ja">'+(f?rub(f):H(s))+'</span>'+(r&&r!==s?'<i lang="ja" class="fu-r">'+H(r)+'</i>':'')+'<small>'+H(m)+'</small></button>'}
+ function mo(h,a,b,c){return '<a class="d-mo" href="'+h+'">'+T(a,b,c)+'</a>'}
+ var AP='/app.html?from=home&amp;src=web&amp;';
+ function rb(c){var on=RV.get(c.t,c.k);return '<button type="button" class="d-mo rv" data-rv="'+H(JSON.stringify(c))+'" aria-pressed="'+!!on+'">'+(on?'✓ '+T('Review ထဲမှာ','復習に入っています','In review'):'＋ Review')+'</button>'}
+ function mp(k){return '/map.html#q='+encodeURIComponent(k)}
+ function nd(x){return {t:x[0],k:x[1],r:x[2],m:x[3],e:x[4],lv:x[5]}}
+ function maps(){if(!D[lv]||D[lv]==='x'||!E('tdm'))return;var go=function(){var x=D[lv],w=pick(x.w),k=pick(x.k);[[w,w[6],{t:'w',k:w[0],r:w[1],m:w[2],e:w[3]}],[k,k[7],{t:'k',k:k[0],r:(k[2]||k[1]||'').split('・')[0].replace(/[-.]/g,''),m:k[3],e:k[4]}]].forEach(function(a,i){var el=E('tdm'+i);if(!el||!a[1])return;var r={};for(var c in a[1])if(c!=='n'){r[c]=a[1][c].map(nd);r[c].n=a[1].n[c]||0}DKM.draw(el,[{n:a[2],rel:r}],{mini:1,nl:4,max:el.clientWidth>=660?6:el.clientWidth>=520||el.clientWidth<330?4:3});})};
+  if(window.DKM)go();else if(!maps.s){maps.s=d.createElement('script');maps.s.src='/map/map.js?v=1';maps.s.onload=go;d.head.appendChild(maps.s)}else maps.s.addEventListener('load',go)}
  function draw(){
   var x=D[lv],h='';
   if(!fix)h='<div class="d-sw" role="group" aria-label="JLPT">'+[5,4,3,2,1].map(function(l){return '<button type="button" data-v="'+l+'" aria-pressed="'+(l===lv)+'"'+(l===lv?' class="on"':'')+'>N'+l+'</button>'}).join('')+'</div>';
@@ -62,17 +88,17 @@ if(td){(function(){
   else if(!x)h+='<div class="d-c" style="min-height:420px;align-items:center;justify-content:center"><img class="dk-s" src="/doko/books.webp" alt=""><p class="d-rd">'+T('ဖွင့်နေပါတယ်…','読み込み中…','Loading…')+'</p></div>';
   else{
    var w=pick(x.w),k=pick(x.k),g=pick(x.g),f=k[5][0];
-   h+='<div class="d-td"><article class="d-c"><h3>'+T('ယနေ့ စကားလုံး','今日のことば','Word of the day')+'</h3><div class="d-hd"><div><div class="d-jp" lang="ja">'+H(w[0])+'</div><div class="d-rd" lang="ja">'+H(w[1])+'</div></div>'+sp(w[1])+'</div><div class="d-mn">'+H(M(w[2],w[3]))+'</div>'+(w[4]?ex(w[4][0],w[4][0],'',M(w[4][1],w[4][2])):'')+mo('jl='+lv+'&amp;jt=kotoba','N'+lv+' စကားလုံးများ','N'+lv+' 語彙へ','N'+lv+' words')+'</article>'
-   +'<article class="d-c"><h3>'+T('ယနေ့ ခန်းဂျီး','今日の漢字','Kanji of the day')+'</h3><div class="d-hd"><span class="d-jp k" lang="ja">'+H(k[0])+'</span><div><div class="d-mn">'+H(M(k[3],k[4]))+'</div><div class="d-rd" lang="ja">'+(k[1]?'音 '+H(k[1]):'')+(k[1]&&k[2]?'<br>':'')+(k[2]?'訓 '+H(k[2]):'')+'</div></div>'+sp(f[1]||f[0])+'</div><div class="d-x2">'+k[5].map(function(y){return ex(y[0],y[1]||y[0],y[1],M(y[2],y[3]))}).join('')+'</div>'+mo('jl='+lv+'&amp;jt=kanji','N'+lv+' ခန်းဂျီးများ','N'+lv+' 漢字へ','N'+lv+' kanji')+'</article>'
-   +'<article class="d-c w"><h3>'+T('ယနေ့ သဒ္ဒါ','今日の文法','Grammar of the day')+'</h3><div class="d-g2"><div><div class="d-jp g" lang="ja">'+H(g[0])+'</div><div class="d-mn">'+H(M(g[1],g[2]))+'</div></div><div class="d-x2">'+g[3].map(function(y){return ex(y[0],y[0],'',M(y[1],y[2]))}).join('')+'</div></div>'+mo('v=gram&amp;gl='+lv,'N'+lv+' သဒ္ဒါများ','N'+lv+' 文法へ','N'+lv+' grammar')+'</article>'
-   +'<article class="d-c w"><h3>'+T('ယနေ့ စကားလုံး လိုင်းများ','今日のことば路線','Word lines of the day')+'</h3><p class="d-rd" style="margin:0">'+T('ခန်းဂျီးတစ်လုံးက လိုင်းတစ်ခု။ အဲဒီခန်းဂျီးပါတဲ့ စကားလုံးတွေက ဘူတာတွေပါ။ နှိပ်ရင် အဘိဓာန်မှာ ပွင့်ပါမယ်။','漢字ひとつが一つの路線、その漢字を使うことばが駅です。タップすると辞書で開きます。','Each kanji is a line, and the words that use it are its stations. Tap one to open it in the dictionary.')+'</p><div class="d-net">'+w[5].map(function(r,i){return r[0]===k[0]?'':net(C[(i+1)%3],r[0],M(r[1],r[2]),r[3])}).join('')+net(C[0],k[0],M(k[3],k[4]),k[6])+'</div></article></div>';
+   h+='<div class="d-td"><article class="d-c"><h3>'+T('ယနေ့ စကားလုံး','今日のことば','Word of the day')+'</h3><div class="d-hd"><div><div class="d-jp" lang="ja">'+H(w[0])+'</div><div class="d-rd fu-r" lang="ja">'+H(w[1])+'</div></div>'+sp(w[1])+'</div><div class="d-mn">'+H(M(w[2],w[3]))+'</div>'+(w[4]?ex(w[4][0],w[4][0],'',M(w[4][1],w[4][2]),w[4][3]):'')+'<div class="d-ac">'+rb({t:'w',k:w[0],r:w[1],m:w[2],e:w[3],x:w[4]?w[4][3]:'',lv:lv})+mo('/#w='+encodeURIComponent(w[0]),'စကားလုံး ကြည့်မယ်','ことばを見る','See the word')+mo(mp(w[0]),'မြေပုံ ကြည့်မယ်','路線図を見る','See the map')+'</div>'+'</article>'
+   +'<article class="d-c"><h3>'+T('ယနေ့ ခန်းဂျီး','今日の漢字','Kanji of the day')+'</h3><div class="d-hd"><span class="d-jp k" lang="ja">'+H(k[0])+'</span><div><div class="d-mn">'+H(M(k[3],k[4]))+'</div><div class="d-rd" lang="ja">'+(k[1]?'音 '+H(k[1]):'')+(k[1]&&k[2]?'<br>':'')+(k[2]?'訓 '+H(k[2]):'')+'</div></div>'+sp(f[1]||f[0])+'</div><div class="d-x2">'+k[5].map(function(y){return ex(y[0],y[1]||y[0],y[1],M(y[2],y[3]))}).join('')+'</div>'+'<div class="d-ac">'+rb({t:'k',k:k[0],r:(k[1]?'音 '+k[1]:'')+(k[1]&&k[2]?'　':'')+(k[2]?'訓 '+k[2]:''),m:k[3],e:k[4],x:f[0]+'（'+f[1]+'）',lv:lv})+mo('/#w='+encodeURIComponent(k[0]),'ခန်းဂျီး ကြည့်မယ်','漢字を見る','See this kanji')+mo(mp(k[0]),'မြေပုံ ကြည့်မယ်','路線図を見る','See the map')+'</div>'+'</article>'
+   +'<article class="d-c w"><h3>'+T('ယနေ့ သဒ္ဒါ','今日の文法','Grammar of the day')+'</h3><div class="d-g2"><div><div class="d-jp g" lang="ja">'+H(g[0])+'</div><div class="d-mn">'+H(M(g[1],g[2]))+'</div></div><div class="d-x2">'+g[3].map(function(y){return ex(y[0],y[0],'',M(y[1],y[2]),y[3])}).join('')+'</div></div><div class="d-ac">'+rb({t:'g',k:g[0],r:'',m:g[1],e:g[2],x:g[3][0]?g[3][0][3]:'',lv:lv})+(g[4]||g[5]?'<button type="button" class="d-mo" data-pt="1" aria-expanded="false">'+T('ပုံစံ ကြည့်မယ်','つくり方を見る','See the pattern')+'</button>':'')+mo(AP+'tab=words&amp;v=gram&amp;gl='+lv,'N'+lv+' သဒ္ဒါ လေ့လာမယ်','N'+lv+' 文法を学ぶ','Study N'+lv+' grammar')+'</div>'+(g[4]||g[5]?'<div class="d-pt" hidden>'+(g[4]?'<p lang="ja"><b>'+T('ဆက်ပုံ','接続','Form')+'</b>'+H(g[4])+'</p>':'')+(g[5]?'<p><b>'+T('မှတ်ချက်','メモ','Note')+'</b>'+H(g[5])+'</p>':'')+'</div>':'')+'</article>'
+   +'<article class="d-c w"><h3>'+T('ယနေ့ မြေပုံ','今日の路線図','Map of the day')+'</h3><p class="d-rd" style="margin:0">'+T('အလယ်က ဘူတာကြီးကနေ ထွက်တဲ့ လိုင်းတစ်လိုင်းက ဆက်နွှယ်မှု တစ်မျိုးပါ။ ဘူတာကို နှိပ်ရင် အဲဒီစကားလုံးရဲ့ မြေပုံ ပွင့်ပါမယ်။','まんなかの駅から出る路線は、つながりの種類ごとに色が違います。駅をタップすると、そのことばの路線図が開きます。','Each line leaving the big station is one kind of relation. Tap a station to open its own map.')+'</p><div class="d-mm" id="tdm">'+[[w[0],T('ယနေ့ စကားလုံး','今日のことば','Word of the day')],[k[0],T('ယနေ့ ခန်းဂျီး','今日の漢字','Kanji of the day')]].map(function(a,i){return '<div><h4>'+a[1]+' · <span lang="ja">'+H(a[0])+'</span></h4><div id="tdm'+i+'" class="m-mini"></div><a class="d-mo" href="'+mp(a[0])+'">'+T('မြေပုံ အပြည့် ဖွင့်မယ်','路線図をひらく','Open the full map')+' ›</a></div>'}).join('')+'</div></article></div>';
   }
-  td.innerHTML=h}
- function load(){var l=lv;if(!D[l]||D[l]==='x'){D[l]=0;fetch('/today'+l+'.json?v=3').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D[l]=j;draw()}).catch(function(){D[l]='x';draw()})}draw()}
- function say(s){try{var u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';u.rate=.9;var v=speechSynthesis.getVoices().filter(function(x){return /ja/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
- td.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v){lv=+b.dataset.v;ls('dk.tlv',lv);load()}else if(b.dataset.re)load();else if(b.dataset.say)say(b.dataset.say)});
+  td.innerHTML=h;maps()}
+ function load(){var l=lv;if(!D[l]||D[l]==='x'){D[l]=0;fetch('/today'+l+'.json?v=4').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D[l]=j;draw()}).catch(function(){D[l]='x';draw()})}draw()}
+ td.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v){lv=+b.dataset.v;ls('dk.tlv',lv);load()}else if(b.dataset.re)load();else if(b.dataset.say)say(b.dataset.say);else if(b.dataset.rv){var c=JSON.parse(b.dataset.rv),on=RV.toggle(c);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ '+T('Review ထဲမှာ','復習に入っています','In review'):'＋ Review'}else if(b.dataset.pt){var p=b.parentNode.nextSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}else if(b.dataset.id)location.href=mp(b.dataset.id);else if(b.dataset.mr)location.href=mp(b.dataset.mr.split(':')[0])});
+ var tw=innerWidth;addEventListener('resize',function(){if(innerWidth!==tw){tw=innerWidth;maps()}});
  draw();if('IntersectionObserver' in window){var io=new IntersectionObserver(function(a){if(a[0].isIntersecting){io.disconnect();load()}},{rootMargin:'900px'});io.observe(td)}else load();
- var lg=LG();new MutationObserver(function(){if(LG()!==lg){lg=LG();draw()}}).observe(B,{attributes:true,attributeFilter:['class']});
+ LGC.push(draw);
 })()}
 
 /* /#w=茶色 opens the word in the dictionary on the home page */
