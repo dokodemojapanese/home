@@ -142,7 +142,7 @@ def level(n,crd):
 <p class="d-src">{L("ရင်းမြစ်","出典","Source")}: <a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a> (2026-12)</p></section>
 <section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main>
 {footer()%("",crd)}
-<script src="/doko/doko.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
+<script src="/doko/lines.js?v=VER"></script><script src="/doko/doko.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
 '''
 X='target="_blank" rel="noopener"'
 def dialog(): return f'''<section id="mdlg" class="d-dlg dk-c">{doko("talk")}<h2>{L("စကားပြော ၂၅,၀၀၀ ကျော်","会話 25,000文以上","25,000+ dialog lines")}</h2><p>{L("ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင်၊ ဈေးဝယ်။ နေရာအလိုက် တကယ်သုံးတဲ့ စကား။","病院・銀行・職場・買い物。場所別の、本当に使う会話。","Hospital, bank, work, shopping: real phrases for real places.")}</p>
@@ -182,10 +182,10 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='6'
+    VER='7'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
-    t=re.sub(r'(/site|/doko/doko)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
+    t=re.sub(r'(/site|/doko/doko|/doko/lines)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
     open('index.html','w',encoding='utf8',newline='').write(red(heads(t)))
     for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(heads(level(n,crd)).replace('v=VER','v='+VER)))
