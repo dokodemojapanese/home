@@ -102,6 +102,7 @@ def study():
 # JLPT facts: jlpt.jp (test sections, results). Checked 2026-12-19.
 V=('文字・語彙','စာလုံးနဲ့ စကားလုံး','Vocabulary');G=('文法・読解','သဒ္ဒါနဲ့ စာဖတ်','Grammar and reading');VG=('文字・語彙・文法・読解','စကားလုံး၊ သဒ္ဒါနဲ့ စာဖတ်','Vocabulary, grammar and reading');C=('聴解','နားထောင်','Listening')
 EX={5:([(V,20),(G,40),(C,30)],80),4:([(V,25),(G,55),(C,35)],90),3:([(V,30),(G,70),(C,40)],95),2:([(VG,105),(C,50)],90),1:([(VG,110),(C,55)],100)}
+XML='<script>(function(){try{var d=new Date(),p=/[?&]xmas=1/.test(location.search),o=0;try{if(p)localStorage.removeItem(\'dk.xm\');o=localStorage.getItem(\'dk.xm\')===\'0\'}catch(e){}window.XMD=p||(d.getMonth()===11&&d.getDate()<26);if(window.XMD&&!o){document.documentElement.classList.add(\'xm\');document.write(\'<link rel="stylesheet" href="/xm/xm.css?v=VER">\')}}catch(e){}})()</script>'  # December look
 def level(n,crd):
     nm,ds,kj,gr=LV[n];ex,ps=EX[n];tot=sum(m for _,m in ex);a=A+f'tab=words&amp;jl={n}&amp;jt='
     cards=[('語',('စကားလုံး','語彙','Vocabulary'),('အသံထွက်နဲ့ မြန်မာအဓိပ္ပာယ်','発音とミャンマー語訳','With sound and meaning'),a+'kotoba'),
@@ -129,7 +130,7 @@ def level(n,crd):
 <meta name="description" content="JLPT N{n} in Myanmar, Japanese and English: vocabulary, {kj} kanji, {gr} grammar points, reading, listening, test times and pass marks. Start free, no login.">
 <link rel="canonical" href="https://dokodemonihongo.com/n{n}.html"><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="JLPT N{n} – Dokodemo Nihongo"><meta property="og:image" content="https://dokodemonihongo.com/lv{n}.webp"><meta property="og:url" content="https://dokodemonihongo.com/n{n}.html">
-<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"></head>
+<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER">{XML}</head>
 <body class="d-p l-my">{header(0)}
 <div class="d-hero"><div class="d-hi"><div class="d-crumb"><a href="/">Home</a> › JLPT</div><h1><b>N{n}</b>{L(*nm)}</h1><p>{L(*ds)}</p><a class="d-cta" href="{first}">{L("အခမဲ့ စလေ့လာမယ်","無料ではじめる","Start free")}</a>{doko(LVD[n],*LVT[n],h=230)}</div></div>
 <nav class="d-tabs" aria-label="JLPT"><div>{''.join(f'<a href="/n{x}.html"{" class=on aria-current=page" if x==n else ""}>N{x}</a>' for x in (5,4,3,2,1))}</div></nav>
@@ -142,7 +143,7 @@ def level(n,crd):
 <p class="d-src">{L("ရင်းမြစ်","出典","Source")}: <a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a> (2026-12)</p></section>
 <section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main>
 {footer()%("",crd)}
-<script src="/doko/lines.js?v=VER"></script><script src="/doko/doko.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
+<script src="/doko/lines.js?v=VER"></script><script src="/doko/doko.js?v=VER"></script><script src="/xm/xm.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
 '''
 X='target="_blank" rel="noopener"'
 def dialog(): return f'''<section id="mdlg" class="d-dlg dk-c">{doko("talk")}<h2>{L("စကားပြော ၂၅,၀၀၀ ကျော်","会話 25,000文以上","25,000+ dialog lines")}</h2><p>{L("ဆေးရုံ၊ ဘဏ်၊ အလုပ်ခွင်၊ ဈေးဝယ်။ နေရာအလိုက် တကယ်သုံးတဲ့ စကား။","病院・銀行・職場・買い物。場所別の、本当に使う会話。","Hospital, bank, work, shopping: real phrases for real places.")}</p>
@@ -182,10 +183,10 @@ def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
 if __name__=='__main__':
-    VER='8'
+    VER='9'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
-    t=re.sub(r'(/site|/doko/doko|/doko/lines)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
+    t=re.sub(r'(/site|/doko/doko|/doko/lines|/xm/xm)\.(css|js)\?v=\w+',lambda m:f'{m[1]}.{m[2]}?v={VER}',t)
     open('index.html','w',encoding='utf8',newline='').write(red(heads(t)))
     for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(heads(level(n,crd)).replace('v=VER','v='+VER)))

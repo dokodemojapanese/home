@@ -4,7 +4,7 @@ var d=document,P=[['がんばって！','ကြိုးစားနော် �
 var D=window.DOKO,used=[];
 function next(){if(!D)return P[n++%P.length];
  var h=new Date().getHours(),m=new Date().getMonth()+1,L=['cheer','cheer','study','study','hi','japan','fun',Math.random()<.5?'season':m===12||m<3?'winter':m<5?'spring':m===6?'rainy':m>6&&m<10?'summer':m>=10?'autumn':'season','rest'],t=h>=5&&h<11?'morning':h>=11&&h<15?'noon':h>=17&&h<22?'evening':h>=22||h<5?'night':'';
- if(t)L.push(t,t);if(d.body.classList.contains('d-p'))L.push('exam','exam');
+ if(t)L.push(t,t);if(D.xmas)L.push('xmas','xmas','xmas','xmas');if(d.body.classList.contains('d-p'))L.push('exam','exam');
  for(var i=0;i<20;i++){var a=D[L[Math.floor(Math.random()*L.length)]]||D.cheer,x=a[Math.floor(Math.random()*a.length)];if(used.indexOf(x[0])<0)break}
  used.push(x[0]);if(used.length>60)used.shift();return x}
 function lang(){return (d.body.className.match(/l-(my|ja|en)/)||[])[1]||'my'}
