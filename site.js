@@ -95,7 +95,7 @@ if(td){(function(){
  function mp(k){return '/map.html#q='+encodeURIComponent(k)}
  function nd(x){return {t:x[0],k:x[1],r:x[2],m:x[3],e:x[4],lv:x[5]}}
  function maps(){if(!D[lv]||D[lv]==='x'||!E('tdm'))return;var go=function(){var x=D[lv],w=pick(x.w),k=pick(x.k);[[w,w[6],{t:'w',k:w[0],r:w[1],m:w[2],e:w[3]}],[k,k[7],{t:'k',k:k[0],r:(k[2]||k[1]||'').split('・')[0].replace(/[-.]/g,''),m:k[3],e:k[4]}]].forEach(function(a,i){var el=E('tdm'+i);if(!el||!a[1])return;var r={};for(var c in a[1])if(c!=='n'){r[c]=a[1][c].map(nd);r[c].n=a[1].n[c]||0}DKM.draw(el,[{n:a[2],rel:r}],{mini:1,nl:4,max:el.clientWidth>=660?6:el.clientWidth>=520||el.clientWidth<330?4:3});})};
-  if(window.DKM)go();else if(!maps.s){maps.s=d.createElement('script');maps.s.src='/map/map.js?v=3';maps.s.onload=go;d.head.appendChild(maps.s)}else maps.s.addEventListener('load',go)}
+  if(window.DKM)go();else if(!maps.s){maps.s=d.createElement('script');maps.s.src='/map/map.js?v=4';maps.s.onload=go;d.head.appendChild(maps.s)}else maps.s.addEventListener('load',go)}
  function draw(){
   var x=D[lv],h='';
   if(!fix)h='<div class="d-sw" role="group" aria-label="JLPT">'+[5,4,3,2,1].map(function(l){return '<button type="button" data-v="'+l+'" aria-pressed="'+(l===lv)+'"'+(l===lv?' class="on"':'')+'>N'+l+'</button>'}).join('')+'</div>';

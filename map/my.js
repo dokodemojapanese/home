@@ -2,7 +2,7 @@
 (function(){
 var d=document,P=window.DKP,T=P.T,M=P.M,H=P.H;
 function lv(){var l=+(P.ls('dk.tlv')||5);return l>=1&&l<=5?l:5}
-function need(f,el){var g=function(){DKM.load().then(f).catch(function(){el.innerHTML='<div class="m-ld"><img class="dk-s" src="/doko/wifi.webp" alt=""><p>'+T('ဖွင့်လို့ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။','読み込めませんでした。接続を確認してください。','Could not load. Check your connection.')+'</p></div>'})};if(window.DKM)return g();var s=d.createElement('script');s.src='/map/map.js?v=3';s.onload=g;d.head.appendChild(s)}
+function need(f,el){var g=function(){DKM.load().then(f).catch(function(){el.innerHTML='<div class="m-ld"><img class="dk-s" src="/doko/wifi.webp" alt=""><p>'+T('ဖွင့်လို့ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။','読み込めませんでした。接続を確認してください。','Could not load. Check your connection.')+'</p></div>'})};if(window.DKM)return g();var s=d.createElement('script');s.src='/map/map.js?v=4';s.onload=g;d.head.appendChild(s)}
 /* ---------- radicals ---------- */
 var bu=d.getElementById('bup');
 if(bu){var G=null,all=P.ls('dk.bua')!=='0',op='';

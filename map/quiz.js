@@ -6,7 +6,7 @@ function lv(){var l=+(P.ls('dk.tlv')||5);return l>=1&&l<=5?l:5}
 function KN(){return {mix:['合',T('အားလုံး ရော','まぜて','Mixed'),'#E3262B'],k:['漢',T('ခန်းဂျီး','漢字','Kanji'),'#1F3A68'],w:['語',T('စကားလုံး','ことば','Words'),'#B85C00'],g:['文',T('သဒ္ဒါ','文法','Grammar'),'#6B4FB3'],l:['聴',T('နားထောင်','聞き取り','Listening'),'#1B7F5C'],x:['！',T('မှားခဲ့တာတွေ','間違えたもの','My mistakes'),'#8A5A00']}}
 function sh(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[r];a[r]=t}return a}
 function js(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
-function load(L){if(D[L])return Promise.resolve();var m=window.DKM?Promise.resolve():new Promise(function(y,n){var s=d.createElement('script');s.src='/map/map.js?v=3';s.onload=y;s.onerror=n;d.head.appendChild(s)});
+function load(L){if(D[L])return Promise.resolve();var m=window.DKM?Promise.resolve():new Promise(function(y,n){var s=d.createElement('script');s.src='/map/map.js?v=4';s.onload=y;s.onerror=n;d.head.appendChild(s)});
  return m.then(function(){return Promise.all([DKM.load(),js('/today'+L+'.json?v=4')])}).then(function(a){var p=DKM.pool(L),u={};p.g=a[1].g.filter(function(x){if(u[x[0]]||!x[1])return false;return u[x[0]]=1}).map(function(x){return {t:'g',k:x[0],r:'',m:x[1],e:x[2],lv:L,x:x[3][0]?x[3][0][3]||x[3][0][0]:'',xm:x[3][0]?M(x[3][0][1],x[3][0][2]):'',xs:x[3][0]?x[3][0][0]:''}});D[L]=p})}
 function wrong(L){var s=P.jget('dk.sn',{}),p=D[L],o=[];['k','w','g'].forEach(function(t){p[t].forEach(function(n){var y=s[t+':'+n.k];if(y&&y[3]<0)o.push(n)})});return o}
 function mean(n){if(n.t==='g')return M(n.m,n.e);return DKM.cl(M(n.m,n.e))||M(n.m,n.e)}
