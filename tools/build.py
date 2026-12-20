@@ -219,7 +219,7 @@ PAGES=[('map','','Kanji and word map','Type a kanji or a word and see it as a tr
 ('me','','My page','Your saved words, weak points, study plan and mock exam scores. Kept on your device, no login.',('ကိုယ့်စာမျက်နှာ','マイページ','My page'),('သိမ်းထားတဲ့ စကားလုံး၊ အားနည်းတဲ့ စာလုံး၊ စာကျက် အစီအစဉ်နဲ့ တိုးတက်မှုတွေ တစ်နေရာတည်းမှာ။ Login မလိုပါ။','保存したことば、苦手、学習プラン、模試の記録をまとめて見られます。ログインは不要です。','Saved words, weak points, study plan and scores in one place. No login needed.'),('trophy','ဒီနေ့လည်း တော်တယ်!','今日もえらい！','Well done today!'),'mep','me'),
 ('quiz','','Free quizzes','Free kanji, word, grammar and listening quizzes for JLPT N5 to N1, with lesson sets. Meanings in Myanmar and English. No login.',('မေးခွန်း လေ့ကျင့်ခန်း','クイズ','Quizzes'),('အဆင့်ကို ရွေးပြီး ၁၀ ခုစီ ဖြေကြည့်ပါ။ မှားတာတွေကို မှတ်ထားပေးပါမယ်။ အခမဲ့ပါ။','レベルを選んで10問ずつ。間違えたものは記録されます。無料です。','Pick a level and answer ten at a time. Your mistakes are remembered. Free.'),('fight','၁၀ ခုပဲ ဖြေကြည့်မယ်','10問だけやってみよう','Just ten questions'),'qzp','quiz')]
 if __name__=='__main__':
-    VER='15'
+    VER='16'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())

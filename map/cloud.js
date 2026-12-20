@@ -3,7 +3,7 @@
    Each save is read, merged, then written with a version check, so two devices do not overwrite each other. */
 (function(){
 var P=window.DKP,d=document;if(!P)return;
-var ON=false; /* open to everybody once the database rule is in place; until then ?cloud=1 turns it on for one browser */
+var ON=true; /* false = only browsers opened once with ?cloud=1 */
 try{if(/[?&]cloud=1/.test(location.search))localStorage.setItem('dk.cltest','1')}catch(e){}
 if(!ON&&P.ls('dk.cltest')!=='1')return;
 var CFG={apiKey:'AIzaSyD9P_ur4AeKnTChUpc90IKb3cVO2siNNxE',authDomain:'dokodemo-push.firebaseapp.com',projectId:'dokodemo-push',appId:'1:942835095638:web:e62989a4ab6692f22543f7'};
