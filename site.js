@@ -11,17 +11,17 @@ var SPK='<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="cur
 function day(){var x=new Date();return Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5)}
 function jget(k,v){try{return JSON.parse(localStorage.getItem(k))||v}catch(e){return v}}
 /* review cards, kept on this device. b = step 0 to 6, d = day it comes back */
-var RV={key:'dk.rv',gap:[0,1,3,7,14,30,60],all:function(){return jget('dk.rv',{})},save:function(o){ls('dk.rv',JSON.stringify(o));RV.badge()},get:function(t,k){return RV.all()[t+':'+k]},
- toggle:function(c){var o=RV.all(),i=c.t+':'+c.k;if(o[i])delete o[i];else{o[i]={t:c.t,k:c.k,r:c.r||'',m:c.m||'',e:c.e||'',x:c.x||'',lv:c.lv||0,b:0,d:day(),a:Date.now()};ev('review_add')}RV.save(o);return !!o[i]},
+var RV={key:'dk.rv',gap:[0,1,3,7,14,30,60],all:function(){return jget('dk.rv',{})},save:function(o){ls('dk.rv',JSON.stringify(o));RV.badge();dispatchEvent(new Event('dkdirty'))},get:function(t,k){return RV.all()[t+':'+k]},
+ toggle:function(c){var o=RV.all(),i=c.t+':'+c.k;if(o[i])delete o[i];else{o[i]={t:c.t,k:c.k,r:c.r||'',m:c.m||'',e:c.e||'',x:c.x||'',lv:c.lv||0,b:0,d:day(),a:Date.now(),u:Date.now()};ev('review_add')}RV.save(o);return !!o[i]},
  due:function(){var o=RV.all(),n=day();return Object.keys(o).filter(function(i){return o[i].d<=n})},
- grade:function(i,g){var o=RV.all(),c=o[i];if(!c)return;c.b=g===0?0:g===1?Math.max(1,c.b):Math.min(6,c.b+1);c.d=day()+(g===0?0:g===1?1:RV.gap[c.b]);c.n=(c.n||0)+1;if(g===0)c.f=(c.f||0)+1;RV.save(o);log(c.t,c.k,c.lv,g>0)},
+ grade:function(i,g){var o=RV.all(),c=o[i];if(!c)return;c.b=g===0?0:g===1?Math.max(1,c.b):Math.min(6,c.b+1);c.d=day()+(g===0?0:g===1?1:RV.gap[c.b]);c.n=(c.n||0)+1;c.u=Date.now();if(g===0)c.f=(c.f||0)+1;RV.save(o);log(c.t,c.k,c.lv,g>0)},
  badge:function(){var n=RV.due().length;[].forEach.call(d.querySelectorAll('[href="/review.html"]'),function(a){var b=a.querySelector('.d-n');if(!n){if(b)b.remove();return}if(!b){b=d.createElement('strong');b.className='d-n';(a.querySelector('b')||a).appendChild(b)}b.textContent=n})}};
 var LGC=[];
 /* every answer (review or quiz) is counted per day and per item, on this device */
 function log(t,k,lv,ok,ls1){var a=jget('dk.act',{}),d0=day(),x=a[d0]=a[d0]||{n:0,o:0},s=jget('dk.sn',{}),i=t+':'+k,y=s[i]||[0,0,0,0,lv||0],q=ls1?'l':t;x.n++;x[q]=x[q]||[0,0];x[q][0]++;if(ok){x.o++;x[q][1]++}Object.keys(a).forEach(function(j){if(j<d0-380)delete a[j]});ls('dk.act',JSON.stringify(a));
- y[ok?0:1]++;y[2]=d0;y[3]=ok?Math.max(0,y[3])+1:Math.min(0,y[3])-1;y[4]=lv||y[4]||0;s[i]=y;ls('dk.sn',JSON.stringify(s))}
+ y[ok?0:1]++;y[2]=d0;y[3]=ok?Math.max(0,y[3])+1:Math.min(0,y[3])-1;y[4]=lv||y[4]||0;s[i]=y;ls('dk.sn',JSON.stringify(s));dispatchEvent(new Event('dkdirty'))}
 function jlpt(){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),c=[];[0,1].forEach(function(y){[6,11].forEach(function(m){var x=new Date(n.getFullYear()+y,m,1);x.setDate(1+(7-x.getDay())%7);if(x>=t0)c.push(x)})});return {d:c[0],n:Math.round((c[0]-t0)/864e5)}}
-window.DKP={log:log,jlpt:jlpt,jget:jget,T:T,M:M,H:H,LG:LG,say:say,spk:SPK,day:day,rv:RV,rub:rub,ls:ls,ev:ev,fav:function(){return jget('dxfav',[])},setFav:function(k,on){var f=jget('dxfav',[]).filter(function(x){return x!==k});if(on)f.unshift(k);ls('dxfav',JSON.stringify(f.slice(0,200)))},onLang:function(f){LGC.push(f)}};
+window.DKP={log:log,jlpt:jlpt,jget:jget,T:T,M:M,H:H,LG:LG,say:say,spk:SPK,day:day,rv:RV,rub:rub,ls:ls,ev:ev,fav:function(){return jget('dxfav',[])},setFav:function(k,on){var f=jget('dxfav',[]).filter(function(x){return x!==k});if(on)f.unshift(k);ls('dxfav',JSON.stringify(f.slice(0,200)));dispatchEvent(new Event('dkdirty'))},onLang:function(f){LGC.push(f)}};
 /* "{起|お|4}きる" to ruby. 4 = JLPT level of the kanji, so the reader can hide the ones already known */
 function rub(s){return H(s).replace(/\{([^|{}]*)\|([^|{}]*)\|(\d)\}/g,'<ruby data-n="$3">$1<rt>$2</rt></ruby>')}
 function ev(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
