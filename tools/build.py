@@ -218,8 +218,31 @@ PAGES=[('map','','Kanji and word map','Type a kanji or a word and see it as a tr
 ('bushu','','Kanji radicals','The radicals of the JLPT kanji with Myanmar and English meanings. Tap one to see the kanji that use it.',('ခန်းဂျီး အစိတ်အပိုင်းများ (部首)','漢字の部首','Kanji radicals'),('အစိတ်အပိုင်းရဲ့ အဓိပ္ပာယ်ကို သိရင် ခန်းဂျီး မှတ်ရ ပိုလွယ်ပါတယ်။ တစ်ခုကို နှိပ်ရင် အဲဒါပါတဲ့ ခန်းဂျီးတွေ ပေါ်ပါမယ်။','部首の意味がわかると、漢字が覚えやすくなります。タップすると、その部首の漢字が出ます。','Kanji are easier to remember once you know their parts. Tap one to see the kanji that use it.'),('idea','氵 က ရေ ပါ','「氵」は水だよ','氵 means water'),'bup','my'),
 ('me','','My page','Your saved words, weak points, study plan and mock exam scores. Kept on your device, no login.',('ကိုယ့်စာမျက်နှာ','マイページ','My page'),('သိမ်းထားတဲ့ စကားလုံး၊ အားနည်းတဲ့ စာလုံး၊ စာကျက် အစီအစဉ်နဲ့ တိုးတက်မှုတွေ တစ်နေရာတည်းမှာ။ Login မလိုပါ။','保存したことば、苦手、学習プラン、模試の記録をまとめて見られます。ログインは不要です。','Saved words, weak points, study plan and scores in one place. No login needed.'),('trophy','ဒီနေ့လည်း တော်တယ်!','今日もえらい！','Well done today!'),'mep','me'),
 ('quiz','','Free quizzes','Free kanji, word, grammar and listening quizzes for JLPT N5 to N1, with lesson sets. Meanings in Myanmar and English. No login.',('မေးခွန်း လေ့ကျင့်ခန်း','クイズ','Quizzes'),('အဆင့်ကို ရွေးပြီး ၁၀ ခုစီ ဖြေကြည့်ပါ။ မှားတာတွေကို မှတ်ထားပေးပါမယ်။ အခမဲ့ပါ။','レベルを選んで10問ずつ。間違えたものは記録されます。無料です。','Pick a level and answer ten at a time. Your mistakes are remembered. Free.'),('fight','၁၀ ခုပဲ ဖြေကြည့်မယ်','10問だけやってみよう','Just ten questions'),'qzp','quiz')]
+# path, page id, title, description, heading(my,ja,en), line under it, Doko Sensei. Only /pro is for search engines.
+PROP=[('pro','pro','Dokodemo Pro','Dokodemo Pro for 1, 3, 6 or 12 months. Opens every JLPT lesson, mock exam, quiz and game in the app and on the website.',('Dokodemo Pro','Dokodemo Pro','Dokodemo Pro'),('သင်ခန်းစာ၊ စမ်းသပ်စာမေးပွဲ၊ ဂိမ်း အားလုံးကို app နဲ့ website နှစ်ခုလုံးမှာ သုံးပါ။','レッスン・模試・ゲームのすべてを、アプリとサイトで。','Every lesson, mock exam and game, in the app and on the website.'),DK['pricing']),
+('checkout','checkout','Checkout','Choose your Dokodemo Pro plan.',('Plan ရွေးမယ်','プランを選ぶ','Choose a plan'),('','',''),('point','တစ်ခု ရွေးပါ','ひとつ選んでね','Pick one')),
+('payment/index','payment','Payment','Pay for Dokodemo Pro.',('ငွေပေးချေမယ်','お支払い','Payment'),('','',''),('master','ငွေပမာဏကို သေချာကြည့်နော်','金額をよく見てね','Check the amount')),
+('payment/pending','pending','Payment check','Your payment is being checked.',('စစ်ဆေးမှု','確認','Payment check'),('','',''),('sleep','ခဏ စောင့်ပေးနော်','少し待ってね','One moment')),
+('payment/success','success','Pro is on','Your Dokodemo Pro is on.',('ကျေးဇူးတင်ပါတယ်','ありがとうございます','Thank you'),('','',''),('jump','အတူတူ လေ့လာကြမယ်','一緒にがんばろう','Let’s study together')),
+('my-account/pro','account','My Pro','Your Dokodemo Pro status and purchases.',('ကိုယ့် Pro','マイPro','My Pro'),('','',''),('thumb','ဒီမှာ အကုန်ကြည့်လို့ရတယ်','ここで全部見られるよ','It’s all here')),
+('admin/pro','admin','Pro Admin','Admin only.',('Pro Admin','Pro Admin','Pro Admin'),('','',''),('master','သေချာစစ်ပြီးမှ အတည်ပြုနော်','よく確認してね','Check first'))]
+def propage(f,k,title,desc,h1,sub,dk,crd):
+    u='https://dokodemonihongo.com/'+f.replace('/index','/')
+    tb=re.search(r'<div class="d-pr"><table>.*?</table>',pricing(),re.S)[0]+'</div>' if k=='pro' else ''
+    ex=f'<div class="p-w w"><h2>{L("Free နဲ့ Pro ကွာခြားချက်","無料とProの違い","Free and Pro compared")}</h2>{tb}</div>' if tb else ''
+    return f'''<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title} · Dokodemo Nihongo – どこでも日本語</title>
+<meta name="description" content="{desc}">{"" if k=="pro" else '<meta name="robots" content="noindex">'}
+<link rel="canonical" href="{u}"><link rel="icon" href="/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"><link rel="stylesheet" href="/map/map.css?v=VER"><link rel="stylesheet" href="/proa/pro.css?v=VER">{'<link rel="stylesheet" href="/proa/admin.css?v=VER">' if k=="admin" else XML}</head>
+<body class="d-p l-my">{header(0)}
+<main><section class="d-s m-tp d-tp" style="max-width:{1040 if k=="pro" else 760}px;padding-top:30px"><div class="dk-h"><div><h1>{L(*h1)}</h1>{f'<p class="d-sub">{L(*sub)}</p>' if sub[0] else ""}</div>{doko(*dk)}</div></section>
+<div class="p-w{" w" if k=="pro" else ""}" id="prp" data-p="{k}"></div>{ex}</main>
+{footer()%('',crd)}
+SCR<script src="/map/cloud.js?v=VER"></script><script src="/proa/{"admin" if k=="admin" else "pro"}.js?v=VER"></script></body></html>'''
 if __name__=='__main__':
-    VER='18'
+    VER='19'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
@@ -228,3 +251,4 @@ if __name__=='__main__':
     for n in LV: open(f'n{n}.html','w',encoding='utf8').write(red(heads(level(n,crd)).replace('v=VER','v='+VER)))
     scr=re.search(r'(<script[^>]*src="/doko/lines\.js.*?)</body>',open('n5.html',encoding='utf8').read(),re.S)
     for f,c,*a in PAGES: open(f+'.html','w',encoding='utf8').write(red(page(f,c,*a,crd).replace('SCR',scr[1]).replace('v=VER','v='+VER)))
+    for f,*a in PROP: open(f+'.html','w',encoding='utf8').write(red(propage(f,*a,crd).replace('SCR',scr[1]).replace('v=VER','v='+VER)))
