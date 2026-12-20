@@ -28,3 +28,4 @@
 @media(min-width:761px){.p-w.w>.p-go{max-width:440px}}
 /* no falling snow over amounts and QR codes */
 .xmf{display:none!important}
+.p-cu{grid-template-columns:1fr 1fr;max-width:440px;margin-bottom:14px}.p-cu label{min-height:50px}
