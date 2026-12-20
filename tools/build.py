@@ -8,6 +8,7 @@ A='/app.html?from=home&amp;src=web&amp;'
 LEARN=[('あ',('ဟီရာဂါနာ','ひらがな','Hiragana'),('အသံထွက်နဲ့ ရေးနည်း','発音と書き方','Sounds and writing'),A+'go=hira',0),
 ('ア',('ခါတခါနာ','カタカナ','Katakana'),('အသံထွက်နဲ့ ရေးနည်း','発音と書き方','Sounds and writing'),A+'go=kata',0),
 ('語',('စကားလုံး','語彙','Vocabulary'),('N5 ကနေ N1 အထိ','N5からN1まで','From N5 to N1'),A+'tab=words&amp;jl=5&amp;jt=kotoba',0),
+('部',('အစိတ်အပိုင်း (部首)','部首','Radicals'),('အဓိပ္ပာယ်နဲ့ ခန်းဂျီးများ','意味と漢字','Meanings and kanji'),'/bushu.html',0),
 ('漢',('ခန်းဂျီး','漢字','Kanji'),('ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်','書き順・読み・意味','Strokes, readings, meanings'),A+'tab=words&amp;jl=5&amp;jt=kanji',0),
 ('路',('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),('ဆက်နွှယ်တဲ့ စကားလုံးတွေ တစ်ခါတည်း','つながりで覚える','See how words connect'),'/map.html',0),
 ('文',('သဒ္ဒါ','文法','Grammar'),('ဥပမာဝါကျနဲ့ ရှင်းပြ','例文つきの解説','Explained with examples'),A+'tab=words&amp;v=gram',0),
@@ -70,7 +71,8 @@ def header(home):
 <details><summary>{L("အခြား","その他","More")}</summary><div class="d-pan">{''.join(f'<a href="{u}"><em>{k}</em><span><b>{L(*t)}</b><small>{L(*n)}</small></span></a>' for k,t,n,u in MORE)}</div></details></nav>
 <span class="d-lang lang"><button type="button" data-set="my" class="on">မြန်မာ</button><button type="button" data-set="ja">日本語</button><button type="button" data-set="en">EN</button></span>
 <details class="d-fu" id="fu"><summary aria-label="Furigana"><small lang="ja">かん</small><span lang="ja">漢</span></summary><div class="d-fp"></div></details><a class="d-cta" {cta}>{L("လေ့လာမယ်","はじめる","Start")}</a><button type="button" class="d-bg" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div></header>'''
-MORE=[('暦',('မြန်မာ ပြက္ခဒိန်','ミャンマー暦','Myanmar calendar'),('ဥပုသ်နေ့၊ ရုံးပိတ်ရက်','祝日・行事','Holidays and festivals'),A+'tab=home&amp;p=calendar'),
+MORE=[('我',('ကိုယ့်စာမျက်နှာ','マイページ','My page'),('သိမ်းထားတာ၊ အစီအစဉ်၊ ရမှတ်','保存・プラン・記録','Saved words, plan, scores'),'/me.html'),
+('暦',('မြန်မာ ပြက္ခဒိန်','ミャンマー暦','Myanmar calendar'),('ဥပုသ်နေ့၊ ရုံးပိတ်ရက်','祝日・行事','Holidays and festivals'),A+'tab=home&amp;p=calendar'),
 ('導',('အသုံးပြုနည်း','使い方','How to use'),('App နဲ့ website','アプリとサイト','App and website'),'/#guide'),
 ('能',('App ထဲမှာ ပါတာ','アプリの機能','In the app'),('ကတ်အားလုံး ကြည့်ရန်','すべてのカード','See every card'),'/#all'),
 ('試',('Android tester','Android テスター','Android testers'),('အစမ်းသုံး app ရယူနည်း','テスト版の入手','Get the test app'),'/#tester'),
@@ -136,14 +138,14 @@ def level(n,crd):
 <body class="d-p l-my">{header(0)}
 <div class="d-hero"><div class="d-hi"><div class="d-crumb"><a href="/">Home</a> › JLPT</div><h1><b>N{n}</b>{L(*nm)}</h1><p>{L(*ds)}</p><a class="d-cta" href="{first}">{L("အခမဲ့ စလေ့လာမယ်","無料ではじめる","Start free")}</a>{doko(LVD[n],*LVT[n],h=230)}</div></div>
 <nav class="d-tabs" aria-label="JLPT"><div>{''.join(f'<a href="/n{x}.html"{" class=on aria-current=page" if x==n else ""}>N{x}</a>' for x in (5,4,3,2,1))}</div></nav>
-<main><section class="d-s" id="less"><h2>{L(f"N{n} မှာ လေ့လာရမယ့်အရာ",f"N{n}で学ぶこと",f"What to study for N{n}")}</h2><p class="d-sub">{L("အပေါ်ကနေ အောက်ကို အစဉ်လိုက် လေ့လာရင် အဆင်ပြေဆုံးပါ။","上から順に進めるのがおすすめです。","Working from top to bottom is the easiest way.")}</p>{ls}</section>
+<div class="d-ly">{side("",n)}<main><section class="d-s" id="less"><h2>{L(f"N{n} မှာ လေ့လာရမယ့်အရာ",f"N{n}で学ぶこと",f"What to study for N{n}")}</h2><p class="d-sub">{L("အပေါ်ကနေ အောက်ကို အစဉ်လိုက် လေ့လာရင် အဆင်ပြေဆုံးပါ။","上から順に進めるのがおすすめです。","Working from top to bottom is the easiest way.")}</p>{ls}</section>
 <section class="d-s" id="today"><h2>{TD[0]} · N{n}</h2><p class="d-sub">{TD[1]}</p><div id="td" data-lv="{n}" aria-live="polite"></div></section>
 <section class="d-s" id="exam"><h2>{L(f"JLPT N{n} စာမေးပွဲ",f"JLPT N{n} の試験",f"The JLPT N{n} exam")}</h2><p class="d-sub">{L("ဖြေဆိုချိန်နဲ့ အောင်မှတ်။","試験時間と合格点。","Test times and pass marks.")}</p>
 <div class="d-cd"><strong id="cdn">–</strong><span>{L("ရက် လိုပါသေးတယ်","日","days to go")}<b><span data-l="my" data-cd="my"></span><span data-l="ja" data-cd="ja"></span><span data-l="en" data-cd="en"></span></b>{L("နောက် JLPT ရက် (ခန့်မှန်း၊ တရားဝင် ကြေညာချက်ကို စစ်ပါ)","次のJLPT（予想。公式発表をご確認ください）","Next JLPT (expected; check the official announcement)")}</span></div>
 <div class="d-2"><table class="d-tb"><thead><tr><th>{L("အပိုင်း","科目","Section")}</th><th>{L("အချိန်","時間","Time")}</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><td>{L("စုစုပေါင်း","合計","Total")}</td><td>{L(MM(tot)+" မိနစ်",str(tot)+"分",str(tot)+" min")}</td></tr></tfoot></table>
 <table class="d-tb"><thead><tr><th>{L("အမှတ်ပေးပိုင်း","得点区分","Scoring section")}</th><th>{L("အနည်းဆုံး / အပြည့်","基準点 / 満点","Minimum / full")}</th></tr></thead><tbody>{prow}</tbody><tfoot><tr><td>{L("အောင်မှတ်","合格点","Pass mark")}</td><td>{ps} / 180</td></tr></tfoot></table></div>
 <p class="d-src">{L("ရင်းမြစ်","出典","Source")}: <a href="https://www.jlpt.jp/" target="_blank" rel="noopener">jlpt.jp</a> (2026-12)</p></section>
-<section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main>
+<section class="d-s d-fq" id="faq"><h2>{L("မေးလေ့ရှိတဲ့ မေးခွန်းများ","よくある質問","Common questions")}</h2><div style="margin-top:16px">{fq}</div></section></main></div>{SDO}
 {footer()%("",crd)}
 <script src="/doko/lines.js?v=VER"></script><script src="/doko/doko.js?v=VER"></script><script src="/xm/xm.js?v=VER"></script><script src="/site.js?v=VER"></script></body></html>
 '''
@@ -184,8 +186,20 @@ LVT={5:('စပြီဟေ့! ဥကနေ ထွက်လာပြီ','は�
 def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
     i=t.index(a)+len(a);return t[:i]+v+t[t.index(b):]
+MY=[('★',('သိမ်းထားတဲ့ စကားလုံး','保存したことば','My words'),'/me.html#words'),('!',('အားနည်းတဲ့ စာလုံး','苦手なことば','Weak points'),'/me.html#weak'),('点',('စမ်းသပ် စာမေးပွဲ ရမှတ်','模試の記録','Mock exam scores'),'/me.html#mock'),('我',('ကိုယ့်စာမျက်နှာ','マイページ','My page'),'/me.html')]
+def side(on,n=0):
+    """Left menu on the study pages. %n in a link = the chosen level."""
+    w=A+'tab=words&amp;jl=%n&amp;jt=';N='<b class="sd-n">N5</b>&nbsp;'
+    G=[('学',('လေ့လာ','学ぶ','Learn'),'#1F3A68',[(('ဟီရာဂါနာ・ခါတခါနာ','ひらがな・カタカナ','Hiragana, katakana'),A+'go=hira',0),(('ခန်းဂျီး အစိတ်အပိုင်း (部首)','部首','Radicals'),'/bushu.html',0),(('ခန်းဂျီး','漢字','kanji'),w+'kanji',1),(('စကားလုံး','語彙','vocabulary'),w+'kotoba',1),(('ခေါင်းစဉ်အလိုက် စကားလုံး','テーマ別のことば','Words by topic'),A+'tab=words',0),(('အလုပ်သုံး ဂျပန်စာ 👑','仕事の日本語 👑','Japanese for work 👑'),A+'go=biz',0),(('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),'/map.html',0),(('သဒ္ဒါ','文法','grammar'),A+'tab=words&amp;v=gram&amp;gl=%n',1)]),
+    ('練',('လေ့ကျင့်','練習','Practice'),'#1B7F5C',[(('Review ကတ်များ','復習カード','Review cards'),'/review.html',0),(('Quiz 👑','クイズ 👑','Quiz 👑'),A+'go=quiz',0),(('စကားလုံးတွဲ 👑','マッチング 👑','Matching 👑'),A+'go=match',0),(('စာဖတ်','読解','reading'),w+'reading',1),(('နားထောင်','聴解','listening'),w+'listening',1),(('စကားပြော','会話','Speaking'),A+'tab=talk',0),(('ကြားရာရေး 👑','書き取り 👑','Dictation 👑'),A+'go=dictation',0),(('ဂိမ်းများ','ゲーム','Games'),A+'go=games',0)]),
+    ('試',('JLPT','JLPT','JLPT'),'#E3262B',[(('စမ်းသပ် စာမေးပွဲ 👑','模擬試験 👑','Mock exams 👑'),A+'go=mock',0),(('စာကျက် အစီအစဉ်','学習プラン','Study plan'),'/me.html#plan',0),(('စာမေးပွဲ အကြောင်း','試験について','exam'),'/n%n.html#exam',1),(('အမှတ်ယူနည်း 👑','合格のコツ 👑','Exam tips 👑'),A+'go=tips',0)]),
+    ('我',('ကိုယ်ပိုင်','マイページ','My profile'),'#6B4FB3',[(t,u,0) for _,t,u in MY])]
+    h=''.join(f'<section class="sd-g" style="--c:{c}"><h2><em lang="ja">{k}</em>{L(*t)}</h2><ul>'+''.join(f'<li><a{" class=on aria-current=page" if u==on else ""} href="{u.replace("%n",str(n or 5))}"{f' data-h="{u}"' if "%n" in u else ""}><span>{N if lv else ""}<b>{L(*x)}</b></span></a></li>' for x,u,lv in it)+'</ul></section>' for k,t,c,it in G)
+    return f'<button type="button" class="sd-b" id="sdb" aria-label="Close" tabindex="-1"></button><aside class="d-sd" id="sd" data-lv="{n}" aria-label="Study menu"><div class="sd-t">{L("ကိုယ့်အဆင့်","自分のレベル","Your level")}<button type="button" class="sd-x" aria-label="Close">‹</button></div><div class="sd-l" role="group" aria-label="JLPT">'+''.join(f'<button type="button" data-l0="{x}" aria-pressed="{"true" if x==(n or 5) else "false"}">N{x}</button>' for x in (5,4,3,2,1))+f'</div><nav>{h}</nav></aside>'
+SDO=f'<button type="button" class="sd-o" id="sdo" aria-controls="sd" aria-expanded="false"><em class="sd-n">N5</em>{L("လေ့လာရေး မီနူး","学習メニュー","Study menu")}</button>'
 def page(f,cls,title,desc,h1,sub,dk,body,js,crd):
-    """map.html and review.html"""
+    """map, review, bushu and me"""
+    cnt=" data-n='"+str({k:[v[2],v[3],EX[k][1]] for k,v in LV.items()}).replace(' ','').replace('{','{"').replace(':[','":[').replace('],','],"')+"'" if f=='me' else ''
     return f'''<!DOCTYPE html>
 <html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · Dokodemo Nihongo – どこでも日本語</title>
@@ -194,14 +208,16 @@ def page(f,cls,title,desc,h1,sub,dk,body,js,crd):
 <meta property="og:title" content="{title} – Dokodemo Nihongo"><meta property="og:image" content="https://dokodemonihongo.com/lv5.webp"><meta property="og:url" content="https://dokodemonihongo.com/{f}.html">
 <link rel="stylesheet" href="/site.css?v=VER"><link rel="stylesheet" href="/doko/doko.css?v=VER"><link rel="stylesheet" href="/map/map.css?v=VER">{XML}</head>
 <body class="d-p l-my {cls}">{header(0)}
-<main><section class="d-s m-tp"><div class="dk-h"><div><h1>{L(*h1)}</h1><p class="d-sub">{L(*sub)}</p></div>{doko(*dk)}</div></section>
-<div class="m-pgs" id="{body}"></div></main>
+<div class="d-ly">{side("/"+f+".html")}<main><section class="d-s m-tp"><div class="dk-h"><div><h1>{L(*h1)}</h1><p class="d-sub">{L(*sub)}</p></div>{doko(*dk)}</div></section>
+<div class="m-pgs" id="{body}"{cnt}></div></main></div>{SDO}
 {footer()%('',crd)}
 SCR<script src="/map/{js}.js?v=VER"></script></body></html>'''
 PAGES=[('map','','Kanji and word map','Type a kanji or a word and see it as a train map: words that use it, parts, opposites, verb pairs, look-alikes and same sounds, in Myanmar, Japanese and English.',('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),('ခန်းဂျီး (သို့) စကားလုံး တစ်လုံး ရိုက်ထည့်ပါ။ အလယ်ဘူတာကနေ ထွက်တဲ့ လိုင်းတစ်လိုင်းက ဆက်နွှယ်မှု တစ်မျိုးပါ။','漢字かことばを入れてください。まんなかの駅から、つながりの種類ごとに路線がのびます。','Type a kanji or a word. Each line leaving the centre is one kind of relation.'),('search','ဘူတာကို နှိပ်ကြည့်နော်','駅をタップしてみて！','Tap a station!'),'mp','map'),
-('review','','Review cards','Save words, kanji and grammar as review cards. They come back after 1, 3, 7, 14, 30 and 60 days. Free, no login.',('Review ကတ်များ','復習カード','Review cards'),('သိမ်းထားတဲ့ စကားလုံး၊ ခန်းဂျီးနဲ့ သဒ္ဒါတွေက မေ့ခါနီးအချိန်မှာ ပြန်လာပါမယ်။ Login မလိုပါ။','ことば・漢字・文法が、忘れるころにまた出てきます。ログインは不要です。','Words, kanji and grammar come back just before you forget them. No login needed.'),('read','တစ်နေ့ ငါးမိနစ်ပဲ','1日5分でいいよ','Five minutes a day'),'rvp','review')]
+('review','','Review cards','Save words, kanji and grammar as review cards. They come back after 1, 3, 7, 14, 30 and 60 days. Free, no login.',('Review ကတ်များ','復習カード','Review cards'),('သိမ်းထားတဲ့ စကားလုံး၊ ခန်းဂျီးနဲ့ သဒ္ဒါတွေက မေ့ခါနီးအချိန်မှာ ပြန်လာပါမယ်။ Login မလိုပါ။','ことば・漢字・文法が、忘れるころにまた出てきます。ログインは不要です。','Words, kanji and grammar come back just before you forget them. No login needed.'),('read','တစ်နေ့ ငါးမိနစ်ပဲ','1日5分でいいよ','Five minutes a day'),'rvp','review'),
+('bushu','','Kanji radicals','The radicals of the JLPT kanji with Myanmar and English meanings. Tap one to see the kanji that use it.',('ခန်းဂျီး အစိတ်အပိုင်းများ (部首)','漢字の部首','Kanji radicals'),('အစိတ်အပိုင်းရဲ့ အဓိပ္ပာယ်ကို သိရင် ခန်းဂျီး မှတ်ရ ပိုလွယ်ပါတယ်။ တစ်ခုကို နှိပ်ရင် အဲဒါပါတဲ့ ခန်းဂျီးတွေ ပေါ်ပါမယ်။','部首の意味がわかると、漢字が覚えやすくなります。タップすると、その部首の漢字が出ます。','Kanji are easier to remember once you know their parts. Tap one to see the kanji that use it.'),('idea','氵 က ရေ ပါ','「氵」は水だよ','氵 means water'),'bup','my'),
+('me','','My page','Your saved words, weak points, study plan and mock exam scores. Kept on your device, no login.',('ကိုယ့်စာမျက်နှာ','マイページ','My page'),('သိမ်းထားတဲ့ စကားလုံး၊ အားနည်းတဲ့ စာလုံး၊ စာကျက် အစီအစဉ်နဲ့ ရမှတ်တွေ တစ်နေရာတည်းမှာ။ Login မလိုပါ။','保存したことば、苦手、学習プラン、模試の記録をまとめて見られます。ログインは不要です。','Saved words, weak points, study plan and scores in one place. No login needed.'),('trophy','ဒီနေ့လည်း တော်တယ်!','今日もえらい！','Well done today!'),'mep','my')]
 if __name__=='__main__':
-    VER='12'
+    VER='13'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())

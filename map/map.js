@@ -57,10 +57,10 @@ function rp(p,r){ /* rounded path through right-angle points */
  var s='M'+p[0],i;for(i=1;i<p.length-1;i++){var a=p[i-1],b=p[i],c=p[i+1],l1=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),l2=Math.abs(c[0]-b[0])+Math.abs(c[1]-b[1]),q=Math.min(r,l1/2,l2/2);if(q<1){s+='L'+b;continue}
   s+='L'+[b[0]+Math.sign(a[0]-b[0])*q,b[1]+Math.sign(a[1]-b[1])*q]+'L'+[b[0]+Math.sign(c[0]-b[0])*q,b[1]+Math.sign(c[1]-b[1])*q]}
  return s+'L'+p[p.length-1]}
-function draw(el,blocks,o){var W=Math.max(280,Math.floor(o.w||el.clientWidth)),wide=W>=660,ph=o.mini?68:72,gy=20,th=30,hub=wide?68:54,S=[],N=[],y=0,pos={},ci=0;
+function draw(el,blocks,o){var W=Math.max(280,Math.floor(o.w||el.clientWidth)),wide=W>=670,ph=o.mini?68:72,gy=20,th=30,hub=wide?(W<860?58:68):54,S=[],N=[],y=0,pos={},ci=0;
  blocks.forEach(function(b,bi){var ls=lines(b.rel,{off:o.off,lv:o.lv,more:o.more,key:b.n.k+':',max:o.max||7});if(o.nl)ls=ls.slice(0,o.nl);b.ls=ls;
   var sd=wide&&ls.length>1?[[],[]]:[ls],nb=function(l,p){return Math.ceil((l.n.length+(l.x?1:0))/p)},gut,per,pw,x0,cx,cy,hs=[];
-  if(wide){gut=36+Math.ceil(ls.length/2)*9;var room=W/2-hub-gut-16;per=Math.max(1,Math.floor((room+10)/112));pw=Math.min(138,(room-(per-1)*10)/per);if(sd.length===2){var a=[0,0];ls.forEach(function(l){var s=a[0]<=a[1]?0:1;sd[s].push(l);a[s]+=nb(l,per)*(ph+gy)+th})}else{sd=[ls,[]]}}
+  if(wide){gut=36+Math.ceil(ls.length/2)*9;var room=W/2-hub-gut-16;per=Math.max(1,Math.floor((room+10)/(W<860?100:112)));pw=Math.min(138,(room-(per-1)*10)/per);if(sd.length===2){var a=[0,0];ls.forEach(function(l){var s=a[0]<=a[1]?0:1;sd[s].push(l);a[s]+=nb(l,per)*(ph+gy)+th})}else{sd=[ls,[]]}}
   else{gut=14+ls.length*7;per=W<330?2:3;if(W>=520)per=4;pw=(W-gut-18-(per-1)*8)/per}
   var rh=function(a){return a.reduce(function(s,l){return s+th+nb(l,per)*(ph+gy)},0)};
   if(wide){var h=Math.max(rh(sd[0]),rh(sd[1]),hub*2+10);cx=W/2;cy=y+h/2;hs=[cy-rh(sd[0])/2,cy-rh(sd[1])/2];b.h=h}
@@ -146,7 +146,7 @@ function panel(n,show){var id=n.id||n.k,k=n.t==='k',q=k&&K[n.k],r=rel(n),p=$('mp
  p.dataset.id=id;p.classList.toggle('up',!!show);p.scrollTop=0}
 function pick(id,show){var n=node(id);if(!n)return;sel=id;panel(n,show!==false);[].forEach.call(pg.querySelectorAll('.m-st'),function(s){s.classList.toggle('on',s.firstChild.dataset.id===id)})}
 pg.addEventListener('click',function(e){var t=e.target,b=t.closest('button,a');if(!b||b.tagName==='A')return;var D=b.dataset;if(moved&&b.closest('#mvp')){return}
- if(D.q!==undefined){go(D.q,{top:b.closest('.m-pn')&&innerWidth<1100});return}
+ if(D.q!==undefined){go(D.q,{top:b.closest('.m-pn')&&innerWidth<1340});return}
  if(D.pl!==undefined){expand(D.pl);return}
  if(D.mr!==undefined){more[D.mr]=(more[D.mr]||7)+12;paint(true);return}
  if(D.ln){off[D.ln]=!off[D.ln];paint(true);return}
@@ -182,5 +182,6 @@ function start(){pg.innerHTML='<div class="m-ld"><img class="dk-s" src="/doko/bo
  load().then(function(){shell();bind();go(hq()||'山')}).catch(function(){pg.innerHTML='<div class="m-ld"><img class="dk-s" src="/doko/wifi.webp" alt=""><p>'+T('ဖွင့်လို့ မရသေးပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။','読み込めませんでした。接続を確認してください。','Could not load. Check your connection.')+'</p><button type="button" class="m-bt r" id="mre">'+T('ပြန်စမ်းမယ်','もう一度','Try again')+'</button></div>';$('mre').onclick=start})}
 start();addEventListener('hashchange',function(){var q=hq();if(q&&cur&&q!==(cur.id||cur.k))go(q)});
 var rw=innerWidth,rt;addEventListener('resize',function(){if(innerWidth===rw&&!fs)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){if(cur)paint()},150)});
+addEventListener('dkfit',function(){if(cur)paint()});
 P.onLang(function(){if(!cur)return;var c=cur.id||cur.k,s=sel,b=bl;shell();bind();$('mq').value=cur.k;$('mlv').value=lvl;paint();panel(node(s)||cur,false)});
 })();
