@@ -243,7 +243,7 @@ def propage(f,k,title,desc,h1,sub,dk,crd):
 {footer()%('',crd)}
 SCR<script src="/map/cloud.js?v=VER"></script><script src="/proa/{"admin" if k=="admin" else "pro"}.js?v=VER"></script></body></html>'''
 if __name__=='__main__':
-    VER='27'
+    VER='28'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
