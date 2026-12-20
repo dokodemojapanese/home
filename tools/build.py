@@ -162,12 +162,13 @@ def pricing():
     (("စမ်းသပ်စာမေးပွဲ၊ Quiz၊ ဂိမ်း","模試・クイズ・ゲーム","Mock exams, quizzes, games"),'<i class="n">–</i>',yes(("ပါ","あり","Yes"))),
     (("Podcast၊ ပုံပြင်၊ TextMe၊ 敬語","Podcast・物語・TextMe・敬語","Podcast, stories, TextMe, keigo"),'<i class="n">–</i>',yes(("ပါ","あり","Yes")))]
     P=[(("၁ လ","1か月","1 month"),""),(("၃ လ","3か月","3 months"),"-7%"),(("၆ လ","6か月","6 months"),"-13%"),(("၁၂ လ","12か月","12 months"),"-33%")]
-    S=[("App ထဲက 👑 Pro ကို နှိပ်ပြီး Plan ရွေးပါ","アプリの👑Proを開き、プランを選ぶ","Open 👑 Pro in the app and choose a plan"),
-    ("ငွေပေးချေမယ့် နည်း ရွေးပါ။ ယန်း (PayPay၊ PayPal) / ကျပ် (KBZPay၊ AYA Pay၊ Wave Pay)","お支払い方法を選ぶ。日本円（PayPay・PayPal）／チャット（KBZPay・AYA Pay・Wave Pay）","Choose how to pay: yen (PayPay, PayPal) or kyat (KBZPay, AYA Pay, Wave Pay)"),
-    ("「Contact Admin」 ကို နှိပ်ပါ။ User ID နဲ့ Plan အလိုလို ပါသွားပါမယ်။ Admin က ဈေးနှုန်းနဲ့ ငွေလွှဲရန် အချက်အလက် ပို့ပေးပါမယ်။ ငွေလွှဲပြီးရင် screenshot ပို့ပါ","「Contact Admin」をタップ。ユーザーIDとプランが入力済みです。料金と送金先をご案内します。送金後にスクショを送ってください","Tap “Contact Admin”. Your User ID and plan are filled in. The admin sends the price and payment details. Then send the transfer screenshot"),
-    ("ရလာတဲ့ Activation code ကို Pro မှာ ထည့်ပါ (ပုံမှန် ၃ ရက်အတွင်း)","届いたコードをProに入力（通常3日以内）","Enter the activation code in Pro (usually within 3 days)")]
+    S=[("「Pro ဝယ်မယ်」 ကို နှိပ်ပြီး App မှာ သုံးတဲ့ အကောင့်နဲ့ Login ဝင်ပါ","「Proを購入」を押し、アプリと同じアカウントでログイン","Tap “Buy Pro” and sign in with the account you use in the app"),
+    ("Plan နဲ့ ငွေပေးမယ့် app ကို ရွေးပြီး QR Code ကို scan ဖတ်ပြီး ငွေလွှဲပါ","プランと支払いアプリを選び、QRコードを読み取って送金","Choose a plan and a payment app, then scan the QR code and pay"),
+    ("Transaction ID နဲ့ ငွေလွှဲ screenshot ကို အဲဒီစာမျက်နှာမှာပဲ ပို့ပါ","取引IDと送金画面のスクリーンショットを同じページから送信","Send the transaction ID and a screenshot on the same page"),
+    ("Admin စစ်ပြီးတာနဲ့ App နဲ့ Website မှာ Pro အလိုလို ပွင့်ပါတယ်။ Code ထည့်စရာ မလိုပါ","確認後、アプリとサイトでProが自動で有効になります。コード入力は不要です","After the admin has checked it, Pro opens by itself in the app and on the website. No code needed"),
+    ("ယန်းနဲ့ ပေးချင်ရင် Telegram @DokodemoOfficial မှာ ဆက်သွယ်ပါ","日本円でのお支払いはTelegram @DokodemoOfficial へ","To pay in yen, message @DokodemoOfficial on Telegram")]
     return f'''<section class="d-s" id="pricing"><h2>{L("Free နဲ့ Pro","無料とPro","Free and Pro")}</h2><div class="d-pr"><table><thead><tr><th></th><th>Free</th><th>👑 Pro</th></tr></thead><tbody>{''.join(f"<tr><td>{L(*a)}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in R)}</tbody></table>
-<div class="d-pl"><ul>{''.join(f"<li{' class=b' if o=='-33%' else ''}><b>{L(*a)}</b>{f'<i>{o}</i>' if o else ''}</li>" for a,o in P)}</ul><a class="d-bt" href="https://t.me/DokodemoOfficial" {X}>{L("ဈေးနှုန်းကို Team ထံ မေးမယ်","料金をTeamに聞く","Ask the Team for the price")} ›</a>
+<div class="d-pl"><ul>{''.join(f"<li{' class=b' if o=='-33%' else ''}><b>{L(*a)}</b>{f'<i>{o}</i>' if o else ''}</li>" for a,o in P)}</ul><a class="d-bt" href="/pro">👑 {L("Pro ဝယ်မယ်","Proを購入","Buy Pro")} ›</a>
 <details><summary>{L("🎁 Pro ကို ၃ ရက် အခမဲ့ စမ်းနည်း","🎁 Proを3日間無料で試す","🎁 Try Pro free for 3 days")}</summary><p>{L("Google ဒါမှမဟုတ် Email နဲ့ ပထမဆုံး Login ဝင်ရင် Pro ကို ၃ ရက် အခမဲ့ သုံးရပါတယ်။ ပြီးရင် Free ကို အလိုလို ပြန်ရောက်ပြီး ငွေ မဖြတ်ပါ။","Googleまたはメールで初めてログインすると、Proを3日間無料で使えます。その後は自動で無料版に戻り、課金はありません。","Log in for the first time with Google or email and get Pro free for 3 days. After that you go back to Free and nothing is charged.")}</p></details>
 <details><summary>{L("💳 ငွေပေးနည်း","💳 お支払い方法","💳 How to pay")}</summary><ol>{''.join(f"<li>{L(*a)}</li>" for a in S)}</ol></details></div></div></section>'''
 def tiles():
@@ -242,7 +243,7 @@ def propage(f,k,title,desc,h1,sub,dk,crd):
 {footer()%('',crd)}
 SCR<script src="/map/cloud.js?v=VER"></script><script src="/proa/{"admin" if k=="admin" else "pro"}.js?v=VER"></script></body></html>'''
 if __name__=='__main__':
-    VER='23'
+    VER='24'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())
