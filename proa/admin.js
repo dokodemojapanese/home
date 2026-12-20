@@ -2,41 +2,198 @@
 (function(){
 var P=window.DKP,d=document,box=d.getElementById('prp');if(!P||!box)return;var H=P.H;
 var API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8790':'https://dokodemo-pay.dokodemonihongo.workers.dev';
+/* Myanmar text : [Japanese, English] */
+var TX={
+ " ကျပ်":[" チャット", " Ks"],
+ " ယန်း":[" 円", " yen"],
+ "မပို့ရသေး":["未送信", "Not sent"],
+ "စစ်ရန်":["確認待ち", "To check"],
+ "ပေးပြီး":["支払い済み", "Paid"],
+ "ငြင်းပယ်":["却下", "Not accepted"],
+ "ပယ်ပြီး":["取消", "Cancelled"],
+ "ပြန်အမ်းပြီး":["返金済み", "Refunded"],
+ "သုံးနေဆဲ":["有効", "Active"],
+ "ရုပ်သိမ်းထား":["取り消し済み", "Taken back"],
+ "Pro မရှိ":["Proなし", "No Pro"],
+ "Order အတည်ပြု":["注文を承認", "Order approved"],
+ "Order ငြင်းပယ်":["注文を却下", "Order not accepted"],
+ "ငွေပြန်အမ်း":["返金", "Refund"],
+ "သက်တမ်းတိုး":["延長", "Extended"],
+ "Pro ရုပ်သိမ်း":["Proを取り消し", "Pro taken back"],
+ "ဈေးပြင်":["料金を変更", "Price changed"],
+ "ပေးချေနည်းပြင်":["支払い方法を変更", "Payment method changed"],
+ "QR ပြောင်း":["QRを変更", "QR changed"],
+ "ကုဒ်ဟောင်း အတည်ပြု":["旧コードを承認", "Old code approved"],
+ "ကုဒ်ဟောင်း ငြင်းပယ်":["旧コードを却下", "Old code not accepted"],
+ "Server ကို ဆက်သွယ်လို့ မရပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။":["サーバーにつながりません。通信を確認してもう一度お試しください。", "Cannot reach the server. Check your connection and try again."],
+ "ဒါကို လုပ်ပြီးသားပါ (သို့) ဒီ Transaction ID ကို သုံးပြီးသားပါ။":["すでに処理済みか、この取引IDは使用済みです。", "Already done, or this transaction ID was used before."],
+ "ဒီ order ကို ဆုံးဖြတ်ပြီးသားပါ။":["この注文はすでに処理済みです。", "This order was already decided."],
+ "ထည့်ထားတာ မှားနေပါတယ်။":["入力内容が正しくありません。", "Something you entered is not right."],
+ "ရှာမတွေ့ပါ။":["見つかりません。", "Not found."],
+ "QR ပုံ အရင်တင်ပါ။ ပြီးမှ ဖွင့်လို့ရပါမယ်။":["先にQR画像を登録してください。その後で有効にできます。", "Add the QR picture first. Then you can switch it on."],
+ "JPG (သို့) PNG ပုံ ရွေးပါ။":["JPGかPNGの画像を選んでください。", "Choose a JPG or PNG picture."],
+ "ပုံ ကြီးလွန်းပါတယ်။":["画像が大きすぎます。", "The picture is too large."],
+ "Telegram က လက်မခံပါ။ ဘာမှ မပြောင်းသေးပါ။":["Telegramに拒否されました。まだ何も変わっていません。", "Telegram refused. Nothing has changed."],
+ "Bot webhook မတွေ့ပါ။ TG_HOOK_SECRET ကို စစ်ပါ။":["Botのwebhookが見つかりません。TG_HOOK_SECRETを確認してください。", "No bot webhook found. Check TG_HOOK_SECRET."],
+ "Login ပြန်ဝင်ပါ။":["もう一度ログインしてください。", "Please sign in again."],
+ "သက်တမ်းကုန်":["期限切れ", "Ended"],
+ "ဖွင့်နေပါတယ်…":["読み込み中…", "Loading…"],
+ "Admin အဖြစ် သတ်မှတ်ထားတဲ့ Google အကောင့်နဲ့ ဝင်ပါ။":["管理者に設定したGoogleアカウントでログインしてください。", "Sign in with the Google account that is set as admin."],
+ "Google နဲ့ ဝင်မယ်":["Googleでログイン", "Sign in with Google"],
+ "ခလုတ်ကို နောက်တစ်ခါ နှိပ်ပါ။":["もう一度ボタンを押してください。", "Tap the button once more."],
+ "ဒီအကောင့်က Admin မဟုတ်ပါ။":["このアカウントは管理者ではありません。", "This account is not an admin."],
+ "ကိုယ့်အကောင့်ကို Admin လုပ်ဖို့ ဒီ UID ကို Cloudflare မှာ ":["管理者にするには、このUIDをCloudflareの ", "To make it an admin, add this UID at Cloudflare as "],
+ " အဖြစ် ထည့်ပါ။ (UID က စကားဝှက် မဟုတ်ပါ)":[" に追加してください。（UIDはパスワードではありません）", ". (A UID is not a password)"],
+ "အကောင့် ပြောင်းမယ်":["アカウントを変える", "Change account"],
+ "Pro ရဖူးသူ":["Pro経験者", "Ever had Pro"],
+ "စစ်ရန် order":["確認待ちの注文", "Orders to check"],
+ "ဒီလ ရောင်းရငွေ":["今月の売上", "Sales this month"],
+ "စုစုပေါင်း":["合計", "Total"],
+ "နောက်ထပ် ကြည့်မယ်":["もっと見る", "Show more"],
+ "⚠️ အလိုအလျောက် အလုပ် (သတိပေးစာ) မလုပ်တာ ":["⚠️ 自動処理（お知らせ）が動いていません。最終実行：", "⚠️ The automatic job (reminders) is not running. Last run: "],
+ " ကတည်းကပါ။":["。", "."],
+ "ကြာပါပြီ။":["なし。", "never."],
+ " Cloudflare မှာ စစ်ပါ။ Pro သက်တမ်းစစ်တာကတော့ ပုံမှန်ပါပဲ။":[" Cloudflareを確認してください。Proの期限の判定は正常です。", " Check Cloudflare. Pro itself still ends on time."],
+ "Order အမျိုးအစား":["注文の種類", "Kind of order"],
+ "အားလုံး":["すべて", "All"],
+ " လ · ":["か月 · ", " mo · "],
+ "အကြောင်းပြချက်: ":["理由：", "Reason: "],
+ "ငွေလွှဲ screenshot":["送金のスクリーンショット", "Transfer screenshot"],
+ "Screenshot ကြည့်မယ်":["スクリーンショットを見る", "See the screenshot"],
+ "✓ အတည်ပြု":["✓ 承認", "✓ Approve"],
+ "✕ ငြင်းပယ်":["✕ 却下", "✕ Do not accept"],
+ "ပြန်အမ်း":["返金する", "Refund"],
+ "စစ်ရန် order မရှိပါ။":["確認待ちの注文はありません。", "No orders to check."],
+ "ဒီစာရင်းမှာ ဘာမှ မရှိသေးပါ။":["この一覧にはまだ何もありません。", "Nothing in this list yet."],
+ "ကုဒ်ဟောင်း ပြောင်းခိုင်းထားသူများ":["旧コードの移行申請", "Old codes to move"],
+ "ကုဒ်အတု ဖြစ်နိုင်လို့ အရင်ရောင်းထားတဲ့ စာရင်းနဲ့ တိုက်ကြည့်ပြီးမှ အတည်ပြုပါ။":["偽のコードの可能性があります。以前の販売記録と照らし合わせてから承認してください。", "Codes can be forged. Compare with your earlier sales before you approve."],
+ "Email၊ User ID၊ UID":["メール・ユーザーID・UID", "Email, User ID, UID"],
+ "အသုံးပြုသူ ရှာရန်":["ユーザーを検索", "Find a user"],
+ "ရှာမယ်":["検索", "Search"],
+ "တစ်သက်တာ Pro":["永久Pro", "Lifetime Pro"],
+ "သက်တမ်း ":["期限 ", "Until "],
+ "Pro မရှိသေးပါ":["まだProではありません", "No Pro yet"],
+ " · Telegram ချိတ်ထား":[" · Telegram連携済み", " · Telegram linked"],
+ "Pro သက်တမ်းတိုးမယ်":["Proを延長", "Extend Pro"],
+ "အရေအတွက်":["数", "Number"],
+ "ယူနစ်":["単位", "Unit"],
+ "လ":["か月", "months"],
+ "ရက်":["日", "days"],
+ "မှတ်ချက် (ဥပမာ လက်ဆောင်)":["メモ（例：プレゼント）", "Note (for example: gift)"],
+ "မှတ်ချက်":["メモ", "Note"],
+ "တိုးမယ်":["延長する", "Extend"],
+ "Pro ရုပ်သိမ်းမယ်":["Proを取り消す", "Take Pro back"],
+ "Order များ":["注文", "Orders"],
+ "မရှိသေးပါ။":["まだありません。", "None yet."],
+ "သက်တမ်း မှတ်တမ်း":["期限の履歴", "Pro history"],
+ "တိုး":["追加", "Added"],
+ "ကုန်":["終了", "Ended"],
+ "ရုပ်သိမ်း":["取り消し", "Taken back"],
+ " · တစ်သက်တာ":[" · 永久", " · lifetime"],
+ " လ":["か月", " mo"],
+ " ရက်":["日", " days"],
+ "ရှာမတွေ့ပါ။ Email က order တင်ဖူးသူတွေအတွက်ပဲ ရှာလို့ရပါတယ်။":["見つかりません。メールで検索できるのは注文したことがある人だけです。", "Not found. Email search works only for people who have ordered."],
+ "Email၊ App ထဲက User ID (စာလုံး ၆ လုံး)၊ UID (သို့) Telegram နံပါတ်နဲ့ ရှာပါ။":["メール、アプリのユーザーID（6文字）、UID、Telegram番号で検索できます。", "Search by email, User ID in the app (6 characters), UID or Telegram number."],
+ "နောက်ဆုံး Pro ရသူများ":["最近Proになった人", "Newest Pro users"],
+ "ဈေးနှုန်း":["料金", "Prices"],
+ "ယန်းက ပုံသေပါ။ ပေါက်ဈေး ပြောင်းရင် ကျပ်ကို အလိုလို တွက်ပေးပါတယ် (၅၀၀ ကျပ်ပြည့်)။ ":["円は固定です。レートを変えるとチャットを自動で計算します（500単位）。", "Yen is fixed. When the rate changes, kyat is worked out for you (to the nearest 500). Nothing changes until you tap "],
+ "သိမ်းမယ်":["保存", "Save"],
+ " နှိပ်မှ ပြောင်းပါမယ်။ အရင်တင်ထားတဲ့ order တွေ မပြောင်းပါ။":[" を押すまで変わりません。以前の注文の金額はそのままです。", ". Earlier orders keep their price."],
+ "ဈေးတွေ ကြိုဖြည့်ထားပါတယ်။ စစ်ပြီး ":["料金は入力済みです。確認して ", "The prices are filled in. Check them and tap "],
+ "ဈေးအားလုံး သိမ်းမယ်":["すべての料金を保存", "Save all prices"],
+ " ကို နှိပ်ပါ။":[" を押してください。", "."],
+ "ပေါက်ဈေး ၁ ယန်း":["1円あたりのレート", "Rate for 1 yen"],
+ "ကျပ်":["チャット", "Ks"],
+ "ဂျပန်ယန်း (JPY)":["日本円 (JPY)", "Japanese yen (JPY)"],
+ " လ ယန်း":["か月 円", " months, yen"],
+ "မြန်မာကျပ် (MMK)":["ミャンマーチャット (MMK)", "Myanmar kyat (MMK)"],
+ " လ ကျပ်":["か月 チャット", " months, kyat"],
+ "QR Code နဲ့ ပေးချေနည်း":["QRコードでの支払い", "Payment by QR code"],
+ "ယန်းနဲ့ ပေးချေနည်း":["日本円での支払い", "Payment in yen"],
+ "မသုံးရင် ပိတ်ထားလို့ ရပါတယ်။":["使わない場合はオフのままで大丈夫です。", "Leave these off if you do not use them."],
+ "ဖွင့်ထား":["オン", "On"],
+ "ပိတ်ထား":["オフ", "Off"],
+ "QR မရှိသေး":["QRなし", "No QR yet"],
+ "QR ပုံ ပြောင်းမယ်":["QR画像を変える", "Change the QR picture"],
+ "QR ပုံ တင်မယ်":["QR画像を登録", "Add the QR picture"],
+ "လက်ခံသူ နာမည် (ဝယ်သူ မြင်ရပါမယ်)":["受取人の名前（購入者に表示）", "Receiver name (buyers see it)"],
+ "အကောင့် / Link (QR မရှိရင်)":["アカウント / リンク（QRがない場合）", "Account / link (if there is no QR)"],
+ " ဝယ်သူတွေ သုံးခွင့်ပြုမယ်":[" 購入者が使えるようにする", " Let buyers use this"],
+ "Bot ကို ပထမဆုံး ချိတ်တဲ့အခါ တစ်ခါပဲ နှိပ်ပါ။":["Botを初めてつなぐときに1回だけ押します。", "Tap once, when you connect the bot for the first time."],
+ "Bot ချိတ်ဆက်မှု ဖွင့်မယ်":["Bot連携をオンにする", "Connect the bot"],
+ "ငွေပေးချေမှု မရှိသေးပါ။":["まだ支払いはありません。", "No payments yet."],
+ "မှတ်တမ်း မရှိသေးပါ။":["まだ記録はありません。", "No records yet."],
+ "ပထမဆုံး ပြင်ဆင်ခြင်း":["最初の準備", "First setup"],
+ "Server အလုပ်လုပ်နေပါပြီ။ Database ကို တစ်ခါပဲ ပြင်ဆင်ရပါမယ်။":["サーバーは動いています。データベースの準備を1回だけ行います。", "The server is running. The database has to be set up once."],
+ "Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။":["Googleでもう一度確認してください。", "Please confirm with Google again."],
+ "Google နဲ့ အတည်ပြုမယ်":["Googleで確認", "Confirm with Google"],
+ "Database ပြင်ဆင်မယ်":["データベースを準備", "Set up the database"],
+ "ပြင်ဆင်မှု လုပ်ဖို့ Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။ (၁၂ နာရီ တစ်ခါ)":["変更するにはGoogleでもう一度確認してください。（12時間ごと）", "To make changes, please confirm with Google again. (Every 12 hours)"],
+ "အသုံးပြုသူ":["ユーザー", "Users"],
+ "ဈေးနှင့် QR":["料金とQR", "Prices and QR"],
+ "ငွေစာရင်း":["売上", "Payments"],
+ "မှတ်တမ်း":["記録", "Log"],
+ "Copy ကူးပြီးပါပြီ":["コピーしました", "Copied"],
+ "အတည်ပြုပြီးပါပြီ။ ခုနက လုပ်တာကို ပြန်နှိပ်ပါ။":["確認しました。さきほどの操作をもう一度押してください。", "Confirmed. Tap what you were doing once more."],
+ "အတည်မပြုနိုင်ပါ။ ပြန်စမ်းပါ။":["確認できませんでした。もう一度お試しください。", "Could not confirm. Please try again."],
+ "Database ပြင်ဆင်ပြီးပါပြီ":["データベースの準備ができました", "The database is ready"],
+ "သေချာလား? ထပ်နှိပ်ပါ":["よろしいですか？もう一度押してください", "Sure? Tap again"],
+ "Bot ချိတ်ပြီးပါပြီ":["Botをつなぎました", "The bot is connected"],
+ "ဘာကြောင့် ရုပ်သိမ်းတာလဲ":["取り消す理由", "Why are you taking it back?"],
+ " ဝင်တာ သေချာပြီ၊ အတည်ပြုမယ်":[" の入金を確認済み：承認する", " has arrived: approve"],
+ "Pro ဖွင့်ပေးပြီးပါပြီ":["Proを有効にしました", "Pro is on now"],
+ "ဘာကြောင့် ငြင်းတာလဲ (ဝယ်သူ မြင်ရပါမယ်)":["却下の理由（購入者に表示）", "Why not? (buyers see this)"],
+ "ငြင်းပယ်မယ်":["却下する", "Do not accept"],
+ "Stars ပြန်ပေးပြီး Pro ရက် နုတ်မယ်":["Starsを返してProの日数を減らす", "Give the Stars back and remove the Pro days"],
+ "ငွေပြန်လွှဲပြီးပြီ၊ Pro ရက် နုတ်မယ်":["返金済み：Proの日数を減らす", "Money sent back: remove the Pro days"],
+ "ပြန်အမ်းပြီးပါပြီ":["返金しました", "Refunded"],
+ "ပြီးပါပြီ":["完了しました", "Done"],
+ "ငြင်းပယ်ပြီးပါပြီ":["却下しました", "Not accepted"],
+ "Pro ရုပ်သိမ်းပြီးပါပြီ":["Proを取り消しました", "Pro taken back"],
+ "သက်တမ်းတိုးပြီးပါပြီ":["延長しました", "Extended"],
+ "ပြောင်းထားတာ မရှိပါ":["変更はありません", "Nothing was changed"],
+ "12 လ = ":["12か月 = ", "12 months = "],
+ " · သေချာရင် ထပ်နှိပ်ပါ":[" · よければもう一度押す", " · tap again if sure"],
+ "ဈေး သိမ်းပြီးပါပြီ":["料金を保存しました", "Prices saved"],
+ "သိမ်းပြီးပါပြီ":["保存しました", "Saved"],
+ "QR တင်ပြီးပါပြီ။ ကိုယ့်ဖုန်းနဲ့ scan ဖတ်ပြီး စစ်ကြည့်ပါ။":["QRを登録しました。自分のスマホで読み取って確認してください。", "QR added. Scan it with your own phone to check."]
+};
+function X(s){var l=P.LG(),t=TX[s];return l==='my'||!t?s:t[l==='ja'?0:1]}
 var uid=null,D=0,tab='orders',st=null,L=null,F='pending',US=null,UD=null,SE=null,PIC={},AGAIN=0,Q='',MORE=0,n0=0;
 var CUR={MMK:' ကျပ်',JPY:' ယန်း',XTR:' ⭐'},NM={kbz:'KBZ Pay',wave:'Wave Pay',aya:'AYA Pay',mab:'MAB Pay',paypay:'PayPay',paypal:'PayPal',stars:'Telegram Stars',kbz_auto:'KBZ Pay (auto)',wave_auto:'Wave Pay (auto)'},ST={created:'မပို့ရသေး',pending:'စစ်ရန်',paid:'ပေးပြီး',rejected:'ငြင်းပယ်',expired:'ပယ်ပြီး',refunded:'ပြန်အမ်းပြီး',active:'သုံးနေဆဲ',revoked:'ရုပ်သိမ်းထား',none:'Pro မရှိ'};
 var AC={order_approve:'Order အတည်ပြု',order_reject:'Order ငြင်းပယ်',order_refund:'ငွေပြန်အမ်း',pro_extend:'သက်တမ်းတိုး',pro_revoke:'Pro ရုပ်သိမ်း',price_set:'ဈေးပြင်',method_set:'ပေးချေနည်းပြင်',qr_set:'QR ပြောင်း',legacy_approve:'ကုဒ်ဟောင်း အတည်ပြု',legacy_reject:'ကုဒ်ဟောင်း ငြင်းပယ်'};
 var E={net:'Server ကို ဆက်သွယ်လို့ မရပါ။ အင်တာနက် စစ်ပြီး ပြန်စမ်းပါ။',duplicate:'ဒါကို လုပ်ပြီးသားပါ (သို့) ဒီ Transaction ID ကို သုံးပြီးသားပါ။',bad_order_status:'ဒီ order ကို ဆုံးဖြတ်ပြီးသားပါ။',bad_input:'ထည့်ထားတာ မှားနေပါတယ်။',not_found:'ရှာမတွေ့ပါ။',no_account:'QR ပုံ အရင်တင်ပါ။ ပြီးမှ ဖွင့်လို့ရပါမယ်။',bad_image:'JPG (သို့) PNG ပုံ ရွေးပါ။',too_large:'ပုံ ကြီးလွန်းပါတယ်။',telegram:'Telegram က လက်မခံပါ။ ဘာမှ မပြောင်းသေးပါ။',no_webhook:'Bot webhook မတွေ့ပါ။ TG_HOOK_SECRET ကို စစ်ပါ။',login_needed:'Login ပြန်ဝင်ပါ။'};
-function UST(x){return x==='expired'?'သက်တမ်းကုန်':ST[x]}
-function mo(n,c){return Number(n).toLocaleString('en-US')+(CUR[c]||'')}
+function UST(x){return x==='expired'?X('သက်တမ်းကုန်'):X(ST[x])}
+function mo(n,c){return Number(n).toLocaleString('en-US')+X(CUR[c]||'')}
 function dt(t){var x=new Date(t*1000),p=function(n){return String(n).padStart(2,'0')};return x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate())+' '+p(x.getHours())+':'+p(x.getMinutes())}
 function toast(s,bad){var o=d.querySelector('.a-ts');if(o)o.remove();o=d.createElement('div');o.className='a-ts'+(bad?' bad':'');o.setAttribute('role',bad?'alert':'status');o.textContent=s;d.body.appendChild(o);setTimeout(function(){o.remove()},bad?7000:3500)}
 function me(){try{return firebase.auth().currentUser}catch(e){return null}}
 function api(m,u,b,raw){var c=me();return (c?c.getIdToken():Promise.reject()).then(function(t){var h={Authorization:'Bearer '+t};if(b)h['Content-Type']='application/json';return fetch(API+u,{method:m,headers:h,body:b?JSON.stringify(b):undefined,cache:'no-store'}).catch(function(){throw {code:'net'}})},function(){throw {code:'login_needed'}}).then(function(r){if(r.ok)return raw?r.blob():r.json();return r.json().catch(function(){return {}}).then(function(j){throw {code:j.error||'net'}})})}
-function bad(e){if(e.code==='sign_in_again'){AGAIN=1;draw();scrollTo(0,0);return}if(e.code==='forbidden'||e.code==='not_ready'){st=e.code==='forbidden'?'no':'new';draw();return}toast(E[e.code]||E.net,1)}
-var load='<div class="m-ld" role="status">ဖွင့်နေပါတယ်…</div>';
+function bad(e){if(e.code==='sign_in_again'){AGAIN=1;draw();scrollTo(0,0);return}if(e.code==='forbidden'||e.code==='not_ready'){st=e.code==='forbidden'?'no':'new';draw();return}toast(X(E[e.code]||E.net),1)}
+function LD(){return '<div class="m-ld" role="status">'+X('ဖွင့်နေပါတယ်…')+'</div>'}
 
-function signin(){return '<h2>Admin login</h2><p>Admin အဖြစ် သတ်မှတ်ထားတဲ့ Google အကောင့်နဲ့ ဝင်ပါ။</p><button type="button" class="g-b" data-a="login">Google နဲ့ ဝင်မယ်</button>'+(window.DKC&&DKC.s==='again'?'<p class="p-mu">ခလုတ်ကို နောက်တစ်ခါ နှိပ်ပါ။</p>':'')}
-function nope(){return '<p class="p-er">ဒီအကောင့်က Admin မဟုတ်ပါ။</p><p>ကိုယ့်အကောင့်ကို Admin လုပ်ဖို့ ဒီ UID ကို Cloudflare မှာ <b>ADMIN_UIDS</b> အဖြစ် ထည့်ပါ။ (UID က စကားဝှက် မဟုတ်ပါ)</p><p class="a-o tx" style="font-weight:800">'+H(uid)+'</p><div class="a-bs"><button type="button" class="m-bt" data-c="'+H(uid)+'">Copy</button><button type="button" class="m-bt" data-a="out">အကောင့် ပြောင်းမယ်</button></div>'}
-function stats(){var m=function(a){return a.length?a.map(function(x){return mo(x.amount,x.currency)}).join('<br>'):'0'};return '<dl class="a-n">'+[['Pro ရဖူးသူ',st.total],['သုံးနေဆဲ',st.active],['သက်တမ်းကုန်',st.expired],['စစ်ရန် order',st.pendingOrders],['ဒီလ ရောင်းရငွေ',m(st.monthSales)],['စုစုပေါင်း',m(st.sales)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
+function signin(){return '<h2>Admin login</h2><p>'+X('Admin အဖြစ် သတ်မှတ်ထားတဲ့ Google အကောင့်နဲ့ ဝင်ပါ။')+'</p><button type="button" class="g-b" data-a="login">'+X('Google နဲ့ ဝင်မယ်')+'</button>'+(window.DKC&&DKC.s==='again'?'<p class="p-mu">'+X('ခလုတ်ကို နောက်တစ်ခါ နှိပ်ပါ။')+'</p>':'')}
+function nope(){return '<p class="p-er">'+X('ဒီအကောင့်က Admin မဟုတ်ပါ။')+'</p><p>'+X('ကိုယ့်အကောင့်ကို Admin လုပ်ဖို့ ဒီ UID ကို Cloudflare မှာ ')+'<b>ADMIN_UIDS</b>'+X(' အဖြစ် ထည့်ပါ။ (UID က စကားဝှက် မဟုတ်ပါ)')+'</p><p class="a-o tx" style="font-weight:800">'+H(uid)+'</p><div class="a-bs"><button type="button" class="m-bt" data-c="'+H(uid)+'">Copy</button><button type="button" class="m-bt" data-a="out">'+X('အကောင့် ပြောင်းမယ်')+'</button></div>'}
+function stats(){var m=function(a){return a.length?a.map(function(x){return mo(x.amount,x.currency)}).join('<br>'):'0'};return '<dl class="a-n">'+[[X('Pro ရဖူးသူ'),st.total],[X('သုံးနေဆဲ'),st.active],[X('သက်တမ်းကုန်'),st.expired],[X('စစ်ရန် order'),st.pendingOrders],[X('ဒီလ ရောင်းရငွေ'),m(st.monthSales)],[X('စုစုပေါင်း'),m(st.sales)]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
 function who(o){return H(o.email||o.uid)+(o.app_id?' · ID '+H(o.app_id):'')}
-function more(){return MORE?'<p><button type="button" class="m-bt" data-a="more">နောက်ထပ် ကြည့်မယ်</button></p>':''}
+function more(){return MORE?'<p><button type="button" class="m-bt" data-a="more">'+X('နောက်ထပ် ကြည့်မယ်')+'</button></p>':''}
 var V={
-orders:function(){return (st.now&&(!st.lastJob||st.now-st.lastJob>7200)?'<p class="p-er">⚠️ အလိုအလျောက် အလုပ် (သတိပေးစာ) မလုပ်တာ '+(st.lastJob?dt(st.lastJob)+' ကတည်းကပါ။':'ကြာပါပြီ။')+' Cloudflare မှာ စစ်ပါ။ Pro သက်တမ်းစစ်တာကတော့ ပုံမှန်ပါပဲ။</p>':'')+stats()+'<div class="a-tb" role="group" aria-label="Order အမျိုးအစား">'+[['pending','စစ်ရန်'],['paid','ပေးပြီး'],['rejected','ငြင်းပယ်'],['','အားလုံး']].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(F===x[0])+'"'+(F===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+(!L?load:L.length?L.map(function(o){return '<article class="a-o" data-id="'+o.id+'"><h3><span>'+mo(o.amount,o.currency)+'</span><em class="'+o.status+'">'+ST[o.status]+'</em></h3><p>'+(NM[o.method]||H(o.method))+' · '+o.months+' လ · '+dt(o.created_at)+'</p><p><button type="button" class="p-cp" data-u="'+H(o.uid)+'">'+who(o)+'</button></p>'+(o.txn_ref?'<p>Transaction ID</p><p class="tx">'+H(o.txn_ref)+'</p>':'')+(o.reason?'<p class="p-mu">အကြောင်းပြချက်: '+H(o.reason)+'</p>':'')+(PIC[o.id]?'<img class="pf" src="'+PIC[o.id]+'" alt="ငွေလွှဲ screenshot">':'')+
- '<div class="a-bs">'+(o.has_proof&&!PIC[o.id]?'<button type="button" class="m-bt" data-o="pic">Screenshot ကြည့်မယ်</button>':'')+(/pending|rejected/.test(o.status)&&o.txn_ref?'<button type="button" class="m-bt y" data-o="yes">✓ အတည်ပြု</button>':'')+(o.status==='pending'?'<button type="button" class="m-bt" data-o="no">✕ ငြင်းပယ်</button>':'')+(o.status==='paid'?'<button type="button" class="m-bt" data-o="back">ပြန်အမ်း</button>':'')+'</div><div class="w"></div></article>'}).join('')+more():'<p class="p-no">'+(F==='pending'?'စစ်ရန် order မရှိပါ။':'ဒီစာရင်းမှာ ဘာမှ မရှိသေးပါ။')+'</p>')+(F==='pending'&&OC&&OC.length?'<h2>ကုဒ်ဟောင်း ပြောင်းခိုင်းထားသူများ</h2><p class="p-mu">ကုဒ်အတု ဖြစ်နိုင်လို့ အရင်ရောင်းထားတဲ့ စာရင်းနဲ့ တိုက်ကြည့်ပြီးမှ အတည်ပြုပါ။</p>'+OC.map(function(c){return '<article class="a-o" data-cl="'+c.id+'"><p class="tx">'+H(c.code)+'</p><p>ID '+H(c.app_id)+' · '+H(c.email||c.uid)+' · '+dt(c.created_at)+'</p><div class="a-bs"><button type="button" class="m-bt y" data-o="cyes">✓ အတည်ပြု</button><button type="button" class="m-bt" data-o="cno">✕ ငြင်းပယ်</button></div></article>'}).join(''):'')},
-users:function(){var h='<form class="a-sr" data-f="find"><input class="a-in" name="q" value="'+H(Q)+'" placeholder="Email၊ User ID၊ UID" aria-label="အသုံးပြုသူ ရှာရန်" autocapitalize="none" autocomplete="off" required minlength="3"><button class="m-bt k">ရှာမယ်</button></form>';
- if(UD){var p=UD.pro,u=UD.user;return h+'<article class="a-o"><h3><span>'+H(u.email||u.uid)+'</span><em class="'+p.status+'">'+UST(p.status)+'</em></h3><p>'+(p.lifetime?'တစ်သက်တာ Pro':p.expiresAt?'သက်တမ်း '+dt(p.expiresAt):'Pro မရှိသေးပါ')+'</p><p class="p-mu">'+(u.app_id?'ID '+H(u.app_id)+' · ':'')+'UID '+H(u.uid)+(u.tg_id?' · Telegram ချိတ်ထား':'')+'</p></article><h2>Pro သက်တမ်းတိုးမယ်</h2><form class="p-f" data-f="ext"><div class="a-sr" style="margin:0"><input class="a-in" name="n" inputmode="numeric" pattern="[0-9]+" placeholder="အရေအတွက်" aria-label="အရေအတွက်" required><select class="a-in" name="k" aria-label="ယူနစ်"><option value="months">လ</option><option value="days">ရက်</option></select></div><input class="a-in" name="note" maxlength="300" placeholder="မှတ်ချက် (ဥပမာ လက်ဆောင်)" aria-label="မှတ်ချက်"><button class="p-go">တိုးမယ်</button></form>'+(p.status==='active'?'<div class="a-bs"><button type="button" class="m-bt" data-a="rev">Pro ရုပ်သိမ်းမယ်</button></div><div id="rv"></div>':'')+'<h2>Order များ</h2>'+(UD.orders.length?'<ul class="a-ls">'+UD.orders.map(function(o){return '<li><b>'+o.months+' လ · '+mo(o.amount,o.currency)+'</b> <span class="'+o.status+'">'+ST[o.status]+'</span><small>'+dt(o.created_at)+' · '+(NM[o.method]||'')+(o.txn_ref?' · '+H(o.txn_ref):'')+'</small></li>'}).join('')+'</ul>':'<p class="p-mu">မရှိသေးပါ။</p>')+'<h2>သက်တမ်း မှတ်တမ်း</h2><ul class="a-ls">'+UD.history.map(function(x){return '<li>'+({grant:'တိုး',expire:'ကုန်',revoke:'ရုပ်သိမ်း',refund:'ပြန်အမ်း'})[x.action]+(x.lifetime?' · တစ်သက်တာ':x.months?' · '+x.months+' လ':x.days?' · '+x.days+' ရက်':'')+' → '+dt(x.new_exp)+'<small>'+dt(x.at)+' · '+H(x.source)+(x.note?' · '+H(x.note):'')+'</small></li>'}).join('')+'</ul>'}
- var li=function(u){return '<li><button type="button" class="p-cp" data-u="'+H(u.uid)+'">'+who(u)+'</button><small>'+(u.lifetime?'တစ်သက်တာ Pro':u.expires_at?UST(u.status)+' · '+dt(u.expires_at):'Pro မရှိ')+'</small></li>'};
- return h+(US?(US.length?'<ul class="a-ls">'+US.map(li).join('')+'</ul>':'<p class="p-no">ရှာမတွေ့ပါ။ Email က order တင်ဖူးသူတွေအတွက်ပဲ ရှာလို့ရပါတယ်။</p>'):'<p class="p-mu">Email၊ App ထဲက User ID (စာလုံး ၆ လုံး)၊ UID (သို့) Telegram နံပါတ်နဲ့ ရှာပါ။</p>'+(RU?'<h2>နောက်ဆုံး Pro ရသူများ</h2>'+(RU.length?'<ul class="a-ls">'+RU.map(li).join('')+'</ul>':'<p class="p-no">မရှိသေးပါ။</p>'):load))},
-set:function(){if(!SE)return load;var pr=function(p,c){var x=SE.prices.filter(function(y){return y.plan_id===p&&y.currency===c})[0];return x?x.amount:''};
+orders:function(){return (st.now&&(!st.lastJob||st.now-st.lastJob>7200)?'<p class="p-er">'+X('⚠️ အလိုအလျောက် အလုပ် (သတိပေးစာ) မလုပ်တာ ')+(st.lastJob?dt(st.lastJob)+X(' ကတည်းကပါ။'):X('ကြာပါပြီ။'))+X(' Cloudflare မှာ စစ်ပါ။ Pro သက်တမ်းစစ်တာကတော့ ပုံမှန်ပါပဲ။')+'</p>':'')+stats()+'<div class="a-tb" role="group" aria-label="'+X('Order အမျိုးအစား')+'">'+[['pending',X('စစ်ရန်')],['paid',X('ပေးပြီး')],['rejected',X('ငြင်းပယ်')],['',X('အားလုံး')]].map(function(x){return '<button type="button" data-f="'+x[0]+'" aria-pressed="'+(F===x[0])+'"'+(F===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'+(!L?LD():L.length?L.map(function(o){return '<article class="a-o" data-id="'+o.id+'"><h3><span>'+mo(o.amount,o.currency)+'</span><em class="'+o.status+'">'+X(ST[o.status])+'</em></h3><p>'+(NM[o.method]||H(o.method))+' · '+o.months+X(' လ · ')+dt(o.created_at)+'</p><p><button type="button" class="p-cp" data-u="'+H(o.uid)+'">'+who(o)+'</button></p>'+(o.txn_ref?'<p>Transaction ID</p><p class="tx">'+H(o.txn_ref)+'</p>':'')+(o.reason?'<p class="p-mu">'+X('အကြောင်းပြချက်: ')+H(o.reason)+'</p>':'')+(PIC[o.id]?'<img class="pf" src="'+PIC[o.id]+'" alt="'+X('ငွေလွှဲ screenshot')+'">':'')+
+ '<div class="a-bs">'+(o.has_proof&&!PIC[o.id]?'<button type="button" class="m-bt" data-o="pic">'+X('Screenshot ကြည့်မယ်')+'</button>':'')+(/pending|rejected/.test(o.status)&&o.txn_ref?'<button type="button" class="m-bt y" data-o="yes">'+X('✓ အတည်ပြု')+'</button>':'')+(o.status==='pending'?'<button type="button" class="m-bt" data-o="no">'+X('✕ ငြင်းပယ်')+'</button>':'')+(o.status==='paid'?'<button type="button" class="m-bt" data-o="back">'+X('ပြန်အမ်း')+'</button>':'')+'</div><div class="w"></div></article>'}).join('')+more():'<p class="p-no">'+(F==='pending'?X('စစ်ရန် order မရှိပါ။'):X('ဒီစာရင်းမှာ ဘာမှ မရှိသေးပါ။'))+'</p>')+(F==='pending'&&OC&&OC.length?'<h2>'+X('ကုဒ်ဟောင်း ပြောင်းခိုင်းထားသူများ')+'</h2><p class="p-mu">'+X('ကုဒ်အတု ဖြစ်နိုင်လို့ အရင်ရောင်းထားတဲ့ စာရင်းနဲ့ တိုက်ကြည့်ပြီးမှ အတည်ပြုပါ။')+'</p>'+OC.map(function(c){return '<article class="a-o" data-cl="'+c.id+'"><p class="tx">'+H(c.code)+'</p><p>ID '+H(c.app_id)+' · '+H(c.email||c.uid)+' · '+dt(c.created_at)+'</p><div class="a-bs"><button type="button" class="m-bt y" data-o="cyes">'+X('✓ အတည်ပြု')+'</button><button type="button" class="m-bt" data-o="cno">'+X('✕ ငြင်းပယ်')+'</button></div></article>'}).join(''):'')},
+users:function(){var h='<form class="a-sr" data-f="find"><input class="a-in" name="q" value="'+H(Q)+'" placeholder="'+X('Email၊ User ID၊ UID')+'" aria-label="'+X('အသုံးပြုသူ ရှာရန်')+'" autocapitalize="none" autocomplete="off" required minlength="3"><button class="m-bt k">'+X('ရှာမယ်')+'</button></form>';
+ if(UD){var p=UD.pro,u=UD.user;return h+'<article class="a-o"><h3><span>'+H(u.email||u.uid)+'</span><em class="'+p.status+'">'+UST(p.status)+'</em></h3><p>'+(p.lifetime?X('တစ်သက်တာ Pro'):p.expiresAt?X('သက်တမ်း ')+dt(p.expiresAt):X('Pro မရှိသေးပါ'))+'</p><p class="p-mu">'+(u.app_id?'ID '+H(u.app_id)+' · ':'')+'UID '+H(u.uid)+(u.tg_id?X(' · Telegram ချိတ်ထား'):'')+'</p></article><h2>'+X('Pro သက်တမ်းတိုးမယ်')+'</h2><form class="p-f" data-f="ext"><div class="a-sr" style="margin:0"><input class="a-in" name="n" inputmode="numeric" pattern="[0-9]+" placeholder="'+X('အရေအတွက်')+'" aria-label="'+X('အရေအတွက်')+'" required><select class="a-in" name="k" aria-label="'+X('ယူနစ်')+'"><option value="months">'+X('လ')+'</option><option value="days">'+X('ရက်')+'</option></select></div><input class="a-in" name="note" maxlength="300" placeholder="'+X('မှတ်ချက် (ဥပမာ လက်ဆောင်)')+'" aria-label="'+X('မှတ်ချက်')+'"><button class="p-go">'+X('တိုးမယ်')+'</button></form>'+(p.status==='active'?'<div class="a-bs"><button type="button" class="m-bt" data-a="rev">'+X('Pro ရုပ်သိမ်းမယ်')+'</button></div><div id="rv"></div>':'')+'<h2>'+X('Order များ')+'</h2>'+(UD.orders.length?'<ul class="a-ls">'+UD.orders.map(function(o){return '<li><b>'+o.months+X(' လ · ')+mo(o.amount,o.currency)+'</b> <span class="'+o.status+'">'+X(ST[o.status])+'</span><small>'+dt(o.created_at)+' · '+(NM[o.method]||'')+(o.txn_ref?' · '+H(o.txn_ref):'')+'</small></li>'}).join('')+'</ul>':'<p class="p-mu">'+X('မရှိသေးပါ။')+'</p>')+'<h2>'+X('သက်တမ်း မှတ်တမ်း')+'</h2><ul class="a-ls">'+UD.history.map(function(x){return '<li>'+({grant:X('တိုး'),expire:X('ကုန်'),revoke:X('ရုပ်သိမ်း'),refund:X('ပြန်အမ်း')})[x.action]+(x.lifetime?X(' · တစ်သက်တာ'):x.months?' · '+x.months+X(' လ'):x.days?' · '+x.days+X(' ရက်'):'')+' → '+dt(x.new_exp)+'<small>'+dt(x.at)+' · '+H(x.source)+(x.note?' · '+H(x.note):'')+'</small></li>'}).join('')+'</ul>'}
+ var li=function(u){return '<li><button type="button" class="p-cp" data-u="'+H(u.uid)+'">'+who(u)+'</button><small>'+(u.lifetime?X('တစ်သက်တာ Pro'):u.expires_at?UST(u.status)+' · '+dt(u.expires_at):X('Pro မရှိ'))+'</small></li>'};
+ return h+(US?(US.length?'<ul class="a-ls">'+US.map(li).join('')+'</ul>':'<p class="p-no">'+X('ရှာမတွေ့ပါ။ Email က order တင်ဖူးသူတွေအတွက်ပဲ ရှာလို့ရပါတယ်။')+'</p>'):'<p class="p-mu">'+X('Email၊ App ထဲက User ID (စာလုံး ၆ လုံး)၊ UID (သို့) Telegram နံပါတ်နဲ့ ရှာပါ။')+'</p>'+(RU?'<h2>'+X('နောက်ဆုံး Pro ရသူများ')+'</h2>'+(RU.length?'<ul class="a-ls">'+RU.map(li).join('')+'</ul>':'<p class="p-no">'+X('မရှိသေးပါ။')+'</p>'):LD()))},
+set:function(){if(!SE)return LD();var pr=function(p,c){var x=SE.prices.filter(function(y){return y.plan_id===p&&y.currency===c})[0];return x?x.amount:''};
  var YD={m1:500,m3:1400,m6:2600,m12:4000},jp=function(p){return pr(p,'JPY')||YD[p]},rt=pr('m12','MMK')&&pr('m12','JPY')?Math.round(pr('m12','MMK')/pr('m12','JPY')*100)/100:30,empty=!SE.prices.some(function(x){return x.currency==='MMK'});
- return '<h2>ဈေးနှုန်း</h2><p class="p-mu">ယန်းက ပုံသေပါ။ ပေါက်ဈေး ပြောင်းရင် ကျပ်ကို အလိုလို တွက်ပေးပါတယ် (၅၀၀ ကျပ်ပြည့်)။ <b>သိမ်းမယ်</b> နှိပ်မှ ပြောင်းပါမယ်။ အရင်တင်ထားတဲ့ order တွေ မပြောင်းပါ။</p>'+(empty?'<p class="p-no">ဈေးတွေ ကြိုဖြည့်ထားပါတယ်။ စစ်ပြီး <b>ဈေးအားလုံး သိမ်းမယ်</b> ကို နှိပ်ပါ။</p>':'')+'<form data-f="price" class="a-o"><label class="a-rt"><span>¥1 =</span><input class="a-in" name="rate" inputmode="decimal" pattern="[0-9]+([.][0-9]+)?" value="'+rt+'" aria-label="ပေါက်ဈေး ၁ ယန်း"><span>ကျပ်</span></label>'+SE.plans.map(function(p){return '<div class="a-pr"><b>'+p.months+' လ</b><label><small>ဂျပန်ယန်း (JPY)</small><input class="a-in" name="JPY_'+p.id+'" data-j="'+p.id+'" inputmode="numeric" pattern="[1-9][0-9]*" required value="'+jp(p.id)+'" aria-label="'+p.months+' လ ယန်း"></label><label><small>မြန်မာကျပ် (MMK)</small><input class="a-in" name="MMK_'+p.id+'" inputmode="numeric" pattern="[1-9][0-9]*" required value="'+(pr(p.id,'MMK')||k500(jp(p.id)*rt))+'" aria-label="'+p.months+' လ ကျပ်"></label></div>'}).join('')+'<button class="p-go">ဈေးအားလုံး သိမ်းမယ်</button></form>'+
- '<h2>QR Code နဲ့ ပေးချေနည်း</h2>'+SE.methods.filter(function(m){return m.kind==='manual'}).map(function(m){return (m.id==='paypay'?'<h2>ယန်းနဲ့ ပေးချေနည်း</h2><p class="p-mu">မသုံးရင် ပိတ်ထားလို့ ရပါတယ်။</p>':'')+'<article class="a-o"><h3><span>'+H(m.name)+'</span><em class="'+(m.enabled?'active':'none')+'">'+(m.enabled?'ဖွင့်ထား':'ပိတ်ထား')+'</em></h3><div class="a-m" style="margin-top:12px">'+(PIC['q'+m.id]?'<img class="q" src="'+PIC['q'+m.id]+'" alt="'+H(m.name)+' QR">':'<div class="q">'+(m.has_qr?'…':'QR မရှိသေး')+'</div>')+'<div><label class="p-up" style="margin-bottom:12px"><span>'+(m.has_qr?'QR ပုံ ပြောင်းမယ်':'QR ပုံ တင်မယ်')+'</span><input type="file" accept="image/*" data-q="'+m.id+'"></label><form data-f="meth" data-m="'+m.id+'"><label>လက်ခံသူ နာမည် (ဝယ်သူ မြင်ရပါမယ်)<input class="a-in" name="name" maxlength="100" value="'+H(m.details.name||'')+'"></label>'+(m.currency==='JPY'?'<label>အကောင့် / Link (QR မရှိရင်)<input class="a-in" name="acc" maxlength="100" value="'+H(m.details.account||'')+'"></label>':'')+'<label class="a-sw"><input type="checkbox" name="on"'+(m.enabled?' checked':'')+'> ဝယ်သူတွေ သုံးခွင့်ပြုမယ်</label><button class="m-bt k">သိမ်းမယ်</button></form></div></div></article>'}).join('')+
- '<h2>Telegram</h2>'+'<p class="p-mu">Bot ကို ပထမဆုံး ချိတ်တဲ့အခါ တစ်ခါပဲ နှိပ်ပါ။</p><button type="button" class="m-bt" data-a="hook">Bot ချိတ်ဆက်မှု ဖွင့်မယ်</button>'},
-pays:function(){return !L?load:L.length?'<ul class="a-ls">'+L.map(function(p){return '<li><b>'+mo(p.amount,p.currency)+'</b> <span class="'+p.status+'">'+ST[p.status]+'</span><small>'+dt(p.paid_at)+' · '+(NM[p.provider]||H(p.provider))+' · '+H(p.provider_txn)+'<br>'+H(p.email||p.uid)+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">ငွေပေးချေမှု မရှိသေးပါ။</p>'},
-log:function(){return !L?load:L.length?'<ul class="a-ls">'+L.map(function(x){var j={};try{j=JSON.parse(x.detail)}catch(e){}return '<li>'+(AC[x.action]||H(x.action))+' · '+H(NM[x.target]||x.target||'')+(j.amount?' · '+mo(j.amount,j.currency):'')+(j.months?' · '+j.months+' လ':'')+(j.days?' · '+j.days+' ရက်':'')+'<small>'+dt(x.at)+(j.reason||j.note?' · '+H(j.reason||j.note):'')+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">မှတ်တမ်း မရှိသေးပါ။</p>'}};
+ return '<h2>'+X('ဈေးနှုန်း')+'</h2><p class="p-mu">'+X('ယန်းက ပုံသေပါ။ ပေါက်ဈေး ပြောင်းရင် ကျပ်ကို အလိုလို တွက်ပေးပါတယ် (၅၀၀ ကျပ်ပြည့်)။ ')+'<b>'+X('သိမ်းမယ်')+'</b>'+X(' နှိပ်မှ ပြောင်းပါမယ်။ အရင်တင်ထားတဲ့ order တွေ မပြောင်းပါ။')+'</p>'+(empty?'<p class="p-no">'+X('ဈေးတွေ ကြိုဖြည့်ထားပါတယ်။ စစ်ပြီး ')+'<b>'+X('ဈေးအားလုံး သိမ်းမယ်')+'</b>'+X(' ကို နှိပ်ပါ။')+'</p>':'')+'<form data-f="price" class="a-o"><label class="a-rt"><span>¥1 =</span><input class="a-in" name="rate" inputmode="decimal" pattern="[0-9]+([.][0-9]+)?" value="'+rt+'" aria-label="'+X('ပေါက်ဈေး ၁ ယန်း')+'"><span>'+X('ကျပ်')+'</span></label>'+SE.plans.map(function(p){return '<div class="a-pr"><b>'+p.months+X(' လ')+'</b><label><small>'+X('ဂျပန်ယန်း (JPY)')+'</small><input class="a-in" name="JPY_'+p.id+'" data-j="'+p.id+'" inputmode="numeric" pattern="[1-9][0-9]*" required value="'+jp(p.id)+'" aria-label="'+p.months+X(' လ ယန်း')+'"></label><label><small>'+X('မြန်မာကျပ် (MMK)')+'</small><input class="a-in" name="MMK_'+p.id+'" inputmode="numeric" pattern="[1-9][0-9]*" required value="'+(pr(p.id,'MMK')||k500(jp(p.id)*rt))+'" aria-label="'+p.months+X(' လ ကျပ်')+'"></label></div>'}).join('')+'<button class="p-go">'+X('ဈေးအားလုံး သိမ်းမယ်')+'</button></form>'+
+ '<h2>'+X('QR Code နဲ့ ပေးချေနည်း')+'</h2>'+SE.methods.filter(function(m){return m.kind==='manual'}).map(function(m){return (m.id==='paypay'?'<h2>'+X('ယန်းနဲ့ ပေးချေနည်း')+'</h2><p class="p-mu">'+X('မသုံးရင် ပိတ်ထားလို့ ရပါတယ်။')+'</p>':'')+'<article class="a-o"><h3><span>'+H(m.name)+'</span><em class="'+(m.enabled?'active':'none')+'">'+(m.enabled?X('ဖွင့်ထား'):X('ပိတ်ထား'))+'</em></h3><div class="a-m" style="margin-top:12px">'+(PIC['q'+m.id]?'<img class="q" src="'+PIC['q'+m.id]+'" alt="'+H(m.name)+' QR">':'<div class="q">'+(m.has_qr?'…':X('QR မရှိသေး'))+'</div>')+'<div><label class="p-up" style="margin-bottom:12px"><span>'+(m.has_qr?X('QR ပုံ ပြောင်းမယ်'):X('QR ပုံ တင်မယ်'))+'</span><input type="file" accept="image/*" data-q="'+m.id+'"></label><form data-f="meth" data-m="'+m.id+'"><label>'+X('လက်ခံသူ နာမည် (ဝယ်သူ မြင်ရပါမယ်)')+'<input class="a-in" name="name" maxlength="100" value="'+H(m.details.name||'')+'"></label>'+(m.currency==='JPY'?'<label>'+X('အကောင့် / Link (QR မရှိရင်)')+'<input class="a-in" name="acc" maxlength="100" value="'+H(m.details.account||'')+'"></label>':'')+'<label class="a-sw"><input type="checkbox" name="on"'+(m.enabled?' checked':'')+'>'+X(' ဝယ်သူတွေ သုံးခွင့်ပြုမယ်')+'</label><button class="m-bt k">'+X('သိမ်းမယ်')+'</button></form></div></div></article>'}).join('')+
+ '<h2>Telegram</h2>'+'<p class="p-mu">'+X('Bot ကို ပထမဆုံး ချိတ်တဲ့အခါ တစ်ခါပဲ နှိပ်ပါ။')+'</p><button type="button" class="m-bt" data-a="hook">'+X('Bot ချိတ်ဆက်မှု ဖွင့်မယ်')+'</button>'},
+pays:function(){return !L?LD():L.length?'<ul class="a-ls">'+L.map(function(p){return '<li><b>'+mo(p.amount,p.currency)+'</b> <span class="'+p.status+'">'+X(ST[p.status])+'</span><small>'+dt(p.paid_at)+' · '+(NM[p.provider]||H(p.provider))+' · '+H(p.provider_txn)+'<br>'+H(p.email||p.uid)+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">'+X('ငွေပေးချေမှု မရှိသေးပါ။')+'</p>'},
+log:function(){return !L?LD():L.length?'<ul class="a-ls">'+L.map(function(x){var j={};try{j=JSON.parse(x.detail)}catch(e){}return '<li>'+(X(AC[x.action])||H(x.action))+' · '+H(NM[x.target]||x.target||'')+(j.amount?' · '+mo(j.amount,j.currency):'')+(j.months?' · '+j.months+X(' လ'):'')+(j.days?' · '+j.days+X(' ရက်'):'')+'<small>'+dt(x.at)+(j.reason||j.note?' · '+H(j.reason||j.note):'')+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">'+X('မှတ်တမ်း မရှိသေးပါ။')+'</p>'}};
 var OC=null,RU=null;function k500(n){return Math.max(500,Math.round(n/500)*500)}
-function draw(){if(!D){box.innerHTML=load;return}if(!uid){box.innerHTML=signin();return}if(st==='no'){box.innerHTML=nope();return}if(st==='new'){box.innerHTML='<h2>ပထမဆုံး ပြင်ဆင်ခြင်း</h2><p>Server အလုပ်လုပ်နေပါပြီ။ Database ကို တစ်ခါပဲ ပြင်ဆင်ရပါမယ်။</p>'+(AGAIN?'<p class="p-er">Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။</p><button type="button" class="m-bt" data-a="again">Google နဲ့ အတည်ပြုမယ်</button>':'<button type="button" class="p-go" data-a="setup">Database ပြင်ဆင်မယ်</button>');return}if(!st){box.innerHTML=load;return}
- box.innerHTML=(AGAIN?'<div class="p-er">ပြင်ဆင်မှု လုပ်ဖို့ Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။ (၁၂ နာရီ တစ်ခါ)<div class="a-bs"><button type="button" class="m-bt" data-a="again">Google နဲ့ အတည်ပြုမယ်</button></div></div>':'')+'<nav class="a-tb" aria-label="Admin">'+[['orders','Order'],['users','အသုံးပြုသူ'],['set','ဈေးနှင့် QR'],['pays','ငွေစာရင်း'],['log','မှတ်တမ်း']].map(function(x){return '<button type="button" data-t="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='orders'&&st.pendingOrders?'<i>'+st.pendingOrders+'</i>':'')+'</button>'}).join('')+'</nav>'+V[tab]()}
+function draw(){if(!D){box.innerHTML=LD();return}if(!uid){box.innerHTML=signin();return}if(st==='no'){box.innerHTML=nope();return}if(st==='new'){box.innerHTML='<h2>'+X('ပထမဆုံး ပြင်ဆင်ခြင်း')+'</h2><p>'+X('Server အလုပ်လုပ်နေပါပြီ။ Database ကို တစ်ခါပဲ ပြင်ဆင်ရပါမယ်။')+'</p>'+(AGAIN?'<p class="p-er">'+X('Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။')+'</p><button type="button" class="m-bt" data-a="again">'+X('Google နဲ့ အတည်ပြုမယ်')+'</button>':'<button type="button" class="p-go" data-a="setup">'+X('Database ပြင်ဆင်မယ်')+'</button>');return}if(!st){box.innerHTML=LD();return}
+ box.innerHTML=(AGAIN?'<div class="p-er">'+X('ပြင်ဆင်မှု လုပ်ဖို့ Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။ (၁၂ နာရီ တစ်ခါ)')+'<div class="a-bs"><button type="button" class="m-bt" data-a="again">'+X('Google နဲ့ အတည်ပြုမယ်')+'</button></div></div>':'')+'<nav class="a-tb" aria-label="Admin">'+[['orders','Order'],['users',X('အသုံးပြုသူ')],['set',X('ဈေးနှင့် QR')],['pays',X('ငွေစာရင်း')],['log',X('မှတ်တမ်း')]].map(function(x){return '<button type="button" data-t="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='orders'&&st.pendingOrders?'<i>'+st.pendingOrders+'</i>':'')+'</button>'}).join('')+'</nav>'+V[tab]()}
 function list(add){var n=++n0,last=add&&L&&L[L.length-1],b=last?(tab==='log'?last.id:tab==='pays'?last.paid_at:last.created_at):'';if(!add)L=null;
  var u=tab==='orders'?'/v1/admin/orders?status='+F+'&before='+b:tab==='pays'?'/v1/admin/payments?before='+b:'/v1/admin/log?before='+b;
  return api('GET',u).then(function(j){if(n!==n0)return;var a=j.orders||j.payments||j.log;MORE=a.length>=(tab==='log'?100:50);L=add?L.concat(a):a;draw()})}
@@ -49,31 +206,32 @@ function act(b,p,ok,then){b.disabled=true;p.then(function(){AGAIN=0;toast(ok);re
 function sure(b,t){if(b.classList.contains('sure'))return true;b.classList.add('sure');b.dataset.old=b.textContent;b.textContent=t;setTimeout(function(){if(b.isConnected&&!b.disabled){b.classList.remove('sure');b.textContent=b.dataset.old}},6000);return false}
 function ask(w,label,btn,k){w.innerHTML='<form class="p-f" data-f="'+k+'" style="margin:14px 0 0"><label><span>'+label+'</span><input class="a-in" type="text" name="r" maxlength="300"></label><button class="m-bt r">'+btn+'</button></form>';w.querySelector('input').focus()}
 box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.type==='submit')return;var S=b.dataset,a=S.a;
- if(S.c){navigator.clipboard.writeText(S.c).then(function(){toast('Copy ကူးပြီးပါပြီ')},function(){})}else if(S.t)go(S.t);else if(S.f!==undefined){F=S.f;L=null;draw();list().catch(bad)}else if(S.u)user(S.u);
+ if(S.c){navigator.clipboard.writeText(S.c).then(function(){toast(X('Copy ကူးပြီးပါပြီ'))},function(){})}else if(S.t)go(S.t);else if(S.f!==undefined){F=S.f;L=null;draw();list().catch(bad)}else if(S.u)user(S.u);
  else if(a==='login'){if(window.DKC)DKC.login()}else if(a==='out')DKC.logout();else if(a==='more')list(1).catch(bad);
- else if(a==='again'){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:(me()||{}).email||''});me().reauthenticateWithPopup(p).then(function(){return me().getIdToken(true)}).then(function(){AGAIN=0;draw();toast('အတည်ပြုပြီးပါပြီ။ ခုနက လုပ်တာကို ပြန်နှိပ်ပါ။')},function(){toast('အတည်မပြုနိုင်ပါ။ ပြန်စမ်းပါ။',1)})}
- else if(a==='setup')act(b,api('POST','/v1/admin/setup',{}),'Database ပြင်ဆင်ပြီးပါပြီ',refresh);
- else if(a==='hook'){if(sure(b,'သေချာလား? ထပ်နှိပ်ပါ'))act(b,api('POST','/v1/admin/telegram/webhook',{}),'Bot ချိတ်ပြီးပါပြီ',draw)}
- else if(a==='rev')ask(d.getElementById('rv'),'ဘာကြောင့် ရုပ်သိမ်းတာလဲ','Pro ရုပ်သိမ်းမယ်','rev');
+ else if(a==='again'){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:(me()||{}).email||''});me().reauthenticateWithPopup(p).then(function(){return me().getIdToken(true)}).then(function(){AGAIN=0;draw();toast(X('အတည်ပြုပြီးပါပြီ။ ခုနက လုပ်တာကို ပြန်နှိပ်ပါ။'))},function(){toast(X('အတည်မပြုနိုင်ပါ။ ပြန်စမ်းပါ။'),1)})}
+ else if(a==='setup')act(b,api('POST','/v1/admin/setup',{}),X('Database ပြင်ဆင်ပြီးပါပြီ'),refresh);
+ else if(a==='hook'){if(sure(b,X('သေချာလား? ထပ်နှိပ်ပါ')))act(b,api('POST','/v1/admin/telegram/webhook',{}),X('Bot ချိတ်ပြီးပါပြီ'),draw)}
+ else if(a==='rev')ask(d.getElementById('rv'),X('ဘာကြောင့် ရုပ်သိမ်းတာလဲ'),X('Pro ရုပ်သိမ်းမယ်'),'rev');
  else if(S.o){var r=b.closest('article'),id=r.dataset.id,o=id&&L.filter(function(x){return x.id===id})[0];
   if(S.o==='pic'){b.disabled=true;api('GET','/v1/admin/orders/'+id+'/proof',null,1).then(function(x){PIC[id]=URL.createObjectURL(x);draw()}).catch(function(x){b.disabled=false;bad(x)})}
-  else if(S.o==='yes'){if(sure(b,mo(o.amount,o.currency)+' ဝင်တာ သေချာပြီ၊ အတည်ပြုမယ်'))act(b,api('POST','/v1/admin/orders/'+id+'/approve',{}),'Pro ဖွင့်ပေးပြီးပါပြီ',refresh)}
-  else if(S.o==='no')ask(r.querySelector('.w'),'ဘာကြောင့် ငြင်းတာလဲ (ဝယ်သူ မြင်ရပါမယ်)','ငြင်းပယ်မယ်','rej');
-  else if(S.o==='back'){if(sure(b,o.method==='stars'?'Stars ပြန်ပေးပြီး Pro ရက် နုတ်မယ်':'ငွေပြန်လွှဲပြီးပြီ၊ Pro ရက် နုတ်မယ်'))act(b,api('POST','/v1/admin/orders/'+id+'/refund',{}),'ပြန်အမ်းပြီးပါပြီ',refresh)}
-  else if(/^c/.test(S.o)){if(sure(b,'သေချာလား? ထပ်နှိပ်ပါ'))act(b,api('POST','/v1/admin/legacy/'+r.dataset.cl,{approve:S.o==='cyes'}),'ပြီးပါပြီ',refresh)}}});
+  else if(S.o==='yes'){if(sure(b,mo(o.amount,o.currency)+X(' ဝင်တာ သေချာပြီ၊ အတည်ပြုမယ်')))act(b,api('POST','/v1/admin/orders/'+id+'/approve',{}),X('Pro ဖွင့်ပေးပြီးပါပြီ'),refresh)}
+  else if(S.o==='no')ask(r.querySelector('.w'),X('ဘာကြောင့် ငြင်းတာလဲ (ဝယ်သူ မြင်ရပါမယ်)'),X('ငြင်းပယ်မယ်'),'rej');
+  else if(S.o==='back'){if(sure(b,o.method==='stars'?X('Stars ပြန်ပေးပြီး Pro ရက် နုတ်မယ်'):X('ငွေပြန်လွှဲပြီးပြီ၊ Pro ရက် နုတ်မယ်')))act(b,api('POST','/v1/admin/orders/'+id+'/refund',{}),X('ပြန်အမ်းပြီးပါပြီ'),refresh)}
+  else if(/^c/.test(S.o)){if(sure(b,X('သေချာလား? ထပ်နှိပ်ပါ')))act(b,api('POST','/v1/admin/legacy/'+r.dataset.cl,{approve:S.o==='cyes'}),X('ပြီးပါပြီ'),refresh)}}});
 box.addEventListener('submit',function(e){e.preventDefault();var f=e.target,k=f.dataset.f,b=f.querySelector('button');
  if(k==='find'){Q=f.q.value.trim();UD=null;US=null;api('GET','/v1/admin/users?q='+encodeURIComponent(Q)).then(function(j){US=j.users;draw()}).catch(bad)}
- else if(k==='rej')act(b,api('POST','/v1/admin/orders/'+f.closest('article').dataset.id+'/reject',{reason:f.r.value}),'ငြင်းပယ်ပြီးပါပြီ',refresh);
- else if(k==='rev')act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/revoke',{reason:f.r.value,requestId:crypto.randomUUID()}),'Pro ရုပ်သိမ်းပြီးပါပြီ',function(){return user(UD.user.uid)});
- else if(k==='ext'){var x={note:f.note.value,requestId:f.dataset.r||(f.dataset.r=crypto.randomUUID())};x[f.k.value]=+f.n.value;act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/extend',x),'သက်တမ်းတိုးပြီးပါပြီ',function(){return user(UD.user.uid)})}
- else if(k==='price'){var old=function(p,c){var y=SE.prices.filter(function(z){return z.plan_id===p&&z.currency===c})[0];return y?y.amount:0},ch=[];SE.plans.forEach(function(p){['JPY','MMK'].forEach(function(c){var v=+f[c+'_'+p.id].value;if(v!==old(p.id,c))ch.push([p.id,c,v])})});if(!ch.length){toast('ပြောင်းထားတာ မရှိပါ');return}
-  if(!sure(b,'12 လ = '+mo(+f.MMK_m12.value,'MMK')+' · သေချာရင် ထပ်နှိပ်ပါ'))return;act(b,ch.reduce(function(q,x){return q.then(function(){return api('PUT','/v1/admin/prices',{plan:x[0],currency:x[1],amount:x[2]})})},Promise.resolve()),'ဈေး သိမ်းပြီးပါပြီ',settings)}
- else if(k==='meth')act(b,api('PUT','/v1/admin/methods/'+f.dataset.m,{enabled:f.on.checked,details:{name:f.elements.name.value,account:f.acc?f.acc.value:''}}),'သိမ်းပြီးပါပြီ',settings)});
+ else if(k==='rej')act(b,api('POST','/v1/admin/orders/'+f.closest('article').dataset.id+'/reject',{reason:f.r.value}),X('ငြင်းပယ်ပြီးပါပြီ'),refresh);
+ else if(k==='rev')act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/revoke',{reason:f.r.value,requestId:crypto.randomUUID()}),X('Pro ရုပ်သိမ်းပြီးပါပြီ'),function(){return user(UD.user.uid)});
+ else if(k==='ext'){var x={note:f.note.value,requestId:f.dataset.r||(f.dataset.r=crypto.randomUUID())};x[f.k.value]=+f.n.value;act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/extend',x),X('သက်တမ်းတိုးပြီးပါပြီ'),function(){return user(UD.user.uid)})}
+ else if(k==='price'){var old=function(p,c){var y=SE.prices.filter(function(z){return z.plan_id===p&&z.currency===c})[0];return y?y.amount:0},ch=[];SE.plans.forEach(function(p){['JPY','MMK'].forEach(function(c){var v=+f[c+'_'+p.id].value;if(v!==old(p.id,c))ch.push([p.id,c,v])})});if(!ch.length){toast(X('ပြောင်းထားတာ မရှိပါ'));return}
+  if(!sure(b,X('12 လ = ')+mo(+f.MMK_m12.value,'MMK')+X(' · သေချာရင် ထပ်နှိပ်ပါ')))return;act(b,ch.reduce(function(q,x){return q.then(function(){return api('PUT','/v1/admin/prices',{plan:x[0],currency:x[1],amount:x[2]})})},Promise.resolve()),X('ဈေး သိမ်းပြီးပါပြီ'),settings)}
+ else if(k==='meth')act(b,api('PUT','/v1/admin/methods/'+f.dataset.m,{enabled:f.on.checked,details:{name:f.elements.name.value,account:f.acc?f.acc.value:''}}),X('သိမ်းပြီးပါပြီ'),settings)});
 box.addEventListener('input',function(e){var t=e.target,f=t.form;if(!f||f.dataset.f!=='price'||!(t.name==='rate'||t.dataset.j))return;var x=+f.rate.value;if(!(x>0))return;SE.plans.forEach(function(p){if(t.name==='rate'||t.dataset.j===p.id){var j=+f['JPY_'+p.id].value;if(j>0)f['MMK_'+p.id].value=k500(j*x)}})});
-box.addEventListener('change',function(e){var t=e.target,m=t.dataset.q;if(!m||!t.files[0])return;var f=t.files[0];t.disabled=true;small(f).then(function(s){return api('PUT','/v1/admin/methods/'+m+'/qr',{image:s})}).then(function(){if(PIC['q'+m])URL.revokeObjectURL(PIC['q'+m]);delete PIC['q'+m];toast('QR တင်ပြီးပါပြီ။ ကိုယ့်ဖုန်းနဲ့ scan ဖတ်ပြီး စစ်ကြည့်ပါ။');return settings()}).catch(function(x){t.disabled=false;bad(x)})});
+box.addEventListener('change',function(e){var t=e.target,m=t.dataset.q;if(!m||!t.files[0])return;var f=t.files[0];t.disabled=true;small(f).then(function(s){return api('PUT','/v1/admin/methods/'+m+'/qr',{image:s})}).then(function(){if(PIC['q'+m])URL.revokeObjectURL(PIC['q'+m]);delete PIC['q'+m];toast(X('QR တင်ပြီးပါပြီ။ ကိုယ့်ဖုန်းနဲ့ scan ဖတ်ပြီး စစ်ကြည့်ပါ။'));return settings()}).catch(function(x){t.disabled=false;bad(x)})});
 /* a QR stays sharp: the file is sent as it is when small enough, otherwise made smaller as PNG or high-quality JPEG */
 function small(f){return new Promise(function(y,n){var r=new FileReader();r.onerror=function(){n({code:'bad_image'})};r.onload=function(){if(f.size<380000&&/png|jpeg|webp/.test(f.type)){y(r.result);return}var i=new Image();i.onerror=function(){n({code:'bad_image'})};i.onload=function(){var s=1200,o='';for(var k=0;k<6;k++,s*=.8){var z=Math.min(1,s/Math.max(i.naturalWidth,i.naturalHeight)),c=d.createElement('canvas');c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);o=c.toDataURL('image/png');if(o.length>5e5)o=c.toDataURL('image/jpeg',.92);if(o.length<5e5)break}o.length<5e5?y(o):n({code:'too_large'})};i.src=r.result};r.readAsDataURL(f)})}
 addEventListener('dkcloud',function(){var u=me(),n=u?u.uid:null;if(D&&n===uid){if(!uid)draw();return}D=1;uid=n;st=null;L=US=UD=SE=OC=null;draw();if(uid)refresh()});
 d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible'&&uid&&st&&st.total!==undefined&&tab==='orders'&&!box.querySelector('.w form'))refresh()});
+P.onLang(draw);
 draw();
 })();
