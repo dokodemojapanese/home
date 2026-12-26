@@ -14,6 +14,7 @@ LEARN=[('あ',('ဟီရာဂါနာ','ひらがな','Hiragana'),('အသံ
 ('文',('သဒ္ဒါ','文法','Grammar'),('ဥပမာဝါကျနဲ့ ရှင်းပြ','例文つきの解説','Explained with examples'),A+'tab=words&amp;v=gram',0),
 ('話',('စကားပြော','会話','Dialog'),('နေရာအလိုက် ၂၅,၀၀၀ ကျော်','場面別に25,000文以上','25,000+ lines by situation'),A+'tab=talk',0),
 ('歌',('Music · သီချင်း','ミュージック','Music'),('Video ကြည့်ရင်း ဂျပန်စာ လေ့လာ','動画で日本語を学ぶ','Learn with music videos'),'/music.html',0),
+('緬',('Burmix · မြန်မာသီချင်း','Burmix','Burmix'),('မြန်မာသီချင်းနဲ့ ဂျပန်စကား','ミャンマーの歌と日本語','Myanmar songs and Japanese'),'/burmix.html',0),
 ('題',('ခေါင်းစဉ်အလိုက် စကားလုံး','テーマ別のことば','Words by topic'),('အစားအစာ၊ အလုပ်၊ ဆေးရုံ…','食べ物・仕事・病院など','Food, work, hospital…'),A+'tab=words',0),
 ('辞',('အဘိဓာန်','辞書','Dictionary'),('စကားလုံး ၁၀၀,၀၀၀ ကျော်','10万語以上','100,000+ words'),'/#dict',0)]
 PRAC=[('題',('မေးခွန်း လေ့ကျင့်ခန်း','無料クイズ','Free quizzes'),('ခန်းဂျီး၊ စကားလုံး၊ သဒ္ဒါ၊ နားထောင်','漢字・ことば・文法・聞き取り','Kanji, words, grammar, listening'),'/quiz.html',0),
@@ -174,6 +175,7 @@ def pricing():
 <details><summary>{L("💳 ငွေပေးနည်း","💳 お支払い方法","💳 How to pay")}</summary><ol>{''.join(f"<li>{L(*a)}</li>" for a in S)}</ol></details></div></div></section>'''
 def tiles():
     T=[("歌",("Music · သီချင်း","ミュージック","Music"),("Video ကြည့်ရင်း ဂျပန်စာ လေ့လာ","動画で日本語を学ぶ","Learn with music videos"),"/music.html",""),
+    ("緬",("Burmix · မြန်မာသီချင်း","Burmix","Burmix"),("မြန်မာသီချင်းနဲ့ ဂျပန်စကား","ミャンマーの歌と日本語","Myanmar songs and Japanese"),"/burmix.html",""),
     ("字",("ခန်းဂျီး ၁၅,၀၀၀ ကျော်","漢字 15,000字以上","15,000+ kanji"),("ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်","書き順・読み・意味","Strokes, readings, meanings"),A+"tab=words&amp;jl=5&amp;jt=kanji",""),
     ("暦",("မြန်မာ ပြက္ခဒိန်","ミャンマー暦","Myanmar calendar"),("ဥပုသ်နေ့၊ ရုံးပိတ်ရက်","祝日・行事","Holidays and festivals"),A+"tab=home&amp;p=calendar",""),
     ("▶",("Video သင်ခန်းစာ","動画レッスン","Video lessons"),("YouTube","YouTube","YouTube"),"https://www.youtube.com/@DokodemoNihongo",X),
