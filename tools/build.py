@@ -13,6 +13,7 @@ LEARN=[('あ',('ဟီရာဂါနာ','ひらがな','Hiragana'),('အသံ
 ('路',('ခန်းဂျီးနဲ့ စကားလုံး မြေပုံ','漢字とことばの路線図','Kanji and word map'),('ဆက်နွှယ်တဲ့ စကားလုံးတွေ တစ်ခါတည်း','つながりで覚える','See how words connect'),'/map.html',0),
 ('文',('သဒ္ဒါ','文法','Grammar'),('ဥပမာဝါကျနဲ့ ရှင်းပြ','例文つきの解説','Explained with examples'),A+'tab=words&amp;v=gram',0),
 ('話',('စကားပြော','会話','Dialog'),('နေရာအလိုက် ၂၅,၀၀၀ ကျော်','場面別に25,000文以上','25,000+ lines by situation'),A+'tab=talk',0),
+('歌',('Music · သီချင်း','ミュージック','Music'),('Video ကြည့်ရင်း ဂျပန်စာ လေ့လာ','動画で日本語を学ぶ','Learn with music videos'),'/music.html',0),
 ('題',('ခေါင်းစဉ်အလိုက် စကားလုံး','テーマ別のことば','Words by topic'),('အစားအစာ၊ အလုပ်၊ ဆေးရုံ…','食べ物・仕事・病院など','Food, work, hospital…'),A+'tab=words',0),
 ('辞',('အဘိဓာန်','辞書','Dictionary'),('စကားလုံး ၁၀၀,၀၀၀ ကျော်','10万語以上','100,000+ words'),'/#dict',0)]
 PRAC=[('題',('မေးခွန်း လေ့ကျင့်ခန်း','無料クイズ','Free quizzes'),('ခန်းဂျီး၊ စကားလုံး၊ သဒ္ဒါ၊ နားထောင်','漢字・ことば・文法・聞き取り','Kanji, words, grammar, listening'),'/quiz.html',0),
@@ -172,7 +173,8 @@ def pricing():
 <details><summary>{L("🎁 Pro ကို ၃ ရက် အခမဲ့ စမ်းနည်း","🎁 Proを3日間無料で試す","🎁 Try Pro free for 3 days")}</summary><p>{L("Google ဒါမှမဟုတ် Email နဲ့ ပထမဆုံး Login ဝင်ရင် Pro ကို ၃ ရက် အခမဲ့ သုံးရပါတယ်။ ပြီးရင် Free ကို အလိုလို ပြန်ရောက်ပြီး ငွေ မဖြတ်ပါ။","Googleまたはメールで初めてログインすると、Proを3日間無料で使えます。その後は自動で無料版に戻り、課金はありません。","Log in for the first time with Google or email and get Pro free for 3 days. After that you go back to Free and nothing is charged.")}</p></details>
 <details><summary>{L("💳 ငွေပေးနည်း","💳 お支払い方法","💳 How to pay")}</summary><ol>{''.join(f"<li>{L(*a)}</li>" for a in S)}</ol></details></div></div></section>'''
 def tiles():
-    T=[("字",("ခန်းဂျီး ၁၅,၀၀၀ ကျော်","漢字 15,000字以上","15,000+ kanji"),("ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်","書き順・読み・意味","Strokes, readings, meanings"),A+"tab=words&amp;jl=5&amp;jt=kanji",""),
+    T=[("歌",("Music · သီချင်း","ミュージック","Music"),("Video ကြည့်ရင်း ဂျပန်စာ လေ့လာ","動画で日本語を学ぶ","Learn with music videos"),"/music.html",""),
+    ("字",("ခန်းဂျီး ၁၅,၀၀၀ ကျော်","漢字 15,000字以上","15,000+ kanji"),("ရေးနည်း၊ အသံ၊ အဓိပ္ပာယ်","書き順・読み・意味","Strokes, readings, meanings"),A+"tab=words&amp;jl=5&amp;jt=kanji",""),
     ("暦",("မြန်မာ ပြက္ခဒိန်","ミャンマー暦","Myanmar calendar"),("ဥပုသ်နေ့၊ ရုံးပိတ်ရက်","祝日・行事","Holidays and festivals"),A+"tab=home&amp;p=calendar",""),
     ("▶",("Video သင်ခန်းစာ","動画レッスン","Video lessons"),("YouTube","YouTube","YouTube"),"https://www.youtube.com/@DokodemoNihongo",X),
     ("圏",("အင်တာနက် မရှိလည်း ရ","オフラインでも使える","Works offline"),("တစ်ခါ ဖွင့်ထားပြီးရင်","一度開けばOK","After you open it once"),A+"tab=home","")]
