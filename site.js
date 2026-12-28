@@ -25,6 +25,10 @@ window.DKP={log:log,jlpt:jlpt,jget:jget,T:T,M:M,H:H,LG:LG,say:say,spk:SPK,day:da
 /* "{起|お|4}きる" to ruby. 4 = JLPT level of the kanji, so the reader can hide the ones already known */
 function rub(s){return H(s).replace(/\{([^|{}]*)\|([^|{}]*)\|(\d)\}/g,'<ruby data-n="$3">$1<rt>$2</rt></ruby>')}
 function ev(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
+/* visits: once per 30 quiet minutes. Signed in: map/cloud.js sends it with the login; a guest is only a number per country and city */
+DKP.use=function(tk,nm){try{if(!/(^|\.)dokodemonihongo\.com$/.test(location.hostname))return;var t=+(ls('dk.use')||0),n=Date.now();if(n-t<18e5&&n>=t)return;ls('dk.use',n);
+ fetch('https://dokodemo-pay.dokodemonihongo.workers.dev/v1/use'+(tk?'':'/guest'),{method:'POST',headers:tk?{'Content-Type':'application/json',Authorization:'Bearer '+tk}:{'Content-Type':'application/json'},body:JSON.stringify({site:'web',geo:true,name:String(nm||'').slice(0,40),plat:/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/i.test(navigator.userAgent)?'android':'pc'})}).catch(function(){})}catch(e){}};
+setTimeout(function(){if(ls('dk.cl')!=='1')DKP.use()},5000);
 
 /* language: the home page has its own switch, level pages use this one */
 if(B.classList.contains('d-p')){

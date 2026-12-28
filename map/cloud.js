@@ -43,7 +43,7 @@ function once(n){var t,ut='';return U.getIdToken().then(function(x){t=x;return f
 function sync(force){if(!U)return Promise.resolve();if(busy)return busy;if(!force&&snap()===last)return Promise.resolve();tell('busy');busy=once(0).then(function(){busy=null;tell('ok')},function(e){busy=null;tell(e&&e.code==='rule'?'rule':'err')});return busy}
 function later(){clearTimeout(tm);tm=setTimeout(function(){sync()},6000)}
 function watch(){if(watch.on)return;watch.on=1;setInterval(function(){if(U&&d.visibilityState==='visible'&&snap()!==last)sync()},30000);d.addEventListener('visibilitychange',function(){if(!U)return;if(d.visibilityState==='hidden')sync();else if(Date.now()-ST.t>60000)sync(true)});addEventListener('dkdirty',later);addEventListener('online',function(){sync(true)})}
-function user(u){U=u;if(u){P.ls('dk.cl','1');watch();tell('busy');return sync(true)}try{localStorage.removeItem('dk.cl')}catch(e){}tell('')}
+function user(u){U=u;if(u){P.ls('dk.cl','1');u.getIdToken().then(function(t){if(P.use)P.use(t,u.displayName)}).catch(function(){});watch();tell('busy');return sync(true)}try{localStorage.removeItem('dk.cl')}catch(e){}tell('')}
 ST.login=function(){ /* the window must open right on the tap, so the sign-in code is loaded beforehand */
  if(!ST.ready){tell('load');auth().then(function(){tell('again')},function(){tell('net')});return}
  var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});tell('wait');

@@ -93,6 +93,24 @@ var TX={
  "တိုးမယ်":["延長する", "Extend"],
  "Pro ရုပ်သိမ်းမယ်":["Proを取り消す", "Take Pro back"],
  "Order များ":["注文", "Orders"],
+ "သုံးသူ စာရင်း":["利用者一覧", "Users"],
+ "Pro ရှာရန်":["Pro検索", "Find Pro"],
+ "မသိရ":["不明", "Unknown"],
+ "မြို့ မသိရ":["都市不明", "city unknown"],
+ "အားလုံး ပြန်ပြမယ်":["すべて表示", "Show everybody"],
+ "ဒီနိုင်ငံက လူတွေပဲ ပြမယ်":["この国の人だけ表示", "Show only this country"],
+ "လူဦးရေ (Login)":["人数（ログイン）", "People (signed in)"],
+ "၇ ရက်အတွင်း":["7日以内", "Last 7 days"],
+ "App ဖွင့်တဲ့အကြိမ်":["アプリ利用回数", "App visits"],
+ "Website ဖွင့်တဲ့အကြိမ်":["サイト利用回数", "Website visits"],
+ "နိုင်ငံနဲ့ မြို့ (Login ဝင်ထားသူ)":["国と都市（ログイン）", "Country and city (signed in)"],
+ "ဧည့်သည် (Login မဝင်) · ၃၀ ရက် အကြိမ်":["ゲスト・30日間の回数", "Guests: visits in 30 days"],
+ "အမည်စာရင်း":["名簿", "List of people"],
+ "အမည် (သို့) Email":["名前またはメール", "Name or email"],
+ "နာမည်မရှိ":["名前なし", "No name"],
+ "ကြိမ်":["回", "visits"],
+ "နောက်ဆုံး":["最終", "last"],
+ "နေရာက အင်တာနက်ချိတ်ဆက်မှုကနေ ခန့်မှန်းတာပါ။ VPN သုံးရင် မမှန်နိုင်ပါ။ ၃၀ မိနစ် နားပြီး ပြန်ဖွင့်ရင် ၁ ကြိမ် တိုးပါတယ်။":["場所は接続からの推定です。VPNでは正しくないことがあります。30分空けて開くと1回増えます。", "The place is estimated from the connection and can be wrong with a VPN. A visit is counted after 30 quiet minutes."],
  "မရှိသေးပါ။":["まだありません。", "None yet."],
  "သက်တမ်း မှတ်တမ်း":["期限の履歴", "Pro history"],
  "တိုး":["追加", "Added"],
@@ -200,14 +218,27 @@ set:function(){if(!SE)return LD();var pr=function(p,c){var x=SE.prices.filter(fu
  '<h2>Telegram</h2>'+'<p class="p-mu">'+X('Order အသစ်ဝင်ရင် သင့် Telegram ဆီ စာပို့ပါမယ်။')+'</p><button type="button" class="m-bt k" data-a="tgt">'+X('🔔 စမ်းပို့ကြည့်မယ်')+'</button><details><summary>'+X('ဝယ်သူတွေကို Bot နဲ့ ချိတ်ဖို့ (နောက်မှ)')+'</summary><p class="p-mu">'+X('Bot ဟောင်းရဲ့ code ကို အရင်ပြင်ပြီးမှ နှိပ်ပါ။')+'</p><button type="button" class="m-bt" data-a="hook">'+X('Bot ချိတ်ဆက်မှု ဖွင့်မယ်')+'</button></details>'},
 pays:function(){return !L?LD():L.length?'<ul class="a-ls">'+L.map(function(p){return '<li><b>'+mo(p.amount,p.currency)+'</b> <span class="'+p.status+'">'+X(ST[p.status])+'</span><small>'+dt(p.paid_at)+' · '+(NM[p.provider]||H(p.provider))+' · '+H(p.provider_txn)+'<br>'+H(p.email||p.uid)+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">'+X('ငွေပေးချေမှု မရှိသေးပါ။')+'</p>'},
 log:function(){return !L?LD():L.length?'<ul class="a-ls">'+L.map(function(x){var j={};try{j=JSON.parse(x.detail)}catch(e){}return '<li>'+(X(AC[x.action])||H(x.action))+' · '+H(NM[x.target]||x.target||'')+(j.amount?' · '+mo(j.amount,j.currency):'')+(j.months?' · '+j.months+X(' လ'):'')+(j.days?' · '+j.days+X(' ရက်'):'')+'<small>'+dt(x.at)+(j.reason||j.note?' · '+H(j.reason||j.note):'')+'</small></li>'}).join('')+'</ul>'+more():'<p class="p-no">'+X('မှတ်တမ်း မရှိသေးပါ။')+'</p>'}};
+/* visits: who, how often, from where (server: src/usage.js) */
+var UL=null,UU=null,UQ='',UK='',UM=0,un=0;
+function use(add){var n=++un,l=add&&UL&&UL[UL.length-1];if(!add)UL=null;draw();return api('GET','/v1/admin/usage?q='+encodeURIComponent(UQ)+'&country='+UK+(l?'&before='+l.last_at+'.'+encodeURIComponent(l.uid):'')).then(function(j){if(n!==un)return;UM=j.users.length>=100;UL=add?UL.concat(j.users):j.users;if(j.sum)UU=j.sum;draw()}).catch(bad)}
+function land(c){if(!c)return X('မသိရ');if(c==='MM')return P.T('မြန်မာ','ミャンマー','Myanmar');try{return new Intl.DisplayNames([P.LG()==='my'?'my':P.LG()],{type:'region'}).of(c)}catch(e){return c}}
+function flag(c){return c?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):'❔'}
+function byLand(a,f){var o={};a.forEach(function(x){var y=o[x.country]=o[x.country]||{c:x.country,n:0,t:[]},v=f(x);if(v){y.n+=v;y.t.push([x.city||X('မြို့ မသိရ'),v])}});return Object.keys(o).map(function(k){o[k].t.sort(function(a,b){return b[1]-a[1]});return o[k]}).filter(function(x){return x.n}).sort(function(a,b){return b.n-a.n})}
+function lands(a,pick){var m=a.length?a[0].n:1;return a.length?'<div class="u-l">'+a.map(function(x){var i='<span>'+flag(x.c)+' '+H(land(x.c))+'</span><i><u style="width:'+Math.max(3,Math.round(x.n*100/m))+'%"></u></i><b>'+x.n+'</b>';return '<details><summary>'+i+'</summary><p>'+x.t.slice(0,40).map(function(t){return H(t[0])+' <b>'+t[1]+'</b>'}).join(' · ')+'</p>'+(pick?'<button type="button" class="m-bt" data-k="'+(x.c||'-')+'">'+X(UK===(x.c||'-')?'အားလုံး ပြန်ပြမယ်':'ဒီနိုင်ငံက လူတွေပဲ ပြမယ်')+'</button>':'')+'</details>'}).join('')+'</div>':'<p class="p-no">'+X('မရှိသေးပါ။')+'</p>'}
+V.use=function(){var s=UU,h='';if(!s&&!UL)return LD();
+ if(s)h='<dl class="a-n">'+[[X('လူဦးရေ (Login)'),s.users],[X('၇ ရက်အတွင်း'),s.week],[X('App ဖွင့်တဲ့အကြိမ်'),s.app],[X('Website ဖွင့်တဲ့အကြိမ်'),s.web]].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+Number(x[1]).toLocaleString('en-US')+'</dd></div>'}).join('')+'</dl><h2>'+X('နိုင်ငံနဲ့ မြို့ (Login ဝင်ထားသူ)')+'</h2>'+lands(byLand(s.places,function(x){return x.n}),1)+'<h2>'+X('ဧည့်သည် (Login မဝင်) · ၃၀ ရက် အကြိမ်')+'</h2>'+lands(byLand(s.guests,function(x){return x.app+x.web}));
+ h+='<h2>'+X('အမည်စာရင်း')+(UK?' · '+(UK==='-'?X('မသိရ'):flag(UK)+' '+H(land(UK))):'')+'</h2><form class="a-sr" data-f="ufind"><input class="a-in" name="q" value="'+H(UQ)+'" placeholder="'+X('အမည် (သို့) Email')+'" aria-label="'+X('အမည် (သို့) Email')+'" autocapitalize="none" autocomplete="off"><button class="m-bt k">'+X('ရှာမယ်')+'</button></form>';
+ h+=!UL?LD():UL.length?'<ul class="a-ls">'+UL.map(function(u){return '<li><b>'+H(u.name||X('နာမည်မရှိ'))+'</b> <span class="u-e">'+H(u.email)+'</span><small>'+flag(u.country)+' '+H(land(u.country))+(u.city?' · '+H(u.city)+(u.region&&u.region!==u.city?' ('+H(u.region)+')':''):'')+'</small><small>App <b>'+u.app_n+'</b> · Website <b>'+u.web_n+'</b> '+X('ကြိမ်')+' · '+X('နောက်ဆုံး')+' '+dt(u.last_at)+(u.ver?' · v'+H(u.ver):'')+(u.plat?' · '+({android:'Android',ios:'iPhone/iPad',pc:'PC'}[u.plat]||''):'')+'</small></li>'}).join('')+'</ul>'+(UM?'<p><button type="button" class="m-bt" data-a="umore">'+X('နောက်ထပ် ကြည့်မယ်')+'</button></p>':''):'<p class="p-no">'+X('မရှိသေးပါ။')+'</p>';
+ return h+'<p class="p-mu">'+X('နေရာက အင်တာနက်ချိတ်ဆက်မှုကနေ ခန့်မှန်းတာပါ။ VPN သုံးရင် မမှန်နိုင်ပါ။ ၃၀ မိနစ် နားပြီး ပြန်ဖွင့်ရင် ၁ ကြိမ် တိုးပါတယ်။')+'</p>'};
+if(location.hash==='#use')tab='use';
 var OC=null,RU=null;function k500(n){return Math.max(500,Math.round(n/500)*500)}
 function draw(){if(!D){box.innerHTML=LD();return}if(!uid){box.innerHTML=signin();return}if(st==='no'){box.innerHTML=nope();return}if(st==='new'){box.innerHTML='<h2>'+X('ပထမဆုံး ပြင်ဆင်ခြင်း')+'</h2><p>'+X('Server အလုပ်လုပ်နေပါပြီ။ Database ကို တစ်ခါပဲ ပြင်ဆင်ရပါမယ်။')+'</p>'+(AGAIN?'<p class="p-er">'+X('Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။')+'</p><button type="button" class="m-bt" data-a="again">'+X('Google နဲ့ အတည်ပြုမယ်')+'</button>':'<button type="button" class="p-go" data-a="setup">'+X('Database ပြင်ဆင်မယ်')+'</button>');return}if(!st){box.innerHTML=LD();return}
- box.innerHTML=(AGAIN?'<div class="p-er">'+X('ပြင်ဆင်မှု လုပ်ဖို့ Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။ (၁၂ နာရီ တစ်ခါ)')+'<div class="a-bs"><button type="button" class="m-bt" data-a="again">'+X('Google နဲ့ အတည်ပြုမယ်')+'</button></div></div>':'')+'<nav class="a-tb" aria-label="Admin">'+[['orders','Order'],['users',X('အသုံးပြုသူ')],['set',X('ဈေးနှင့် QR')],['pays',X('ငွေစာရင်း')],['log',X('မှတ်တမ်း')]].map(function(x){return '<button type="button" data-t="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='orders'&&st.pendingOrders?'<i>'+st.pendingOrders+'</i>':'')+'</button>'}).join('')+'</nav>'+V[tab]()}
+ box.innerHTML=(AGAIN?'<div class="p-er">'+X('ပြင်ဆင်မှု လုပ်ဖို့ Google နဲ့ နောက်တစ်ခါ အတည်ပြုပေးပါ။ (၁၂ နာရီ တစ်ခါ)')+'<div class="a-bs"><button type="button" class="m-bt" data-a="again">'+X('Google နဲ့ အတည်ပြုမယ်')+'</button></div></div>':'')+'<nav class="a-tb" aria-label="Admin">'+[['orders','Order'],['use','🌏 '+X('သုံးသူ စာရင်း')],['users',X('Pro ရှာရန်')],['set',X('ဈေးနှင့် QR')],['pays',X('ငွေစာရင်း')],['log',X('မှတ်တမ်း')]].map(function(x){return '<button type="button" data-t="'+x[0]+'"'+(tab===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='orders'&&st.pendingOrders?'<i>'+st.pendingOrders+'</i>':'')+'</button>'}).join('')+'</nav>'+V[tab]()}
 function list(add){var n=++n0,last=add&&L&&L[L.length-1],b=last?(tab==='log'?last.id:tab==='pays'?last.paid_at:last.created_at):'';if(!add)L=null;
  var u=tab==='orders'?'/v1/admin/orders?status='+F+'&before='+b:tab==='pays'?'/v1/admin/payments?before='+b:'/v1/admin/log?before='+b;
  return api('GET',u).then(function(j){if(n!==n0)return;var a=j.orders||j.payments||j.log;MORE=a.length>=(tab==='log'?100:50);L=add?L.concat(a):a;draw()})}
-function go(t){tab=t;MORE=0;L=null;draw();if(t==='set')settings();else if(t==='users'){UD=null;US=null;Q='';RU=null;draw();api('GET','/v1/admin/users').then(function(j){RU=j.users;if(tab==='users'&&!UD&&!US)draw()}).catch(bad)}else refresh()}
-function refresh(){return Promise.all([api('GET','/v1/admin/stats').then(function(j){st=j}),tab==='orders'?api('GET','/v1/admin/legacy').then(function(j){OC=j.claims}):0]).then(function(){return /orders|pays|log/.test(tab)?list():draw()}).catch(bad)}
+function go(t){tab=t;MORE=0;L=null;draw();if(t==='use')use();else if(t==='set')settings();else if(t==='users'){UD=null;US=null;Q='';RU=null;draw();api('GET','/v1/admin/users').then(function(j){RU=j.users;if(tab==='users'&&!UD&&!US)draw()}).catch(bad)}else refresh()}
+function refresh(){return Promise.all([api('GET','/v1/admin/stats').then(function(j){st=j}),tab==='orders'?api('GET','/v1/admin/legacy').then(function(j){OC=j.claims}):0]).then(function(){return tab==='use'?use():/orders|pays|log/.test(tab)?list():draw()}).catch(bad)}
 function settings(){return api('GET','/v1/admin/settings').then(function(j){SE=j;draw();j.methods.filter(function(m){return m.has_qr&&!PIC['q'+m.id]}).forEach(function(m){api('GET','/v1/admin/methods/'+m.id+'/qr',null,1).then(function(b){PIC['q'+m.id]=URL.createObjectURL(b);var q=box.querySelector('[data-q="'+m.id+'"]');if(tab==='set'&&q){var o=q.closest('.a-m').querySelector('.q'),i=d.createElement('img');i.className='q';i.alt=m.name+' QR';i.src=PIC['q'+m.id];o.replaceWith(i)}}).catch(function(){})})}).catch(bad)}
 function user(id){tab='users';UD=null;draw();return api('GET','/v1/admin/users/'+encodeURIComponent(id)).then(function(j){UD=j;draw();scrollTo(0,0)}).catch(bad)}
 /* the tick is saved at once, and a new QR keeps the tick and the name that are on the screen */
@@ -219,7 +250,7 @@ function sure(b,t){if(b.classList.contains('sure'))return true;b.classList.add('
 function ask(w,label,btn,k){w.innerHTML='<form class="p-f" data-f="'+k+'" style="margin:14px 0 0"><label><span>'+label+'</span><input class="a-in" type="text" name="r" maxlength="300"></label><button class="m-bt r">'+btn+'</button></form>';w.querySelector('input').focus()}
 box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.type==='submit')return;var S=b.dataset,a=S.a;
  if(S.c){navigator.clipboard.writeText(S.c).then(function(){toast(X('Copy ကူးပြီးပါပြီ'))},function(){})}else if(S.t)go(S.t);else if(S.f!==undefined){F=S.f;L=null;draw();list().catch(bad)}else if(S.u)user(S.u);
- else if(a==='login'){if(window.DKC)DKC.login()}else if(a==='out')DKC.logout();else if(a==='more')list(1).catch(bad);
+ else if(a==='login'){if(window.DKC)DKC.login()}else if(a==='out')DKC.logout();else if(a==='more')list(1).catch(bad);else if(a==='umore')use(1);else if(S.k!==undefined){UK=UK===S.k?'':S.k;use()}
  else if(a==='again'){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:(me()||{}).email||''});me().reauthenticateWithPopup(p).then(function(){return me().getIdToken(true)}).then(function(){AGAIN=0;draw();toast(X('အတည်ပြုပြီးပါပြီ။ ခုနက လုပ်တာကို ပြန်နှိပ်ပါ။'))},function(){toast(X('အတည်မပြုနိုင်ပါ။ ပြန်စမ်းပါ။'),1)})}
  else if(a==='setup')act(b,api('POST','/v1/admin/setup',{}),X('Database ပြင်ဆင်ပြီးပါပြီ'),refresh);
  else if(a==='tgt')act(b,api('POST','/v1/admin/telegram/test',{}),X('ပို့ပြီးပါပြီ။ Telegram ကို ကြည့်ပါ။'),function(){b.disabled=false});
@@ -232,7 +263,8 @@ box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b|
   else if(S.o==='back'){if(sure(b,o.method==='stars'?X('Stars ပြန်ပေးပြီး Pro ရက် နုတ်မယ်'):X('ငွေပြန်လွှဲပြီးပြီ၊ Pro ရက် နုတ်မယ်')))act(b,api('POST','/v1/admin/orders/'+id+'/refund',{}),X('ပြန်အမ်းပြီးပါပြီ'),refresh)}
   else if(/^c/.test(S.o)){if(sure(b,X('သေချာလား? ထပ်နှိပ်ပါ')))act(b,api('POST','/v1/admin/legacy/'+r.dataset.cl,{approve:S.o==='cyes'}),X('ပြီးပါပြီ'),refresh)}}});
 box.addEventListener('submit',function(e){e.preventDefault();var f=e.target,k=f.dataset.f,b=f.querySelector('button');
- if(k==='find'){Q=f.q.value.trim();UD=null;US=null;api('GET','/v1/admin/users?q='+encodeURIComponent(Q)).then(function(j){US=j.users;draw()}).catch(bad)}
+ if(k==='ufind'){UQ=f.q.value.trim();use()}
+ else if(k==='find'){Q=f.q.value.trim();UD=null;US=null;api('GET','/v1/admin/users?q='+encodeURIComponent(Q)).then(function(j){US=j.users;draw()}).catch(bad)}
  else if(k==='rej')act(b,api('POST','/v1/admin/orders/'+f.closest('article').dataset.id+'/reject',{reason:f.r.value}),X('ငြင်းပယ်ပြီးပါပြီ'),refresh);
  else if(k==='rev')act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/revoke',{reason:f.r.value,requestId:crypto.randomUUID()}),X('Pro ရုပ်သိမ်းပြီးပါပြီ'),function(){return user(UD.user.uid)});
  else if(k==='ext'){var x={note:f.note.value,requestId:f.dataset.r||(f.dataset.r=crypto.randomUUID())};x[f.k.value]=+f.n.value;act(b,api('POST','/v1/admin/users/'+encodeURIComponent(UD.user.uid)+'/extend',x),X('သက်တမ်းတိုးပြီးပါပြီ'),function(){return user(UD.user.uid)})}
