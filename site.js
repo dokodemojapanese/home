@@ -26,8 +26,15 @@ window.DKP={log:log,jlpt:jlpt,jget:jget,T:T,M:M,H:H,LG:LG,say:say,spk:SPK,day:da
 function rub(s){return H(s).replace(/\{([^|{}]*)\|([^|{}]*)\|(\d)\}/g,'<ruby data-n="$3">$1<rt>$2</rt></ruby>')}
 function ev(n){try{if(window.gtag)gtag('event',n)}catch(e){}}
 /* visits: once per 30 quiet minutes. Signed in: map/cloud.js sends it with the login; a guest is only a number per country and city */
-DKP.use=function(tk,nm){try{if(!/(^|\.)dokodemonihongo\.com$/.test(location.hostname))return;var t=+(ls('dk.use')||0),n=Date.now();if(n-t<18e5&&n>=t)return;ls('dk.use',n);
- fetch('https://dokodemo-pay.dokodemonihongo.workers.dev/v1/use'+(tk?'':'/guest'),{method:'POST',headers:tk?{'Content-Type':'application/json',Authorization:'Bearer '+tk}:{'Content-Type':'application/json'},body:JSON.stringify({site:'web',geo:true,name:String(nm||'').slice(0,40),plat:/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/i.test(navigator.userAgent)?'android':'pc'})}).catch(function(){})}catch(e){}};
+var DEV=async function(){var n=navigator,u=n.userAgent||'',m='',o='',x,v;try{
+ if(/iPhone|iPad|iPod/.test(u)||(n.platform==='MacIntel'&&n.maxTouchPoints>1)){m=/iPhone/.test(u)?'iPhone':/iPod/.test(u)?'iPod':'iPad';x=u.match(/ OS (\d+)[_.](\d+)/);v=u.match(/Version\/(\d+)(?:\.(\d+))?/);x=v&&(!x||+v[1]>=+x[1])?v:x;o=(m==='iPad'?'iPadOS':'iOS')+(x?' '+x[1]+'.'+(x[2]||0):'')}
+ else{var h=n.userAgentData&&n.userAgentData.getHighEntropyValues?await n.userAgentData.getHighEntropyValues(['model','platformVersion']).catch(function(){return null}):null,a=u.match(/Android (\d+)[^;)]*;([^)]*)\)/),j=h?parseInt(h.platformVersion,10)||0:0;
+  if(a){m=h&&h.model||a[2].split(';').map(function(s){return s.replace(/ Build.*$/,'').trim()}).filter(function(s){return s&&!/^(wv|K|Mobile|Tablet|rv:.*|[a-z]{2}-[a-z]{2})$/i.test(s)})[0]||'';o='Android '+(j||a[1])}
+  else if(/Windows/.test(u))o='Windows'+(h?j>=13?' 11':j?' 10':'':'');else if(/CrOS/.test(u))o='ChromeOS';else if(/Mac OS/.test(u))o='macOS'+(j?' '+j:'');else if(/Linux/.test(u))o='Linux'}
+}catch(e){}return {model:m==='K'?'':m.slice(0,40),os:o}};
+DKP.use=async function(tk,nm){try{if(!/(^|\.)dokodemonihongo\.com$/.test(location.hostname))return;var t=+(ls('dk.use')||0),n=Date.now();if(n-t<18e5&&n>=t)return;ls('dk.use',n);
+ var dv=tk?await DEV():{};
+ fetch('https://dokodemo-pay.dokodemonihongo.workers.dev/v1/use'+(tk?'':'/guest'),{method:'POST',headers:tk?{'Content-Type':'application/json',Authorization:'Bearer '+tk}:{'Content-Type':'application/json'},body:JSON.stringify({model:dv.model,os:dv.os,site:'web',geo:true,name:String(nm||'').slice(0,40),plat:/iPhone|iPad|iPod/.test(navigator.userAgent)?'ios':/Android/i.test(navigator.userAgent)?'android':'pc'})}).catch(function(){})}catch(e){}};
 setTimeout(function(){if(ls('dk.cl')!=='1')DKP.use()},5000);
 
 /* language: the home page has its own switch, level pages use this one */
