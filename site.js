@@ -131,6 +131,21 @@ if(td){(function(){
 function word(){var m=location.hash.match(/^#w=(.+)/),q=E('dxq');if(!m||!q)return;var s='';try{s=decodeURIComponent(m[1])}catch(e){return}q.value=s;q.dispatchEvent(new Event('input',{bubbles:true}));var t=E('dict');if(t)t.scrollIntoView({block:'start'})}
 addEventListener('hashchange',word);if(d.readyState==='complete')word();else addEventListener('load',word);
 
+/* Android tester: one button that goes on to the next step each time it is used (0 to 2, 3 = finished). Google asks everyone to join the group and accept by themselves, so it cannot be fewer. */
+var tg=E('tgo');
+if(tg){(function(){var a=tg.querySelector('.d-tb'),n=tg.querySelector('.d-tn'),k=tg.querySelector('.d-tk'),li=[].slice.call(d.querySelectorAll('#tester ol li')),st=Math.min(3,Math.max(0,+ls('dk.tst')||0));
+ function draw(){var g=[[T('Tester ဝင်မယ်','テスターになる','Become a tester'),T('ပွင့်လာရင် Join group ကို နှိပ်ပါ။ Play Store မှာ သုံးတဲ့ Gmail နဲ့ပဲ ဝင်ပါ','開いたら「Join group（グループに参加）」を押します。Playストアと同じGmailで','On the page that opens, tap Join group. Use the same Gmail as your Play Store')],
+  [T('ဆက်မယ် — အတည်ပြုမယ်','次へ：テスターを確定','Next: confirm as tester'),T('ပွင့်လာရင် Become a tester ကို နှိပ်ပါ','開いたら「Become a tester（テスターになる）」を押します','On the page that opens, tap Become a tester')],
+  [T('ဆက်မယ် — Play Store က Install','次へ：Playストアでインストール','Next: install from Google Play'),T('App မပေါ်သေးရင် မိနစ်အနည်းငယ် စောင့်ပြီး ပြန်နှိပ်ပါ','アプリが出ないときは、数分待ってもう一度','If the app is not there yet, wait a few minutes and try again')],
+  [T('App ကို ဖွင့်မယ်','アプリを開く','Open the app'),T('ကျေးဇူးတင်ပါတယ်။ ၁၄ ရက် မဖျက်ဘဲ ထားပေးပါ','ありがとうございます。14日間そのままにしてください','Thank you. Please keep it for 14 days')]][st];
+  a.textContent=g[0];n.textContent=g[1];a.href=li[Math.min(st,2)].querySelector('a').href;k.hidden=!st;k.textContent=T('‹ တစ်ဆင့် ပြန်သွားမယ်','‹ 1つ戻る','‹ Back one step');
+  li.forEach(function(x,i){x.className=i<st?'ok':i===st?'on':''})}
+ function go(x){st=x;ls('dk.tst',String(x));draw()}
+ a.addEventListener('click',function(){if(st<3)setTimeout(function(){go(st+1)},700)});
+ k.onclick=function(){go(Math.max(0,st-1))};
+ li.slice(0,3).forEach(function(x,i){x.querySelector('a').addEventListener('click',function(){setTimeout(function(){go(i+1)},700)})});
+ draw();LGC.push(draw)})()}
+
 /* countdown to the next JLPT (first Sunday of July / December) */
 var cd=E('cdn');
 if(cd){var n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),c=[];[0,1].forEach(function(y){[6,11].forEach(function(m){var x=new Date(n.getFullYear()+y,m,1);x.setDate(1+(7-x.getDay())%7);if(x>=t0)c.push(x)})});var x=c[0];cd.textContent=Math.round((x-t0)/864e5);[].forEach.call(d.querySelectorAll('[data-cd]'),function(s){var l=s.dataset.cd;s.textContent=l==='ja'?x.getFullYear()+'年'+(x.getMonth()+1)+'月'+x.getDate()+'日（日）':l==='en'?x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):x.getFullYear()+' ခုနှစ် '+(x.getMonth()===6?'ဇူလိုင်':'ဒီဇင်ဘာ')+'လ '+x.getDate()+' ရက် (တနင်္ဂနွေ)'})}

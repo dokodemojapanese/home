@@ -182,12 +182,12 @@ def tiles():
     ("圏",("အင်တာနက် မရှိလည်း ရ","オフラインでも使える","Works offline"),("တစ်ခါ ဖွင့်ထားပြီးရင်","一度開けばOK","After you open it once"),A+"tab=home","")]
     return '<div class="d-ti">'+''.join(f'<a href="{u}" {x}><em lang="ja">{k}</em><span><b>{L(*a)}</b><small>{L(*b)}</small></span></a>' for k,a,b,u,x in T)+'</div>'
 def tester():
-    S=[(("Google Group ကို Join ပါ","Googleグループに参加","Join the Google Group"),("Android ဖုန်းထဲက Gmail နဲ့","AndroidのGmailで","With the Gmail on your Android"),"https://groups.google.com/g/dokodemo-testers"),
+    S=[(("Google Group ကို Join ပါ","Googleグループに参加","Join the Google Group"),("Android ဖုန်းထဲက Gmail နဲ့","AndroidのGmailで","With the Gmail on your Android"),"https://groups.google.com/g/dokodemo-testers/about"),
     (("Become a tester နှိပ်ပါ","「Become a tester」を押す","Tap Become a tester"),("Tester link ကို ဖွင့်ပြီး","テスターリンクで","On the tester link"),"https://play.google.com/apps/testing/com.dokodemo.japanese"),
     (("Install လုပ်ပါ","インストール","Install"),("Google Play ကနေ","Google Playから","From Google Play"),"https://play.google.com/store/apps/details?id=com.dokodemo.japanese"),
     (("၁၄ ရက် ထားပေးပါ","14日間そのままに","Keep it for 14 days"),("ရံဖန်ရံခါ ဖွင့်ပေးပါ","ときどき開いてください","Open it now and then"),"")]
     li=''.join('<li>'+(f'<a href="{u}" {X}>' if u else '<div>')+f'<em>{i}</em><b>{L(*a)}</b><small>{L(*b)}</small>'+('</a>' if u else '</div>')+'</li>' for i,(a,b,u) in enumerate(S,1))
-    return f'''<section class="d-s" id="tester"><div class="d-te dk-c">{doko("gift")}<div><h2>{L("Android app ရယူနည်း","Androidアプリの入手","Get the Android app")}</h2><p>{L("အခု Google Play မှာ စမ်းသပ်ဆဲ (Closed test) မို့ ဒီ ၄ ဆင့်နဲ့ ရယူပါ။ Website နဲ့ အကောင့်တူရင် Pro နဲ့ မှတ်တမ်း အတူတူ သုံးရပါတယ်။","現在はGoogle Playでテスト中（Closed test）です。次の4ステップで入手できます。同じアカウントなら、Proや記録はサイトと共通です。","The app is in a closed test on Google Play, so follow these 4 steps. With the same account, Pro and your progress are shared with the website.")}</p></div><ol>{li}</ol><a class="d-hl" href="https://t.me/DokodemoNihongoBot" {X}>{L("အကူအညီ လိုရင် Telegram မှာ မေးပါ","困ったときはTelegramへ","Need help? Ask on Telegram")} ›</a></div></section>'''
+    return f'''<section class="d-s" id="tester"><div class="d-te dk-c">{doko("gift")}<div><h2>{L("Android app ရယူနည်း","Androidアプリの入手","Get the Android app")}</h2><p>{L("အောက်က ခလုတ်ကိုပဲ နှိပ်သွားပါ။ တစ်ဆင့်ပြီးတိုင်း ဒီစာမျက်နှာကို ပြန်လာရင် နောက်အဆင့် ပေါ်နေပါမယ်။ Website နဲ့ အကောင့်တူရင် Pro နဲ့ မှတ်တမ်း အတူတူ သုံးရပါတယ်။","下のボタンを押していくだけです。1つ終わってこのページに戻ると、次のステップが出ます。同じアカウントなら、Proや記録はサイトと共通です。","Just keep tapping the button below. Each time you come back to this page, the next step is ready. With the same account, Pro and your progress are shared with the website.")}</p></div><div class="d-tg" id="tgo"><a class="d-tb" href="{S[0][2]}" {X}>{L("Tester ဝင်မယ်","テスターになる","Become a tester")}</a><p class="d-tn" aria-live="polite">{L("Play Store မှာ သုံးတဲ့ Gmail နဲ့ပဲ ဝင်ပါ","Playストアと同じGmailで","Use the same Gmail as your Play Store")}</p><button type="button" class="d-tk" hidden></button></div><ol>{li}</ol><a class="d-hl" href="https://t.me/DokodemoNihongoBot" {X}>{L("အကူအညီ လိုရင် Telegram မှာ မေးပါ","困ったときはTelegramへ","Need help? Ask on Telegram")} ›</a></div></section>'''
 LVT={5:('စပြီဟေ့! ဥကနေ ထွက်လာပြီ','はじめの一歩！','Hatching: the first step!'),4:('စာဖတ်ရတာ ပျော်စရာကြီး','読むのが楽しくなるよ','Reading gets fun here'),3:('နားထောင်တာ များများလုပ်','たくさん聞こう','Listen a lot'),2:('ဒီနေ့လည်း တိုက်ပွဲဝင်မယ်!','今日もファイト！','Fight on today!'),1:('ဆုဖလား ယူကြမယ်!','合格をつかもう！','Let’s take the trophy!')}
 def put(t,k,v):
     a,b=f'<!--d:{k}-->',f'<!--/d:{k}-->';assert t.count(a)==1 and t.count(b)==1,k
@@ -247,7 +247,7 @@ def propage(f,k,title,desc,h1,sub,dk,crd):
 {footer()%('',crd)}
 SCR<script src="/map/cloud.js?v=VER"></script><script src="/proa/{"admin" if k=="admin" else "pro"}.js?v=VER"></script></body></html>'''
 if __name__=='__main__':
-    VER='32'
+    VER='33'
     t=open('index.html',encoding='utf8',newline='').read()
     old=re.search(r'<!--d:soc-->(.*?)<!--/d:soc-->',t,re.S).group(0);crd=re.search(r'<!--d:crd-->(.*?)<!--/d:crd-->',t,re.S).group(0)
     t=put(t,'head',header(1));t=put(t,'study',study());t=put(t,'foot',footer()%(old,crd));t=put(t,'dlg',dialog());t=put(t,'price',pricing());t=put(t,'tiles',tiles());t=put(t,'tester',tester())

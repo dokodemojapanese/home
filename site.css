@@ -237,6 +237,10 @@ header#hd.d-sh.open{background:#fff!important}
 @media(max-width:860px){.d-fg{grid-template-columns:repeat(4,1fr);gap:24px 16px}}@media(max-width:560px){.d-fg{grid-template-columns:1fr 1fr}}
 .d-bt,.d-pl summary{gap:8px}
 .d-te b{overflow-wrap:normal;word-break:keep-all}
+/* one button that walks through the tester steps (site.js: tgo) */
+.d-tg{display:grid;gap:8px;justify-items:center;text-align:center}.d-tb{display:flex;align-items:center;justify-content:center;width:100%;max-width:440px;min-height:60px;box-sizing:border-box;padding:10px 18px;border-radius:30px;background:#FFD36B;color:#14223D;font-size:18px;font-weight:900;line-height:1.5;text-decoration:none}.d-tb:hover{background:#FFE08F}
+.d-te .d-tn{font-size:14.5px;color:#fff;margin:0}.d-tk{background:none;border:0;color:#FFD36B;font:inherit;font-size:14px;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.d-tk[hidden]{display:none}
+.d-te li.ok em{background:#FFD36B;color:#14223D}.d-te li.on em{box-shadow:0 0 0 5px rgba(255,211,107,.35)}
 @media(max-width:480px){#all .cat .cn{gap:4px!important;white-space:nowrap}#all .cat .cn b{font-size:14.5px!important}#all .cat .cn em{font-size:11.5px!important;padding:0 6px!important}.d-all li small{display:none}.d-all li a{padding:8px 6px}}
 .d-ft .crd{padding-left:0!important;padding-right:0!important;width:auto!important;border-top:0!important;margin-top:0!important}.d-ft .crd summary{padding-left:0!important}
 
