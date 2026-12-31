@@ -2,7 +2,7 @@
    Preview: ?ny=10 (New Year in 10 seconds), ?ny=1 (already 2027). Loaded in place, so nothing on the page jumps. */
 (function(){
 var d=document,me=d.currentScript,q=(location.search.match(/[?&]ny=(\d+)/)||[])[1],T0=Date.now(),NY=q==='1'?T0-1:q?T0+Math.max(3,+q)*1000+1500:+new Date(2027,0,1),JP=Date.UTC(2026,11,31,15),MM=Date.UTC(2026,11,31,17,30),EX=+new Date(2027,6,4),END=+new Date(2027,0,16);
-if(!me||Date.now()>=END)return;
+if(!me||Date.now()>=END||(!q&&(Date.now()>=NY||/[?&]sun=/.test(location.search))))return;/* from New Year the sunrise (ny/sun.js) is here */
 function L(a,b,c){return '<span data-l="my">'+a+'</span><span data-l="ja">'+b+'</span><span data-l="en">'+c+'</span>'}
 function p(n){return (n<10?'0':'')+n}
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,off=false;try{off=localStorage.getItem('dk.ny')==='0'}catch(e){}
